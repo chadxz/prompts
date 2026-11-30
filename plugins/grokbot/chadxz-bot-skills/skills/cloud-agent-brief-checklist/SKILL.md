@@ -27,7 +27,8 @@ Notion, Datadog, and GitHub tools, so it can fetch records itself.
    instead of starting a second one.
 2. **Ticket first.** Open or find the Linear ticket before you write the brief
    (see `tracking-bot-work-in-linear`). Work in `chadxz/prompts` never gets a
-   ticket.
+   ticket or a PR; it's committed straight to `main`, and the brief must say
+   "commit to main, no PR".
 3. **Steps outside the repo are yours.** A cloud agent can't reach Chad's Mac
    or vendor consoles. List any console or live setup step the work needs and
    do it yourself (see `using-codex-for-mac-browser-work`), before the agent

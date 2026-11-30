@@ -139,6 +139,8 @@ Unless the user or brief already specified otherwise:
   the run's working branch, never to the default branch. In an interactive
   session, commit to the branch that's checked out and don't create or switch
   branches unless asked.
+- Exception: commit changes to `chadxz/prompts` straight to `main` with no PR
+  and no ticket.
 - Assume there is no co-authors section.
 - Use the ticket from the brief or user when one is given. Don't create a Linear
   ticket by default.

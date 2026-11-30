@@ -14,6 +14,9 @@ Create and publish either a single pull request or a stack of them. Open every
 newly created pull request ready for review. Use a draft only when the user or
 brief explicitly asks for one.
 
+Exception: don't open a pull request for `chadxz/prompts`; commit changes
+straight to `main` with no PR and no ticket.
+
 The PR title and body show up under Chad's GitHub account, so write them in
 Chad's first person and never name Chad in the third person.
 

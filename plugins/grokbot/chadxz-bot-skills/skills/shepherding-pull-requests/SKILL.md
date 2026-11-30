@@ -71,8 +71,19 @@ matches the inventory count for each repo.
   it. Add repo rules to the same PR when they fit its scope, or open a
   follow-up. Tell the owner about any new bot or shared rule rather than adding
   it silently. Skip one-off typos and feedback that doesn't generalize.
-- Review triggers: one initial bot-review round per PR. Post a follow-up round
-  only after substantial changes.
+- **Review triggers** (`bugbot run`, `@codex review`): pace them so each ask
+  reviews finished work. The end state is one clean Cursor Bugbot run and one
+  clean Codex review on the final head commit.
+  - Ask once when the PR opens, unless the repo already runs them on open.
+  - Before asking again, fix every open finding from both reviewers in one
+    batch, push once, and wait for CI to pass. Then ask once.
+  - Don't ask while a review is still pending or CI is still running, and don't
+    ask on the same PR more often than every 30 minutes.
+  - Don't ask again for a commit that only fixes nits or touches nothing a
+    reviewer flagged. Fold it into the next batch. If it's the last change and
+    the PR still needs a clean review of its final head, ask once for that.
+  - ADR and docs-only PRs get a single pass. Ask again only when a fix changes
+    what the document decides or claims.
 - **Review requests in Slack:** when the owner's ready PRs are waiting on a
   code-owner or team review, follow the `routing-pr-review-requests` skill. Only
   Doc Brown posts review requests or @-mentions reviewers; any other bot hands

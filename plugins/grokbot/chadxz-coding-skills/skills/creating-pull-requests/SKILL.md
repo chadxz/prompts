@@ -54,6 +54,12 @@ apply the PR overrides below.
     to merge. Never merge it yourself unless explicitly asked. Never ask people
     or teams for review in Slack or by @-mentioning them on the PR; the bot that
     launched you routes review requests.
+    When you ask Cursor Bugbot (`bugbot run`) or Codex (`@codex review`) to
+    review again, fix every open finding in one batch, push once, wait for CI
+    to pass, then ask once. Don't ask while a review is pending or CI is
+    running, or more often than every 30 minutes, and don't ask again for a
+    commit that only fixes nits or touches nothing a reviewer flagged. ADR and
+    docs-only PRs get a single pass.
 
 ## ADR Pull Requests
 

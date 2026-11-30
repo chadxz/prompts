@@ -28,25 +28,33 @@ description: Conventions for searching, creating and editing pages and databases
 
 ## Where things go
 
-1. Platform feature pages and runbooks for platform users: under The Platform.
+1. Docs for platform users and other EE customers live in Notion. Git keeps only
+   technical READMEs and runbooks, which link to the Notion docs.
+2. Platform feature pages and runbooks for platform users: under The Platform.
    Add or update the feature's row in the Platform Capabilities table, with its
    maturity.
-2. EE team runbooks: under Team Runbooks, titled "How to <task>".
-3. RFCs and other team documents: the Docs database, from the matching template,
+3. EE team runbooks: under Team Runbooks, titled "How to <task>".
+4. RFCs and other team documents: the Docs database, from the matching template,
    with Document Type, Author and Status set. Load the `writing-rfcs` skill for
    RFCs.
-4. Announcements: the Announcements database, titled "YYYY-MM-DD Announcement -
+5. Announcements: the Announcements database, titled "YYYY-MM-DD Announcement -
    <hook>: <capability>".
-5. Ideas: the Ideas for the Future database. Load the `enriching-idea-cards`
+6. Ideas: the Ideas for the Future database. Load the `enriching-idea-cards`
    skill.
-6. Vendor contacts: the Vendor Contacts page, one H1 per vendor with "Primary
+7. Vendor contacts: the Vendor Contacts page, one H1 per vendor with "Primary
    Contacts" and "How to Get Support" under it.
-7. Project trackers: one top-level page per project, kept current, with a child
+8. Project trackers: one top-level page per project, kept current, with a child
    runbook page per system. If the natural home belongs to another team, create
    the page beside it and link to theirs.
-8. Drafts Chad wants to iterate on: a separate page until he says to merge.
-9. Taco 'Bout It posts: under Chad's personal page.
-10. Never put product announcement videos in Notion.
+9. Drafts Chad wants to iterate on: a separate page until he says to merge.
+10. Taco 'Bout It posts: under Chad's personal page.
+11. Discontinued products: move under Engineering Enablement / Graveyard.
+    Rewrite the first paragraph to say the product is retired, since that
+    paragraph is the link preview. Put a gray callout directly below it saying
+    briefly what happened and when, using sources only (a PR, a graveyard doc, a
+    live check). Move retired processes and old strategy to Old Stuff instead.
+    Never delete pages.
+12. Never put product announcement videos in Notion.
 
 ## Document type
 
@@ -55,7 +63,9 @@ description: Conventions for searching, creating and editing pages and databases
    the `writing-diataxis-documentation` skill for the details.
 2. When touching an existing page, nudge it toward its type. Don't rewrite it
    wholesale.
-3. Keep docs evergreen. Leave status notes and dated caveats ("still open", "as
+3. Meeting notes, investigations and roadmap notes aren't Diataxis docs. Leave
+   them under Notes and don't restructure them.
+4. Keep docs evergreen. Leave status notes and dated caveats ("still open", "as
    of today") out of the page, and track them in the ticket or pull request.
 
 ## Titles and opening
@@ -79,19 +89,25 @@ description: Conventions for searching, creating and editing pages and databases
 4. Mark a feature page's maturity (for example Alpha) in a gray callout.
 5. Keep pages crisp: no history, PR lists, logs, YAML or command output. Put
    needed detail on a linked child page.
-6. Make pages for platform users stand alone.
+6. Pages for platform users stand alone. Describe what the user does and sees,
+   and mention platform internals only in general terms.
 7. Size the page to the ask.
-8. Link anything outside the page the first time it comes up, on the words that
+8. Respect the reader's time. Say each thing once, and don't overexplain or
+   repeat.
+9. Link anything outside the page the first time it comes up, on the words that
    name it. Link Notion pages as mentions. Inline screenshots.
-9. Re-verify a verified page for 90 days when you update it.
+10. Re-verify a verified page for 90 days when you update it.
 
 ## Voice
 
 1. Load the `writing-in-my-voice` skill for every page, post and comment. It
    governs prose, tables and bullets.
 2. Follow the structure and tone of earlier announcements.
-3. Make Taco 'Bout It posts upbeat: lead with what you're excited about, stuck
-   items second. Post only when you add something.
+3. Write Taco 'Bout It posts as upbeat free text, like a social media post:
+   lead with what you're excited about, stuck items second, with no template or
+   section labels. Put links on the words they describe and inline screenshots.
+   Aim for about one post a day, and skip quiet days when you have nothing to
+   add.
 
 ## Editing
 
@@ -103,8 +119,12 @@ description: Conventions for searching, creating and editing pages and databases
    bottom.
 4. When pruning, sort each section into keep, move or cut, and verify what stays
    against the live system.
-5. Fold decided questions into the content as fact. No change notes.
-6. Write comments that stand alone.
+5. When gardening docs, change 1 to 3 pages per pass with small, targeted edits,
+   never a wholesale rewrite. Report each change to Chad with the page link and
+   a sentence or two on what changed and why. His review doesn't block closing
+   the ticket.
+6. Fold decided questions into the content as fact. No change notes.
+7. Write comments that stand alone.
 
 ## Databases
 
@@ -122,6 +142,15 @@ description: Conventions for searching, creating and editing pages and databases
 2. Convergint Tech is on the Enterprise plan. Free-plan upload limits don't
    apply.
 3. Check the live tool list before saying a tool can't do something.
+4. `update-page` returns only the page ID, so fetch the page to check the
+   result.
+5. Notion auto-links bare domains, so wrap a domain that shouldn't link in code.
+6. `replace_content` deletes child pages and databases unless you keep their
+   exact tags, so prefer `update_content`.
+7. Don't repeat the icon emoji in the title.
+8. Large fetches arrive truncated, so write them to a file and parse the full
+   text.
+9. Take child pages from inside `<content>`.
 
 ## Read back
 

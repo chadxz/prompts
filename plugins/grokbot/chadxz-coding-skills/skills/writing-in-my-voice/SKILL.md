@@ -19,11 +19,12 @@ allowed-tools: []
 
 The audience for most of this writing is software engineers at Convergint.
 Assume they're familiar with the team's stack (Kubernetes, Terraform, Datadog,
-Azure, GitHub Actions) and don't need acronyms expanded or basics explained.
-That familiarity doesn't make jargon the default. Prefer ordinary language
-whenever it conveys the same meaning clearly. When writing for a broader
-audience (e.g., leadership, cross-functional teams), explain necessary technical
-terms and keep the same voice.
+Azure, GitHub Actions) and don't need basics explained. Standard technical
+acronyms (SFTP, CVE, WAF) are fine. Spell out vendor tool acronyms and internal
+shorthand (such as BICC) on first use. That familiarity doesn't make jargon the
+default. Prefer ordinary language whenever it conveys the same meaning clearly.
+When writing for a broader audience (e.g., leadership, cross-functional teams),
+explain necessary technical terms and keep the same voice.
 
 A more specific audience requirement from the user's request, a task-specific
 skill, or the destination overrides this default. Follow the most specific

@@ -50,6 +50,9 @@ ntn doctor
 Also inspect the currently exposed Notion MCP tools. Treat an absent MCP wrapper
 as a tool-surface gap, not proof that Notion itself lacks the capability.
 
+`ntn` isn't installed on the Grok Bot box. For bulk tree walks there, use the
+Notion MCP fetch, write the output to a file, and parse it locally.
+
 ## Authentication
 
 When MCP and `ntn` authenticate as the same user in the same workspace, they use

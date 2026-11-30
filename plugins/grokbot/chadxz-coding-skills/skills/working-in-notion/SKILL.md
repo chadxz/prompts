@@ -95,7 +95,8 @@ description: Conventions for searching, creating and editing pages and databases
 8. Respect the reader's time. Say each thing once, and don't overexplain or
    repeat.
 9. Link anything outside the page the first time it comes up, on the words that
-   name it. Link Notion pages as mentions. Inline screenshots.
+   name it. Don't put links on inline code; use plain text even for files, paths
+   or workflows. Link Notion pages as mentions. Inline screenshots.
 10. Re-verify a verified page for 90 days when you update it.
 
 ## Voice

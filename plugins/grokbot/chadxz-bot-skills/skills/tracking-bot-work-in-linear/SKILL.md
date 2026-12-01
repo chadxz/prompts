@@ -133,7 +133,9 @@ you're now blocked on, or why the work was dropped. Link the PR, deploy, run, or
 thread when there is one. Write it as Chad (see "Writing as Chad" below). Say a
 ticket moved, or work started or merged, only after re-reading the live status
 or PR list in the same turn; an instruction you sent or an agent's plan is not
-progress.
+progress. Before you nudge a bot or relay another bot's claim about a ticket or
+PR, re-read that item live and quote what you saw; a snapshot or another bot's
+word isn't enough.
 
 "Chad told me to", "as Chad asked", "per Chad", or anything else that only
 points to an instruction is never the reason. State what actually changed:

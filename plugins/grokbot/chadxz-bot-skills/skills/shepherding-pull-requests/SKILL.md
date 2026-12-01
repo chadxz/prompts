@@ -37,16 +37,17 @@ matches the inventory count for each repo.
   requests, and CODEOWNERS for the changed paths. A required code owner team
   that hasn't approved is a different blocker from a stale approval or a missing
   review. Name the exact team.
-- **Trust live mergeability.** After any push, including your own commit, a
-  rebase, or a restack, do not invent a "needs fresh approval" requirement or
-  say an approval was dismissed. Whenever you report a PR's approval or merge
-  state, in a shepherding run or not, read it live in the same turn first:
-  GitHub's current `reviewDecision`, the latest reviews,
-  `mergeable`/`mergeStateStatus`, and checks, plus the summary of any check
-  that counts approvals itself. Only treat approval as a blocker when those
-  fields say so; if the PR is APPROVED and mergeable with green checks, it is
-  mergeable. Don't report approval behavior from memory, and don't treat
-  merged-but-not-yet-deployed approval automation as current behavior.
+- **Trust live mergeability.** Approval words in any status line, summary, or
+  roll call (approved, lost approval, needs a fresh or new approval) are claims,
+  in a shepherding run or not. Read GitHub's live `reviewDecision` and
+  `latestReviews` in that same turn (along with `mergeable`/`mergeStateStatus`,
+  checks, and the summary of any check that counts approvals itself), or leave
+  them out. A push, rebase, or restack is never evidence of a lost approval;
+  only GitHub's live state is. In convergint/ee-monorepo, pushes never dismiss
+  approvals. Only treat approval as a blocker when those fields say so; if the
+  PR is APPROVED and mergeable with green checks, it's mergeable. Don't report
+  approval behavior from memory, and don't treat merged-but-not-yet-deployed
+  approval automation as current behavior.
 - When the owner posts LGTM on their own PR, they're telling other reviewers
   they've reviewed it themselves. Don't point out that it doesn't count as a
   review.
@@ -243,8 +244,11 @@ thread reminds you, and stops anyone else from merging early. Don't rely on
 memory, a task note or the PR body alone (Chad, Nov 26, 2026). A date hold (no
 merge until X) gets the same unresolved hold thread on the PR as a sequencing
 hold; a hold kept only in notes or memory doesn't stop a PR pass. When a GitHub
-App needs a new permission, open the approved-list or workflow token PR first
-and grant the permission when it merges, never the grant alone.
+App needs a new permission, open the allowlist
+(`known_github_app_installations.csv`) or workflow token PR first, never the
+grant alone; change the App's permissions preferably after that PR merges, or
+paired with the pushed PR as long as it merges before the next 12:00 UTC drift
+run.
 
 ## 5. Merging
 

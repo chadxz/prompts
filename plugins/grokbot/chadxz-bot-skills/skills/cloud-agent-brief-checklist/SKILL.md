@@ -22,9 +22,10 @@ Notion, Datadog, and GitHub tools, so it can fetch records itself.
 
 ## Before you write it
 
-1. **Existing work first.** Check for an open PR or running cloud agent on the
-   same file or question. If one exists, hand the work to it or coordinate
-   instead of starting a second one.
+1. **Existing work first.** Search open PRs, the ticket's attachments, and
+   running cloud agents for one that already covers the change, file, or
+   question. If one exists, extend that PR or hand the work to that agent
+   instead of opening a second one.
 2. **Ticket first.** Open or find the Linear ticket before you write the brief
    (see `tracking-bot-work-in-linear`). Work in `chadxz/prompts` never gets a
    ticket or a PR; it's committed straight to `main`, and the brief must say

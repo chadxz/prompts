@@ -68,8 +68,10 @@ CI it opens.
    implementation simple, with no over-engineering, and make it legible to peer
    agents and humans. Use the `building-implementation-plans` skill if it is
    available. If the plan needs more than a short paragraph to explain, cut it
-   to the simple version and build that. _Why:_ a short plan is easy to review
-   and hard to hide complexity in.
+   to the simple version and build that. Right after the plan, list every step
+   only Chad or his Mac can do (applies, production data, GitHub web, access
+   grants) and batch them into one ask while he's available. _Why:_ a short
+   plan is easy to review and hard to hide complexity in.
 
 5. **Get independent plan reviews.** Ask several strong models, from different
    model families where possible, to review the plan. Tell reviewers explicitly
@@ -104,10 +106,12 @@ CI it opens.
     doesn't apply. _Why:_ a red or noisy PR wastes reviewer time.
 
 11. **Verify end to end.** Exercise the feature as a user would, in a real
-    environment (a realistic one only if real is impossible, and say which). If
-    testing is blocked, report the problem to the human instead of guessing or
-    claiming success. _Why:_ passing checks are not proof that the feature
-    works.
+    environment (a realistic one only if real is impossible, and say which).
+    Check any user-visible change (Slack message, Home tab, UI) against real
+    rendered output in staging before merge and in production after deploy; a
+    unit test or fake that accepts any value isn't evidence. If testing is
+    blocked, report the problem to the human instead of guessing or claiming
+    success. _Why:_ passing checks are not proof that the feature works.
 
 ## Principles
 

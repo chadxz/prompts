@@ -141,10 +141,9 @@ of a pull request:
 
 - Do not commit directly to the default branch. Branch first.
 - Follow the ticket rules in the `creating-commits` skill. In `convergint`,
-  every PR needs a ticket: use the one from the brief or user, or find or create
-  one. If you can't, push the branch without opening the PR and report that it
-  needs a ticket. In `chadxz` or on Tangled, never create one. In any other
-  organization, use a ticket you're given, but don't create one unless asked.
+  every PR has a ticket: use the one from the brief or user, or find or create
+  one. In `chadxz` or on Tangled, never create one. In any other organization,
+  use a ticket you're given, but don't create one unless asked.
 - Keep the Linear ticket description unwrapped even though the commit message
   body is wrapped at 72 characters.
 - Use the ticket identifier in both the commit message and the PR body.

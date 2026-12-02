@@ -177,10 +177,6 @@ To create a ticket:
    available.
 4. Use the returned ticket identifier in the commit message.
 
-If a `convergint` commit needs a ticket and no Linear tool is available, don't
-make one up. Commit without the `Related to` line and report the missing ticket
-as a blocker in your final report, so whoever launched you can create it.
-
 The commit message's 72-character body limit does not apply to Linear ticket
 descriptions or comments. Let Linear wrap their prose in the UI.
 

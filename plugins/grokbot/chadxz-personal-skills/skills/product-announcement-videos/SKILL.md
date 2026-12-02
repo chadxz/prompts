@@ -32,6 +32,10 @@ Capture Chad’s standing preferences here so every batch — including week-in-
 
 ## Steps
 
+If a feature already has a Cursor Project, send its video request to that
+Project instead of launching a separate agent (see the
+`building-complex-features` skill).
+
 1. **Shortlist features.** From the week’s personal activity evidence (merged PRs, Done/Ready-to-Close Linear, shipped prod), pick announceable product features — not chore PRs. Cap at what can be finished well (usually 2–4).
 2. **Open or reuse a Linear ticket** (`tracking-bot-work-in-linear`) for the video batch, labeled for the owning bot; keep WIP rules.
 3. **Collaborate with owning bots.** Ask each feature’s owning bot for: pitch, ~60–90s script beats, asset pack (real screenshots, code samples, recordings, URLs), and a do-not-claim list. Do not invent UI.

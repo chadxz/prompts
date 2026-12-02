@@ -76,8 +76,9 @@ decision. Move the detail out, or split it:
 
 - If the title needs "and", or the Decision section has its own subsections,
   it's more than one decision. Write one ADR per decision and link them.
-- If the decision comes in phases (now, later, eventually), write one ADR per
-  phase.
+- If a later stage brings a new architectural decision, write a separate linked
+  ADR for it. Rolling out one decision in stages (such as a staging trial before
+  production) doesn't need separate ADRs.
 
 ## Template
 

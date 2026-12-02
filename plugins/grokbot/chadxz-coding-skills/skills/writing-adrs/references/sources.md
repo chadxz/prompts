@@ -9,8 +9,7 @@ someone asks why the `writing-adrs` skill says what it says.
   "pithy, assertive, on-topic, and factual." Zimmermann lists "Mega-ADR" and
   "Novel and epic" as anti-patterns and calls ADRs an executive summary.
 - **One decision per record.** Nygard: "a set of forces and a single decision."
-  Henderson's "Specific" criterion says the same. Azure and Zimmermann both say
-  to split a phased decision into one record per phase.
+  Henderson's "Specific" criterion says the same.
 - **The why, not the how.** AWS calls the focus on "the reason for the decision
   rather than how the team implemented it" one of the format's most useful
   traits. Azure says, "Avoid making decision records design guides," and to link
@@ -42,6 +41,11 @@ someone asks why the `writing-adrs` skill says what it says.
   stakeholders. ee-monorepo's README forbids attribution because the pull
   request's review history shows who approved it, and the skill follows the
   repo.
+- **Phased work.** Azure and Zimmermann suggest splitting a phased decision into
+  one record per phase. ee-monorepo's README splits only when a later stage
+  brings a new architectural decision; rolling out one decision in stages (such
+  as a staging trial before production) stays in one ADR, and the skill follows
+  the repo.
 
 ## Links
 

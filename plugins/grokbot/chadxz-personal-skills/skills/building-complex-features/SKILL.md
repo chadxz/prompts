@@ -28,6 +28,14 @@ can't start Projects of their own. _Why:_ a Project keeps shared context across
 months of work and many PRs, runs agents in parallel, and can follow the PRs and
 CI it opens.
 
+Once a feature has a Cursor Project, that Project builds and revises every
+deliverable for the feature: the plan, release announcements,
+working-backwards PDFs, art, and docs. The bot that launched the Project
+doesn't build them itself or with its own side workers; it sends requests to
+the Project and passes along what the Project produces. The Project keeps the
+source files for these deliverables (for example, announcement HTML and
+images) in its Agent Store or repo, next to the plan.
+
 ## Workflow
 
 1. **Research first, read-only.** Build a full mental map of the feature area

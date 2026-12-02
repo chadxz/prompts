@@ -67,7 +67,8 @@ and which bot asked for it. Marty creates it in Triage, unassigned, with a
 "Filed by <bot>." line at the end of the description instead of the bot's label.
 
 Your own work that you can't start this turn, such as an investigation waiting
-on Chad's Mac or a build waiting on an ADR, you create yourself, in Triage.
+on Chad's Mac or a build waiting on an ADR, you create yourself, in Triage,
+unassigned, with your bot label so you and Cully can find it.
 
 ## How to fill it in
 
@@ -80,9 +81,11 @@ on Chad's Mac or a build waiting on an ADR, you create yourself, in Triage.
 - Labels: when you start the ticket, add your own name from the `bot` label
   group (Cully, Doc Brown, Samwise, Soxy, Coach Lasso, Kaizen, Scotty, Marty, or
   Mrs. Frizzle). Mr. Miyagi uses Kaizen, and Ms. Frizzle uses Mrs. Frizzle.
-  Scooby retired on Nov 9, 2026, so never use its label. Triage tickets get no
-  bot label, since a label reads like an assignment. Add `waiting-on-chad` only
-  under "The waiting-on-chad label" below.
+  Scooby retired on Nov 9, 2026, so never use its label. When you file your own
+  blocked work in Triage, add your label then too. Work filed for later, for
+  another bot or the team, gets no bot label, since a label reads like an
+  assignment. Add `waiting-on-chad` only under "The waiting-on-chad label"
+  below.
 - Title: a plain description of the outcome, not the task chatter.
 - Description:
   - What the work is and why.
@@ -97,8 +100,9 @@ Use only these. Never use Backlog, and if you find a bot's ticket there, move it
 to Triage or Todo with a comment saying why.
 
 - **Triage:** any new ticket for work that isn't starting this turn, whatever
-  the reason, including work waiting on a blocker. Unassigned, no bot label. The
-  team decides when to take it on.
+  the reason, including work waiting on a blocker. Unassigned. It carries your
+  bot label only when it's your own blocked work; work filed for later gets
+  none. The team decides when to take it on.
 - **Todo:** only tickets the team pulled out of Triage. Never create a ticket in
   Todo. If you move a ticket back to Todo unfinished, unassign Chad and remove
   your bot label.

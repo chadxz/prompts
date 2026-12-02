@@ -142,19 +142,26 @@ Unless the user or brief already specified otherwise:
 - Exception: commit changes to `chadxz/prompts` straight to `main` with no PR
   and no ticket.
 - Assume there is no co-authors section.
-- Use the ticket from the brief or user when one is given. Don't create a Linear
-  ticket by default.
-- When the repository remote is a personal repository under `github.com/chadxz/`
-  or hosted on Tangled, do not create a ticket for the commit.
+- Whether the commit needs a Linear ticket depends on where the repository
+  lives. See "Ticket Handling" below.
 
 ## Ticket Handling
 
-If the brief or user provides a ticket ID, include the template's `Related to`
-line using that ticket. If there is no ticket, remove the `Related to` line
-instead of leaving a placeholder.
+Which commits need a Linear ticket depends on the repository's GitHub
+organization:
 
-If you're explicitly asked to create a Linear ticket and the repository is not a
-personal repository under `github.com/chadxz/` or hosted on Tangled:
+- `convergint`: every commit needs a ticket, however small the change. Use the
+  ticket from the brief or user. If none was given, find an existing ticket that
+  covers the work, or create one with the steps below.
+- `chadxz`, or a repository hosted on Tangled: never create a ticket, and leave
+  the `Related to` line out.
+- Any other organization: a ticket isn't required. Use one if the brief or user
+  gives it, but don't create one unless asked.
+
+When there's a ticket, include the template's `Related to` line with it. When
+there isn't one, remove the line instead of leaving a placeholder.
+
+To create a ticket:
 
 1. Draft the commit title and `Why?` section first.
 2. Create a Linear-specific copy of the `Why?` content. Remove hard line breaks
@@ -164,14 +171,15 @@ personal repository under `github.com/chadxz/` or hosted on Tangled:
    commit body verbatim.
 3. Create the ticket on the `EE` team, assigned to Chad, with the Linear tool
    available in your environment (a Linear MCP server, or
-   `linctl issue create
-   --team EE --assign-me` on Chad's Mac). Move it to
-   `In Review` with a comment that says why, such as the change now waiting on
-   review (see `tracking-bot-work-in-linear` when it's available).
+   `linctl issue create --team EE --assign-me` on Chad's Mac). Set its status
+   explicitly to In Progress, since the work is underway; never rely on the
+   team's default status. Follow `tracking-bot-work-in-linear` when it's
+   available.
 4. Use the returned ticket identifier in the commit message.
 
-If no Linear tool is available, commit without the `Related to` line and report
-that the ticket is missing.
+If a `convergint` commit needs a ticket and no Linear tool is available, don't
+make one up. Commit without the `Related to` line and report the missing ticket
+as a blocker in your final report, so whoever launched you can create it.
 
 The commit message's 72-character body limit does not apply to Linear ticket
 descriptions or comments. Let Linear wrap their prose in the UI.

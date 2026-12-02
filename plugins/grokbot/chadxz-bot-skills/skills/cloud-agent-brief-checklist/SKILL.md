@@ -26,10 +26,13 @@ Notion, Datadog, and GitHub tools, so it can fetch records itself.
    running cloud agents for one that already covers the change, file, or
    question. If one exists, extend that PR or hand the work to that agent
    instead of opening a second one.
-2. **Ticket first.** Open or find the Linear ticket before you write the brief
-   (see `tracking-bot-work-in-linear`). Work in `chadxz/prompts` never gets a
-   ticket or a PR; it's committed straight to `main`, and the brief must say
-   "commit to main, no PR".
+2. **Ticket first.** For work in a `convergint` repository, find or create the
+   Linear ticket yourself before you write the brief, with your own bot label
+   and the right status (see `tracking-bot-work-in-linear`). Never hand ticket
+   creation to the agent, and never write a no-ticket exception into the brief
+   or tell the agent not to have a ticket, however small the change. Work in
+   `chadxz/prompts` never gets a ticket or a PR; it's committed straight to
+   `main`, and the brief must say "commit to main, no PR".
 3. **Steps outside the repo are yours.** A cloud agent can't reach Chad's Mac
    or vendor consoles. List any console or live setup step the work needs and
    do it yourself (see `using-codex-for-mac-browser-work`), before the agent
@@ -51,9 +54,10 @@ slash command, so without it the agent sees skill names but can't read them.
    name sets its `bot:<name>` label and marker. Don't list skill names. It may
    also see the bot and personal plugins' skills; those are yours, not its.
 3. **The ticket, label, and marker.** The Linear ticket ID to reference in the
-   PR, the exact `<!-- opened-by-bot: <name> -->` line for the PR body, and the
-   `bot:<name>` label (see `marking-bot-pull-requests`). Add
-   `requires-review-by-chad` for ADR PRs.
+   PR (required for `convergint` repositories), the exact
+   `<!-- opened-by-bot: <name> -->` line for the PR body, and the `bot:<name>`
+   label (see `marking-bot-pull-requests`). Add `requires-review-by-chad` for
+   ADR PRs.
 4. **Where side effects stop.** Say whether it's code and the PR only, or also
    Linear comments, Slack, or live services. By default it stays inside the
    repository.

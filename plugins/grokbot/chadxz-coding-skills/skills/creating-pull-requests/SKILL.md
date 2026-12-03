@@ -291,10 +291,11 @@ repository working tree.
   screen recording tools, then reference the saved artifacts in the PR body
   through the run's PR tool, which uploads them and rewrites the links to stable
   URLs.
-- **Chad's Mac:** use Codex Computer Use with Chrome to upload the media through
-  GitHub's PR description editor. Create the PR with `gh` first, attach the
-  files with the editor's attachment control, wait for each upload, add
-  captions, and save. Preserve that markup in later `gh pr edit` updates.
+- **Chad's Mac:** use Codex's Browser Use plugin with Chrome (Computer Use only
+  if Browser Use is unavailable or fails) to upload the media through GitHub's
+  PR description editor. Create the PR with `gh` first, attach the files with
+  the editor's attachment control, wait for each upload, add captions, and
+  save. Preserve that markup in later `gh pr edit` updates.
 
 Either way, read the saved body with `gh pr view <url> --json body,url` and
 confirm the images display and videos play. Report an upload blocker only after

@@ -209,18 +209,18 @@ Omit the `Demo` section when the change has no frontend work.
 
 ### Screenshot and video attachments
 
-Use Codex Computer Use with Chrome to upload screenshots and videos through
-GitHub's PR description editor. Use `gh` for PR metadata, creation, and text
-edits; attachment uploads require the browser UI. The preference for `gh` when
-working with GitHub doesn't exclude this upload step. Don't treat `gh` lacking
-attachment uploads as a blocker or a reason to omit demo media.
+Use Codex's Browser Use plugin with Chrome to upload screenshots and videos
+through GitHub's PR description editor. Fall back to Computer Use only when
+Browser Use is unavailable or fails. Use `gh` for PR metadata, creation, and
+text edits; attachment uploads require the browser UI. The preference for `gh`
+when working with GitHub doesn't exclude this upload step. Don't treat `gh`
+lacking attachment uploads as a blocker or a reason to omit demo media.
 
 1. Keep the captured media outside the repository working tree. Create the draft
    PR with `gh` first if it doesn't exist yet.
-2. Open the PR in Chrome through Codex Computer Use, edit its description, and
-   use the editor's attachment control to select the local screenshots and
-   videos. Follow the available computer-use tool's instructions for file
-   selection.
+2. Open the PR in Chrome through Browser Use, edit its description, and use the
+   editor's attachment control to select the local screenshots and videos.
+   Follow the browser tool's instructions for file selection.
 3. Wait for each upload to finish. Keep GitHub's generated attachment links or
    embed markup in the `Demo` section, add short captions, and save the body.
 4. Read the saved body with `gh pr view <url> --json body,url` and check the
@@ -230,10 +230,10 @@ attachment uploads as a blocker or a reason to omit demo media.
 
 Do not check these artifacts into Git. Keep PR screenshots and videos outside
 the repository working tree, and never stage or commit them to obtain a URL.
-Report an upload blocker only when computer use is unavailable or the browser
-workflow encounters a concrete failure, such as missing authentication or an
-upload error. State what failed and which attachments are missing. A `gh`
-limitation alone isn't an upload attempt.
+Report an upload blocker only when both Browser Use and Computer Use are
+unavailable or the browser workflow encounters a concrete failure, such as
+missing authentication or an upload error. State what failed and which
+attachments are missing. A `gh` limitation alone isn't an upload attempt.
 
 ## Publication Checklist
 
@@ -266,7 +266,7 @@ Before creating or updating the pull request, verify all of the following:
 - Frontend changes include a third `Demo` section after `Why?` and `How?`, with
   accessible screenshots for static content and videos for interactions or
   multi-step workflows.
-- PR screenshots and videos are uploaded through Codex Computer Use with Chrome,
+- PR screenshots and videos are uploaded through Browser Use with Chrome,
   accessible from the live description, and absent from the Git commit. A `gh`
   attachment limitation hasn't been used to skip the upload workflow.
 - Every newly created pull request is in draft unless the user explicitly asked

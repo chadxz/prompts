@@ -71,9 +71,9 @@
 - Use `linctl` to look up Linear ticket details. Run `linctl docs` when usage
   guidance is needed.
 
-- For browser UI tasks that require computer use, use Codex Computer Use with
-  Chrome. Use Safari only if I explicitly request it or Chrome cannot complete
-  the required workflow.
+- For browser UI tasks, use the Browser Use plugin with Chrome. Fall back to
+  Computer Use only when Browser Use is unavailable or fails. Use Safari only if
+  I explicitly request it or Chrome cannot complete the required workflow.
 
 ## Personal Context
 

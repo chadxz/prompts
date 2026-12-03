@@ -8,12 +8,21 @@ description: >-
 
 # Using Codex for browser work on Chad's Mac
 
-- Run browser work on the Mac through Codex Computer Use:
-  `codex exec --yolo`. Never use Grok Bot's built-in computer use on the Mac
-  (Chad, Nov 17, 2026). It keeps popping the browser up while it enables
-  JavaScript from AppleScript.
-- If Codex's Chrome browser plugin fails (for example "browser access host is
-  unavailable"), tell Codex to use macOS Computer Use instead (Chad, Nov 2, 2026).
+- Run UI work on the Mac through Codex: `codex exec --yolo`. Never use Grok
+  Bot's built-in computer use on the Mac (Chad, Nov 17, 2026). It keeps popping
+  the browser up while it enables JavaScript from AppleScript.
+- For browser tasks, tell Codex to use Browser Use (its `@browser-use` plugin,
+  which drives Chad's Chrome through the ChatGPT extension), not Computer Use
+  (Chad, Dec 2, 2026). Browser Use works in its own background tab group, so
+  parallel runs don't fight over one screen, mouse, and keyboard.
+- Have Codex fall back to macOS Computer Use only when Browser Use fails (for
+  example "The browser access host is unavailable") or the task needs an app
+  that isn't a browser. Put it in the prompt: "Use @browser-use in Chrome. If
+  it's unavailable, use Computer Use instead."
+- As of Dec 2, 2026, `codex exec` can't reach Browser Use because of a Codex
+  CLI bug ([openai/codex#62143](https://github.com/openai/codex/issues/62143)),
+  so runs land on the fallback. Keep asking for Browser Use first so runs
+  switch over once a Codex update fixes it.
 - This doesn't change your own box browser. Use that as usual.
 
 ## Admin consoles are your job

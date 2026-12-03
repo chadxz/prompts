@@ -116,6 +116,8 @@ without a concession-pivot formula, context before the reveal, no fanfare.
 - Name the people who contributed. Don't generalize with "the team". If you
   don't know who contributed, insert `[TODO: names]` and flag it. Take every
   name and ID from a source (Entra, a Slack profile, a ticket), never a guess.
+- Call people at Convergint "colleagues" rather than "employees", "staff",
+  "workers", or similar terms.
 
 ## Plain speech
 

@@ -94,6 +94,8 @@ without a concession-pivot formula, context before the reveal, no fanfare.
   Don't describe something vaguely when you can point to it.
 - Name the people who contributed. Don't generalize with "the team". If you
   don't know who contributed, insert `[TODO: names]` and flag it.
+- Call people at Convergint "colleagues" rather than "employees", "staff",
+  "workers", or similar terms.
 
 ## Plain speech
 

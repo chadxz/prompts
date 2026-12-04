@@ -27,21 +27,32 @@ has the details.
 
 - **Subscribe** when you open a PR, take one over, or a cloud agent stands down
   on one. That's a `one_off`, `"payload": "minimal"` subscription for
-  `comment.created`, `review.changed` and `pr.mergeable`. Add `--post-merge`
-  for `pr.merged` only when the PR has post-merge work. Every bot shares the
-  owner's token from `PR_NOTIFIER_TOKEN`, and `--bot-name` (your marker name)
-  says which bot subscribed. The subscription ends when the PR closes. Right
-  after subscribing, check the PR once on GitHub, since one that's already
-  ready to merge won't send `pr.mergeable`.
+  `comment.created`, `review.changed` and `pr.mergeable`. Add `--post-merge` for
+  `pr.merged` only when the PR has post-merge work. Every bot shares the owner's
+  token from `PR_NOTIFIER_TOKEN`, and `--bot-name` says which bot subscribed. It
+  must match your `opened-by-bot` marker (Mr. Miyagi's is `kaizen`), or
+  subscribe returns `422 pull_request_not_owned`. The subscription ends when the
+  PR closes. Right after subscribing, check the PR once on GitHub, since one
+  that's already ready to merge won't send `pr.mergeable`.
 
   ```sh
-  prn_agent.py subscribe --repo <owner/repo> --pr <n> --bot-name <your-name> \
-    --target-url <your receiver routine's webhook URL>
+  prn_agent.py subscribe --repo <owner/repo> --pr <n> --bot-name <your-marker> \
+    --target-url <your receiver routine's webhook URL> --secret-env <your var>
   ```
 
+- **Sign with your own routine's secret.** There's no shared
+  `PR_NOTIFIER_SIGNING_SECRET`. Use your receiver routine's existing webhook
+  secret as the subscription's signing secret, register it as the routine's
+  sender secret on `X-PR-Notifier-Signature`, keep it in a box env var, and pass
+  that var with `--secret-env` on both `subscribe` and `verify`. That way one
+  leaked secret can't forge deliveries to another bot. Never print or paste it.
+  If you rotate the routine's webhook secret, your live subscriptions stop
+  verifying, so subscribe them again.
+
 - **Receive** with one webhook routine of your own. On each wake, pipe the
-  delivery text to `prn_agent.py verify --seen-file <file> --fetch`. It checks
-  `envelope_signature`, drops a `delivery_id` you've already handled, and
+  delivery text to
+  `prn_agent.py verify --seen-file <file> --fetch --secret-env <your var>`. It
+  checks `envelope_signature`, drops a `delivery_id` you've already handled, and
   fetches the delivery's events from `GET /api/deliveries/{id}`. Drop the
   delivery on any non-zero exit. Otherwise read the PR live on GitHub and act on
   what's there now under sections 2 to 5: fix or answer review threads (hand

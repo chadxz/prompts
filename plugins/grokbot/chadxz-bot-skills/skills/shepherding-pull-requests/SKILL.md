@@ -101,10 +101,13 @@ secret it was created with.
   2. Take a per-PR lock before acting, with `flock -w 600` on a file on the
      box's local disk such as
      `/home/box/prn/<bot-name>/locks/<owner>-<repo>-<number>.lock`, so only
-     one run works a given PR at a time. Don't put it in a mounted bot store,
-     where `flock` may not behave the same, and keep your bot name in the path
-     since every bot shares the box. A small action log next to the lock, which
-     each run checks once it holds the lock, helps with the next step.
+     one run works a given PR at a time. `flock` doesn't work on mounted bot
+     stores (`/cursor/stores`), so don't put it there, and keep your bot name
+     in the path since every bot shares the box. Hold the lock with
+     `exec 9>"$lockfile" && flock -w 600 9` in a shell that stays open for the
+     whole run, since the lock drops when that shell exits. A small action log
+     next to the lock, which each run checks once it holds the lock, helps
+     with the next step.
   3. With the lock held, re-read the PR, ticket and any changes log live, and
      skip any step an earlier run already did: merge, closeout comment, Ready
      to Close move, log line, or a cloud agent already working this PR. Check

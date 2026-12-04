@@ -28,6 +28,13 @@ can't start Projects of their own. _Why:_ a Project keeps shared context across
 months of work and many PRs, runs agents in parallel, and can follow the PRs and
 CI it opens.
 
+Before launching a Project, check whether the feature already has one (with the
+CloudAgent tool, `list` with `kind: "projects"`, or the Project you used for the
+feature's earlier slices) and send new slices, phases, or added scope to that
+Project with a reply instead of launching a new one. Only launch a new Project
+for a genuinely new feature. _Why:_ the existing Project already holds the
+feature's context, plan, PRs, and decisions, and a second Project splits them.
+
 Once a feature has a Cursor Project, that Project builds and revises every
 deliverable for the feature: the plan, release announcements,
 working-backwards PDFs, art, and docs. The bot that launched the Project

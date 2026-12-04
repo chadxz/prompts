@@ -46,14 +46,18 @@ has the details.
   `x-pr-notifier-signature` header against its sender secret, and
   `prn_agent.py verify` checks `envelope_signature` with the `--secret-env`
   variable. So the sender secret, the subscribe secret and the verify secret
-  must hold the same value. Set the routine's sender secret yourself with
-  UpdateRoutine `set_sender_secret`, from a chmod 600 temp file you delete
-  afterward, and keep that same value in a box env var you pass with
-  `--secret-env` on both `subscribe` and `verify`. Don't rely on the routine's
-  own generated webhook secret, since that isn't the sender scheme. One leaked
-  secret then can't forge deliveries to another bot. Never print or paste it. If
-  you rotate the secret, your live subscriptions stop verifying, so subscribe
-  them again.
+  must hold the same value. Generate your own secret of at least 16 bytes into a
+  chmod 600 file in `/tmp`, set the routine's sender secret from it with
+  UpdateRoutine `set_sender_secret`, and delete the file. Keep that same value
+  in a box env var you pass with `--secret-env` on both `subscribe` and
+  `verify`. Don't rely on the routine's own generated webhook secret, since that
+  isn't the sender scheme. This works because you hand PR Notifier the secret in
+  the subscribe request, and it stores it on that subscription and signs both
+  the header and `envelope_signature` with it. The routine rejects a bad header
+  with `401`, and `verify` rechecks the body because the routine strips headers.
+  One leaked secret then can't forge deliveries to another bot. Never print or
+  paste it. If you rotate the secret, your live subscriptions stop verifying, so
+  subscribe them again.
 
 - **Receive** with one webhook routine of your own. On each wake, pipe the
   delivery text to

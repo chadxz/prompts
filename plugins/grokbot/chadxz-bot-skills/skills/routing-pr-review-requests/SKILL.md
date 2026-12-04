@@ -19,7 +19,7 @@ workspace. Chad confirmed it on Oct 27, 2026. The research behind it is in
 Doc Brown is the review coordinator. It's the only bot that posts review
 requests to humans, in Slack channels or DMs, and the only one that @-mentions
 people or teams on a PR to ask for review. One sender can dedupe the requests,
-so teams outside EE get one batch a day and a PR isn't pinged twice.
+so each team gets one batch a day and a PR isn't pinged twice.
 
 Every other bot that needs a review on a PR hands it to Doc Brown (agent id
 23ee08e5-5092-4d3a-8216-76e05aff4ed6) with SendToAgent, using priority: true.
@@ -32,6 +32,12 @@ convergint/platform-examples get no review request at all: don't hand them to
 Doc Brown, and Doc Brown doesn't post Slack asks for them. The PR notifier bot
 already posts them in the team Engineering Enablement GitHub channel, and the
 team reviews what shows up there. Every other repo still goes through Doc Brown.
+
+**Never ask Engineering Enablement.** No bot, Doc Brown included, sends the EE
+team a review ask, whether a post in any of its Slack channels or an @-mention
+of the team or its members on a PR, unless Chad asks for that specific one. The
+PR notifier bot's automated posts above aren't bot review asks, so they carry
+on.
 
 An ADR's LGTM ask to Chad isn't a team review request, so it keeps its own path.
 
@@ -49,7 +55,8 @@ those PRs to Doc Brown the same way, and never ask Chad to approve one.
    admin access to the repo (`gh api repos/{owner}/{repo}/teams`). The PR's
    pending team review requests (`reviewRequests`) also count.
 3. Engineering Enablement has admin access on every repo, so count it only where
-   CODEOWNERS names it.
+   CODEOWNERS names it. Even then, don't ask it for review unless Chad asks for
+   that specific one (see above).
 4. **Permission groups are never pinged:** isuite-repo-admins,
    isuite-deployment-approvers and all-engineering. For those repos, use the
    real owning team instead.
@@ -58,7 +65,7 @@ those PRs to Doc Brown the same way, and never ask Chad to approve one.
 
 | GitHub team(s)                                                                                                                                                                                                            | Slack channel                               |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| engineering-enablement                                                                                                                                                                                                    | #team-eng-enablement-internal (C08MGCF1FHN) |
+| engineering-enablement (only for an ask Chad requests)                                                                                                                                                                    | #team-eng-enablement-internal (C08MGCF1FHN) |
 | bizops-enablement, mulesoft-integration-leads, mulesoft-integration-contributors, salesforce-integration-leads, salesforce-integration-contributors, marketing-salesforce-contributors, oracle-leads, oracle-contributors | #team-bizops-enablement (C07GJ7PFKEJ)       |
 | gamma, profisee-contributors                                                                                                                                                                                              | #team-gamma (C07SZ8YTSBZ)                   |
 | alpha, qa-automation                                                                                                                                                                                                      | #team-alpha (C07T4J8CQ7L)                   |
@@ -104,13 +111,6 @@ bot hands it.
    sending rules in your instructions. Record what you sent, so the next pass
    can respect rule 5, and tell each bot that handed you a PR when its request
    went out.
-
-**Exception for #team-eng-enablement-internal (EE's own channel, C08MGCF1FHN):**
-EE's channel has none of the posting limits. The limits in rules 4 and 5 (one
-batched message per channel per day, holding the rest until the next weekday,
-and the once-every-2-business-days per-PR re-ask limit) don't apply there. EE
-asks and re-asks can go out on any pass when useful, without spamming the same
-PR more than once per pass. Weekdays only (rule 6) still applies.
 
 ## 4. Keeping the map current
 

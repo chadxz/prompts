@@ -40,14 +40,20 @@ has the details.
     --target-url <your receiver routine's webhook URL> --secret-env <your var>
   ```
 
-- **Sign with your own routine's secret.** There's no shared
-  `PR_NOTIFIER_SIGNING_SECRET`. Use your receiver routine's existing webhook
-  secret as the subscription's signing secret, register it as the routine's
-  sender secret on `X-PR-Notifier-Signature`, keep it in a box env var, and pass
-  that var with `--secret-env` on both `subscribe` and `verify`. That way one
-  leaked secret can't forge deliveries to another bot. Never print or paste it.
-  If you rotate the routine's webhook secret, your live subscriptions stop
-  verifying, so subscribe them again.
+- **Use one secret of your own in three places.** There's no shared
+  `PR_NOTIFIER_SIGNING_SECRET`. PR Notifier signs every delivery twice with the
+  subscription's `signing_secret`: your routine checks the
+  `x-pr-notifier-signature` header against its sender secret, and
+  `prn_agent.py verify` checks `envelope_signature` with the `--secret-env`
+  variable. So the sender secret, the subscribe secret and the verify secret
+  must hold the same value. Set the routine's sender secret yourself with
+  UpdateRoutine `set_sender_secret`, from a chmod 600 temp file you delete
+  afterward, and keep that same value in a box env var you pass with
+  `--secret-env` on both `subscribe` and `verify`. Don't rely on the routine's
+  own generated webhook secret, since that isn't the sender scheme. One leaked
+  secret then can't forge deliveries to another bot. Never print or paste it. If
+  you rotate the secret, your live subscriptions stop verifying, so subscribe
+  them again.
 
 - **Receive** with one webhook routine of your own. On each wake, pipe the
   delivery text to

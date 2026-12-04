@@ -74,13 +74,14 @@ slash command, so without it the agent sees skill names but can't read them.
      Everywhere else, it writes as itself or the bot it works through, and
      never posts or comments as Chad.
    - Never run `terraform apply` or other live writes unless the brief says so.
-7. **Babysit the PR, then report back.** It watches CI and review comments and
-   fixes what comes up, including merge conflicts, until the PR is ready to
-   merge: approved, checks green, no conflicts, no unresolved comments. It never
-   merges. As soon as the PR is ready, it ends its run with a final report that
-   links the PR. Ending the run is what wakes you, so it shouldn't keep polling
-   a ready PR or stop early while the PR still needs work. It never asks people
-   or teams for review. If a team's review is needed, you hand it to Doc Brown
+7. **Watch CI on the first push, then stand down.** It watches CI and fixes
+   what fails, including merge conflicts, until checks are green on its first
+   push. Then it ends its run with a final report that links the PR. It never
+   merges. Ending the run is what wakes you: subscribe to the PR with PR
+   Notifier right away (see the `shepherding-pull-requests` skill) and handle
+   reviews and the merge from its deliveries. Hand any code change back to an
+   agent, which stands down again once CI is green. It never asks people or
+   teams for review. If a team's review is needed, you hand it to Doc Brown
    (see `routing-pr-review-requests`), except in convergint/ee-monorepo and
    convergint/platform-examples, where the PR notifier posts it.
 

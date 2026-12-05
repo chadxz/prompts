@@ -17,8 +17,8 @@ there, not here.
 
 ## Watching your own PRs with PR Notifier
 
-PR Notifier wakes you when something happens on a PR you own, so you don't poll
-or keep a cloud agent running to watch it. Use ee-monorepo's
+PR Notifier wakes you when something happens on a PR you watch, so you don't
+poll or keep a cloud agent running to watch it. Use ee-monorepo's
 [`prn_agent.py`](https://github.com/convergint/ee-monorepo/blob/main/apps/pr-notifier/scripts/prn_agent.py)
 for these steps rather than writing your own API calls or signature check. The
 PR Notifier README's
@@ -28,7 +28,7 @@ has the details.
 ### Your signing secret
 
 You need two credentials. `PR_NOTIFIER_TOKEN` is one API token every bot shares,
-and `--bot-name` says which bot is calling. The signing secret is your own: you
+and `--label` says which bot is calling. The signing secret is your own: you
 send it, at least 16 bytes, in each subscribe request. PR Notifier stores it on
 that subscription and signs every delivery with it, in the
 `X-PR-Notifier-Signature` header and in `envelope_signature` in the body. PR
@@ -73,14 +73,16 @@ secret it was created with.
 - **Subscribe** when you open a PR, take one over, or a cloud agent stands down
   on one. That's a `one_off`, `"payload": "minimal"` subscription for
   `comment.created`, `review.changed` and `pr.mergeable`. Add `--post-merge` for
-  `pr.merged` only when the PR has post-merge work. `--bot-name` must match your
-  `opened-by-bot` marker (Mr. Miyagi's is `kaizen`), or subscribe returns
-  `422 pull_request_not_owned`. The subscription ends when the PR closes. Right
-  after subscribing, check the PR once on GitHub, since one that's already
-  ready to merge won't send `pr.mergeable`.
+  `pr.merged` only when the PR has post-merge work. Pass your bot's name as
+  `--label` (Mr. Miyagi's is `kaizen`); it identifies and keys the subscription.
+  Subscriptions don't need bot ownership anymore: you can watch any open PR in a
+  repo the token can read, with no `opened-by-bot` marker or bot label on it.
+  `--bot-name` still works as a hidden alias for `--label`. The subscription
+  ends when the PR closes. Right after subscribing, check the PR once on GitHub,
+  since one that's already ready to merge won't send `pr.mergeable`.
 
   ```sh
-  prn_agent.py subscribe --repo <owner/repo> --pr <n> --bot-name <your-marker> \
+  prn_agent.py subscribe --repo <owner/repo> --pr <n> --label <your-bot-name> \
     --target-url <your receiver routine's webhook URL> \
     --secret-env ROUTINE_WEBHOOK_SECRET_<ID>
   ```

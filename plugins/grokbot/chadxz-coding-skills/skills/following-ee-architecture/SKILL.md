@@ -72,10 +72,14 @@ RFC, before you write any "Rejected because" line, and when you review a design.
    design follows "Databases, internal APIs, and Temporal" below:
    - Separate apps don't share database access; only multiple deployables of a
      single app may share one.
-   - Cross-app and cross-environment calls go over an authenticated internal API
-     (Entra workload identity JWTs, not `authenticationGate`, shared database
-     roles, or direct cluster or vault access), and internal REST APIs follow
-     REST semantics and stay separate from MCP surfaces.
+   - Cross-app calls go over an authenticated internal API, never shared
+     database roles. In-cluster callers use audience-bound Kubernetes service
+     account tokens; calls that leave the cluster use Entra workload identity
+     JWTs. Internal REST APIs follow REST semantics and stay separate from MCP
+     surfaces.
+   - Per-cluster data that production needs flows through a registry (each
+     cluster writes its own part, production reads it and manages the global
+     work), never through direct access to another cluster or its vaults.
    - Actions that must be idempotent together live in one Temporal activity
      (unless it checkpoints progress with heartbeats), and service calls from
      activities are idempotent.
@@ -139,15 +143,31 @@ An app that needs another app's data or actions calls that app's API, never its
 database. Internal REST APIs follow REST semantics. Keep a REST API separate
 from an app's MCP surface, sharing code only where that's simpler.
 
-Authenticate service-to-service calls without passwords or static secrets. Use
-Entra workload identity JWTs and validate the issuer, audience, and the caller's
-exact client or object ID (see `docs/oidc-calls-to-platform-apps.md` in
-`ee-monorepo` for how platform apps validate OIDC JWTs). Use a static API key
-only as a documented last resort. The platform's `authenticationGate` admits
-people only today, not service callers.
+Authenticate service-to-service calls without passwords or static secrets:
 
-Cross-environment calls go over an authenticated API like this, never through
-direct access to the other environment's cluster or vaults.
+- **Inside one cluster:** the caller sends a projected Kubernetes service
+  account token whose audience is the target API's URL. The target checks the
+  issuer, the audience, and that the token's subject is on its allow list.
+  Kubernetes issues and rotates these tokens, so there's no app registration or
+  stored secret. Platform default-deny `allowedCallers` controls the network
+  path but isn't authentication on its own. See `docs/in-cluster-service-calls.md`
+  in `ee-monorepo`.
+- **Leaving the cluster:** use Entra workload identity JWTs and validate the
+  issuer, audience, and the caller's exact client or object ID (see
+  `docs/oidc-calls-to-platform-apps.md` in `ee-monorepo`).
+
+Use a static API key only as a documented last resort. The platform's
+`authenticationGate` admits people only, not service callers.
+
+### Data from several clusters
+
+When production needs data from every cluster, follow the authentication gate's
+registry pattern: each cluster's workload writes its own part to a registry
+(hardened Azure Blob storage, one container per environment, each cluster's
+identity writes only its own), and production reads the registry and does the
+global work. New clusters just start reporting. Never give one environment
+direct access to another environment's cluster or vaults, and don't build a
+cross-environment API for this.
 
 ### Temporal
 

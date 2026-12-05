@@ -40,7 +40,7 @@ on against its source path.
 ## Check before you propose
 
 Do this before you write the Approach or Decision section of a design, ADR, or
-RFC, and again before you write any "Rejected because" line.
+RFC, before you write any "Rejected because" line, and when you review a design.
 
 1. **Name the need in plain terms.** Say what the design has to do, not which
    tool does it: "run something on a schedule", "retry an HTTP call for 15
@@ -68,7 +68,18 @@ RFC, and again before you write any "Rejected because" line.
    the code from steps 3 and 4 is what we do now.
 7. **Start from the existing pattern.** Build it the way the newest app does,
    unless a different approach fits this problem better.
-8. **If you diverge, say so in the design.** See the next section.
+8. **Check the rules for databases, internal APIs, and Temporal.** Confirm the
+   design follows "Databases, internal APIs, and Temporal" below:
+   - Separate apps don't share database access; only multiple deployables of a
+     single app may share one.
+   - Cross-app and cross-environment calls go over an authenticated internal API
+     (Entra workload identity JWTs, not `authenticationGate`, shared database
+     roles, or direct cluster or vault access), and internal REST APIs follow
+     REST semantics and stay separate from MCP surfaces.
+   - Actions that must be idempotent together live in one Temporal activity
+     (unless it checkpoints progress with heartbeats), and service calls from
+     activities are idempotent.
+9. **If you diverge, say so in the design.** See the next section.
 
 ## When you diverge from what's there
 
@@ -109,6 +120,41 @@ real trade-off was narrower: workflow determinism rules and a second deployment,
 against hand-rolled timers, retries, and a delivery log in Postgres. That's a
 fair debate to have, but it has to start from what the platform already gives
 you.
+
+## Databases, internal APIs, and Temporal
+
+These rules apply across EE platform designs and reviews, alongside the patterns
+in running code.
+
+### Databases
+
+Separate applications never share database access. Only multiple deployables of
+a single application may share a database, such as a worker and a web app (or
+other deployables of that same app). When an application needs another
+application's data, it calls that application's API instead.
+
+### Internal APIs between apps
+
+An app that needs another app's data or actions calls that app's API, never its
+database. Internal REST APIs follow REST semantics. Keep a REST API separate
+from an app's MCP surface, sharing code only where that's simpler.
+
+Authenticate service-to-service calls without passwords or static secrets. Use
+Entra workload identity JWTs and validate the issuer, audience, and the caller's
+exact client or object ID (see `docs/oidc-calls-to-platform-apps.md` in
+`ee-monorepo` for how platform apps validate OIDC JWTs). Use a static API key
+only as a documented last resort. The platform's `authenticationGate` admits
+people only today, not service callers.
+
+Cross-environment calls go over an authenticated API like this, never through
+direct access to the other environment's cluster or vaults.
+
+### Temporal
+
+Put actions that must be idempotent together in a single activity, which
+succeeds or fails as a unit. The exception is an activity that checkpoints its
+progress with heartbeats so a retry resumes safely. Make calls to other services
+from activities idempotent, for example keyed by a request ID.
 
 ## Writing it into an ADR or RFC
 

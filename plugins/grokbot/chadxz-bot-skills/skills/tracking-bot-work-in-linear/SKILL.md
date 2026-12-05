@@ -135,7 +135,7 @@ to Triage or Todo with a comment saying why.
   check is that the deploy is live and the error hasn't recurred since. Never
   hold a ticket open for verification more than a day after its deploy, even
   when its Done-when asks for a longer watch such as 7 days without the error
-  (Chad, Dec 3, 2026, on EE-2471). Each run, owning bots' hourly or backlog
+  (Chad, Dec 3, 2026). Each run, owning bots' hourly or backlog
   routines re-check their In Review tickets whose PRs have merged, and
   reconcile each one once its post-merge steps and check are done.
 - **Post-merge steps are yours.** Do them yourself, especially small ones,

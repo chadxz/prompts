@@ -72,6 +72,9 @@ RFC, before you write any "Rejected because" line, and when you review a design.
    design follows "Databases, internal APIs, and Temporal" below:
    - Separate apps don't share database access; only multiple deployables of a
      single app may share one.
+   - Schema changes follow expand and contract: additive, backward-compatible
+     changes ship first, and drops, renames, or tightened constraints come in a
+     later change once the expand is live in production.
    - Cross-app calls go over an authenticated internal API, never shared
      database roles. In-cluster callers use audience-bound Kubernetes service
      account tokens; calls that leave the cluster use Entra workload identity
@@ -136,6 +139,14 @@ Separate applications never share database access. Only multiple deployables of
 a single application may share a database, such as a worker and a web app (or
 other deployables of that same app). When an application needs another
 application's data, it calls that application's API instead.
+
+Schema changes follow expand and contract. Old pods keep running during a
+rolling deploy, and rollback has to stay possible, so a migration never breaks
+the code that's running now. Expand first with additive, backward-compatible
+changes (new tables, nullable or defaulted columns) and code that works with
+both shapes. Contract (drop a column, rename, tighten NOT NULL, change a type) in
+a later change, merged only after the expand is live and healthy in production.
+A rename is an expand, a backfill, then a contract.
 
 ### Internal APIs between apps
 

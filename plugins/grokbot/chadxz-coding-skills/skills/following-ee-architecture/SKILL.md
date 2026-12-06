@@ -82,7 +82,7 @@ RFC, before you write any "Rejected because" line, and when you review a design.
      surfaces.
    - Per-cluster data that production needs flows through a registry (each
      cluster writes its own part, production reads it and manages the global
-     work), never through direct access to another cluster or its vaults.
+     work), never through direct access to another cluster.
    - Actions that must be idempotent together live in one Temporal activity
      (unless it checkpoints progress with heartbeats), and service calls from
      activities are idempotent.
@@ -177,8 +177,10 @@ registry pattern: each cluster's workload writes its own part to a registry
 (hardened Azure Blob storage, one container per environment, each cluster's
 identity writes only its own), and production reads the registry and does the
 global work. New clusters just start reporting. Never give one environment
-direct access to another environment's cluster or vaults, and don't build a
-cross-environment API for this.
+direct access to another environment's cluster, and don't build a
+cross-environment API for this. Vaults are different: one 1Password Connect
+server can serve every environment's vaults, so a production workload may hold
+a Connect token scoped to staging vaults it manages.
 
 ### Temporal
 

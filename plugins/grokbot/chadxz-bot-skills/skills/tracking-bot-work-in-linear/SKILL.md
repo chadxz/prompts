@@ -54,9 +54,11 @@ PR. Never attach a new PR to a ticket that's already Ready to Close or Done.
 
 Before you create a ticket or start a fix, search for work someone already did
 or is doing, so you don't duplicate it: open PRs and PRs merged in the last 14
-days, by any author, for the test or file name, open EE tickets with any label,
-in-flight ADRs (`docs/adrs`), and existing shared libraries that already cover
-the same problem or app. If one covers it, build on it instead.
+days, by any author, for the test or file name, open EE tickets with any label
+(note which bot's label each carries), in-flight ADRs (`docs/adrs` and open ADR
+PRs), and existing shared libraries that already cover the same problem or app.
+If one covers it, build on it instead. If you take over a ticket that carries
+another bot's label, tell that bot when you do.
 
 ## Work for later goes to Marty
 

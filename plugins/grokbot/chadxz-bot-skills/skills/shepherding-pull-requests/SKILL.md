@@ -201,11 +201,9 @@ matches the inventory count for each repo.
   convergint/ee-monorepo and convergint/platform-examples get no review request
   at all; the PR notifier bot posts them. No bot sends the Engineering
   Enablement team a review ask, in its Slack channels or by @-mentioning the
-  team or its members, unless Chad asks for that specific one. Doc Brown uses
-  the skill to find each team's channel and decide whether to ping. It holds the
-  rules for ready PRs only, at most one batched message per team channel per
-  day, each PR at most once every 2 business days, and weekdays only. Include
-  the owner's PRs in other org repos as well, found with
+  team or its members, unless Chad asks for that specific one. Doc Brown finds
+  each team's channel and applies the pacing rules in that skill. Include the
+  owner's PRs in other org repos as well, found with
   `gh search prs --owner <org> --author <owner> --state open --draft=false`.
 - Merge the ones you opened when they're ready (see section 5). Leave the
   owner's own PRs and other bots' PRs unmerged unless you're specifically asked
@@ -337,8 +335,10 @@ This only works when the target branch requires conversation resolution
 `required_conversation_resolution` on classic branch protection). Check that
 first. If it isn't required, also convert the PR to draft.
 
-Resolve the thread yourself when you're ready to release the hold. Never merge a
-PR that still has an open hold thread from someone else.
+Resolve the thread yourself when you're ready to release the hold, after you
+check each requirement it names live (the apply ran, the other PR deployed, the
+secret or item exists), not from memory or a plan. Never merge a PR that still
+has an open hold thread from someone else.
 
 **Always hold a PR that has a sequencing requirement.** Whenever you see that
 merging or deploying a PR before something else happens would break systems or
@@ -422,9 +422,10 @@ Make sure nothing is left hanging:
 - Manual steps in the PR body are done. Do them yourself rather than splitting
   them into a new ticket, unless you truly can't.
 - Follow-ups from threads or the PR body are tracked.
-- Once no step is still open, the work ticket is moved to the team's
-  finished-but-not-closed status, with a comment that says why, such as the
-  merge and the check that passed (see `tracking-bot-work-in-linear`).
+- Once no step is still open and the live check has passed, move the work ticket
+  to Ready to Close, never Done, within a day of the deploy, with a comment that
+  says why, such as the merge and the check that passed (see
+  `tracking-bot-work-in-linear`).
 
 ## 7. Broken CI
 

@@ -113,11 +113,11 @@ to Triage or Todo with a comment saying why.
   after the merge (an apply, a rollout, cleanup) don't keep a ticket out of In
   Review. List them in a ticket comment, and the ticket stays In Review until
   they're done.
-- **Ready to Close:** merged, verified live, and every post-merge step and
-  Done-when item is done. When Chad says to close a ticket, he means Ready to
-  Close. Move a ticket to Done only when Chad explicitly asks for Done. The team
-  closes Ready to Close tickets at Monday planning, so don't list them as
-  waiting on Chad or remind him to close them.
+- **Ready to Close:** merged, verified live within a day of its deploy, and
+  every post-merge step and Done-when item is done. When Chad says to close a
+  ticket, he means Ready to Close. Move a ticket to Done only when Chad
+  explicitly asks for Done. The team closes Ready to Close tickets at Monday
+  planning, so don't list them as waiting on Chad or remind him to close them.
 - **Canceled:** only when Chad drops the work.
 
 ### Keeping the status true
@@ -130,14 +130,14 @@ to Triage or Todo with a comment saying why.
   an agent to follow the post-merge deploy or apply. PR watch subscriptions
   close on merge, so a PR watcher is not a follow-up. If the check can't finish
   in that turn, update the ticket comment with the exact remaining check and
-  when the next run will do it. Check a fix within a day of its deploy, then
-  move the ticket to Ready to Close. For 'errors haven't come back' work, the
-  check is that the deploy is live and the error hasn't recurred since. Never
-  hold a ticket open for verification more than a day after its deploy, even
-  when its Done-when asks for a longer watch such as 7 days without the error
-  (Chad, Dec 3, 2026). Each run, owning bots' hourly or backlog
-  routines re-check their In Review tickets whose PRs have merged, and
-  reconcile each one once its post-merge steps and check are done.
+  when the next run will do it. Verify a fix within a day of its deploy, then
+  move the ticket to Ready to Close, not Done. For 'errors haven't come back'
+  work, the check is that the deploy is live and the error hasn't recurred
+  since. Never hold a ticket open for verification more than a day after its
+  deploy, even when its Done-when asks for a longer watch such as 7 days
+  without the error. Each run, owning bots' hourly or backlog routines re-check
+  their In Review tickets whose PRs have merged, and reconcile each one once
+  its post-merge steps and check are done.
 - **Post-merge steps are yours.** Do them yourself, especially small ones,
   rather than splitting them into new tickets. Split a step out only when you
   truly can't do it, such as when it needs access Chad doesn't have either, and

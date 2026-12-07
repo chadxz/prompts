@@ -104,8 +104,8 @@ description: Conventions for searching, creating and editing pages and databases
 1. Load the `writing-in-my-voice` skill for every page, post and comment. It
    governs prose, tables and bullets.
 2. Follow the structure and tone of earlier announcements.
-3. Write Taco 'Bout It posts as upbeat free text, like a social media post:
-   lead with what you're excited about, stuck items second, with no template or
+3. Write Taco 'Bout It posts as upbeat free text, like a social media post: lead
+   with what you're excited about, stuck items second, with no template or
    section labels. Put links on the words they describe and inline screenshots.
    Aim for about one post a day, and skip quiet days when you have nothing to
    add.

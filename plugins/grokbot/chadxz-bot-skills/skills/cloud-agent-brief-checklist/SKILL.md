@@ -13,12 +13,12 @@ collaborators, not script runners: share the context, the goal, and any design
 that's already decided, then let them work out how to solve it. Your job is to
 check, support, and review the work, not to dictate each step.
 
-The agent already has a lot. It picks skills by their descriptions, so it'll
-use `chadxz-coding-skills` (commits, PRs, bot PR markers, writing in Chad's
-voice, RFCs, docs, Notion) once it knows it's working on Chad's behalf through
-one of his bots and the skill files are on disk (see below). It reads the
-repository's root `AGENTS.md`. It has its own Linear, Slack,
-Notion, Datadog, and GitHub tools, so it can fetch records itself.
+The agent already has a lot. It picks skills by their descriptions, so it'll use
+`chadxz-coding-skills` (commits, PRs, bot PR markers, writing in Chad's voice,
+RFCs, docs, Notion) once it knows it's working on Chad's behalf through one of
+his bots and the skill files are on disk (see below). It reads the repository's
+root `AGENTS.md`. It has its own Linear, Slack, Notion, Datadog, and GitHub
+tools, so it can fetch records itself.
 
 ## Before you write it
 
@@ -33,10 +33,10 @@ Notion, Datadog, and GitHub tools, so it can fetch records itself.
    or tell the agent not to have a ticket, however small the change. Work in
    `chadxz/prompts` never gets a ticket or a PR; it's committed straight to
    `main`, and the brief must say "commit to main, no PR".
-3. **Steps outside the repo are yours.** A cloud agent can't reach Chad's Mac
-   or vendor consoles. List any console or live setup step the work needs and
-   do it yourself (see `using-codex-for-mac-browser-work`), before the agent
-   finishes if you can, so the PR ships with real values. If the agent must use
+3. **Steps outside the repo are yours.** A cloud agent can't reach Chad's Mac or
+   vendor consoles. List any console or live setup step the work needs and do it
+   yourself (see `using-codex-for-mac-browser-work`), before the agent finishes
+   if you can, so the PR ships with real values. If the agent must use
    placeholders, tell it to name each one in its final report, not to call them
    a manual or human step, and not to leave a review thread saying so.
 
@@ -69,20 +69,20 @@ slash command, so without it the agent sees skill names but can't read them.
 6. **Hard limits.**
    - Never merge with `--admin` or bypass branch protections or checks.
    - No secrets or tokens in output, commits, PRs, or comments.
-   - Working on Chad's behalf doesn't mean speaking as him. The PR title,
-     body, and commits appear under chadxz and use Chad's first person.
-     Everywhere else, it writes as itself or the bot it works through, and
-     never posts or comments as Chad.
+   - Working on Chad's behalf doesn't mean speaking as him. The PR title, body,
+     and commits appear under chadxz and use Chad's first person. Everywhere
+     else, it writes as itself or the bot it works through, and never posts or
+     comments as Chad.
    - Never run `terraform apply` or other live writes unless the brief says so.
-7. **Watch CI on the first push, then stand down.** It watches CI and fixes
-   what fails, including merge conflicts, until checks are green on its first
-   push. Then it ends its run with a final report that links the PR. It never
-   merges. Ending the run is what wakes you: subscribe to the PR with PR
-   Notifier right away (see the `shepherding-pull-requests` skill) and handle
-   reviews and the merge from its deliveries. Hand any code change back to an
-   agent, which stands down again once CI is green. It never asks people or
-   teams for review. If a team's review is needed, you hand it to Doc Brown
-   (see `routing-pr-review-requests`), except in convergint/ee-monorepo and
+7. **Watch CI on the first push, then stand down.** It watches CI and fixes what
+   fails, including merge conflicts, until checks are green on its first push.
+   Then it ends its run with a final report that links the PR. It never merges.
+   Ending the run is what wakes you: subscribe to the PR with PR Notifier right
+   away (see the `shepherding-pull-requests` skill) and handle reviews and the
+   merge from its deliveries. Hand any code change back to an agent, which
+   stands down again once CI is green. It never asks people or teams for review.
+   If a team's review is needed, you hand it to Doc Brown (see
+   `routing-pr-review-requests`), except in convergint/ee-monorepo and
    convergint/platform-examples, where the PR notifier posts it.
 
 Add these when they apply:
@@ -91,8 +91,8 @@ Add these when they apply:
   with an ADR at the bottom. An ADR PR holds only the ADR, and the agent stops
   babysitting once it's ready for Chad's LGTM.
 - **Docs.** User and team documentation goes to Notion, not Git.
-- **Model for deep work.** For architecture, design, an ADR, a complex
-  feature, or deep problem solving, launch with `claude-fable-5-2` and
+- **Model for deep work.** For architecture, design, an ADR, a complex feature,
+  or deep problem solving, launch with `claude-fable-5-2` and
   `model_params.effort: medium`.
 - **Delegated reviews.** See below.
 
@@ -110,10 +110,10 @@ Keep the brief short. If it runs long, it's probably carrying dumps.
 Cloud agents can't post as chadxz: their GitHub token belongs to the Cursor app
 and only covers the launch repository, and Linear's review tools strip HTML
 comments and re-host images. So a review brief tells the agent what to check,
-what not to repeat, and whose voice to use, and tells it not to post anything
-to GitHub, Linear, or through its PR tool. Never let an agent test which
-account a tool posts as on a live PR. For each PR, it ends its run with a JSON
-review payload:
+what not to repeat, and whose voice to use, and tells it not to post anything to
+GitHub, Linear, or through its PR tool. Never let an agent test which account a
+tool posts as on a live PR. For each PR, it ends its run with a JSON review
+payload:
 
 ```json
 {
@@ -136,8 +136,8 @@ review payload:
 
 `start_line` is optional; include it only for a comment that spans several
 lines. Every `body` is final Markdown that ends with the `<!-- bot:<label> -->`
-marker, and any GIF is a GIPHY media URL the agent checked returns 200. You
-post the payload with your own `gh`:
+marker, and any GIF is a GIPHY media URL the agent checked returns 200. You post
+the payload with your own `gh`:
 `gh api repos/<owner>/<repo>/pulls/<n>/reviews --input payload.json`.
 
 Include the approval rule in every review brief: when each problem is spelled
@@ -145,9 +145,9 @@ out in an inline or file-level review comment the author can fix and resolve,
 set `event` to `APPROVE` instead of `REQUEST_CHANGES`, since the repo's
 conversation-resolution requirement gates the merge on those threads. **Any
 change expected before merge MUST be posted in `comments` as an inline or
-file-level review comment**, never only in the approval `body` or a top-level
-PR comment, since the author can miss it there. Blocking (`REQUEST_CHANGES` or
+file-level review comment**, never only in the approval `body` or a top-level PR
+comment, since the author can miss it there. Blocking (`REQUEST_CHANGES` or
 withholding approval) is only for real safety, security, or correctness
-problems, or design disagreements the author needs to discuss. A broken CI
-check with an obvious fix, such as a stale `CODEOWNERS` line, isn't one of
-those, and non-blocking design feedback never holds an approval.
+problems, or design disagreements the author needs to discuss. A broken CI check
+with an obvious fix, such as a stale `CODEOWNERS` line, isn't one of those, and
+non-blocking design feedback never holds an approval.

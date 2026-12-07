@@ -19,8 +19,8 @@ the CLI has no command for what's asked.
 
 - It runs on Chad's Mac, where its credentials live, from the ee-monorepo main
   worktree at `~/src/convergint/ee-monorepo/main`.
-- Run it with `mise //tools/onboard:run -- <tool> <command> ...`. That builds the
-  binary first. The built binary is at `tools/onboard/dist/onboard`.
+- Run it with `mise //tools/onboard:run -- <tool> <command> ...`. That builds
+  the binary first. The built binary is at `tools/onboard/dist/onboard`.
 - If a command is missing or behaves oddly, fast-forward the main worktree and
   try again. The repo's shared git config has `core.bare=true`, so git there
   needs `GIT_DIR` set to `.../ee-monorepo/.git/worktrees/main` and

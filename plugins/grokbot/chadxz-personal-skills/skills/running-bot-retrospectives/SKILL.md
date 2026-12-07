@@ -27,15 +27,14 @@ tend to claim success they haven't verified.
 - For each bot, read its conversations since the last retro with ReadTranscript.
   Collect 2 to 4 concrete moments: wins, friction, retries, corrections from the
   user, blocked steps, and handoffs between bots. At least one moment should be
-  a wait (work that sat on the user, the Mac, a review, another bot or a
-  routine wake), not only a rule check. Real examples make for better
-  questions than generic ones. Each read is capped at a few dozen messages, so
-  page back with the `before` value each result gives until you reach the start
-  of the period; user messages carry timestamps you can search to find day
-  boundaries. Don't settle for the newest slice. Transcript search can stop at a
-  bot's newest 2000 messages and doesn't page its Slack sessions separately, so
-  read busy bots in day-sized slices and say in the report which reads were
-  partial.
+  a wait (work that sat on the user, the Mac, a review, another bot or a routine
+  wake), not only a rule check. Real examples make for better questions than
+  generic ones. Each read is capped at a few dozen messages, so page back with
+  the `before` value each result gives until you reach the start of the period;
+  user messages carry timestamps you can search to find day boundaries. Don't
+  settle for the newest slice. Transcript search can stop at a bot's newest 2000
+  messages and doesn't page its Slack sessions separately, so read busy bots in
+  day-sized slices and say in the report which reads were partial.
 - Pull two flow numbers per bot for the week, from transcripts and Linear:
   - **Wait ledger:** each item that sat waiting, on what (the user, the Mac, a
     review, another bot, a routine wake, a tool or permission block), and
@@ -45,8 +44,8 @@ tend to claim success they haven't verified.
     tickets moved back a status, and any correction the bot has had before.
     Before calling something a repeat, check the user's later messages for an
     override of the earlier rule; following a newer instruction isn't a repeat.
-  Also list slowdowns raised in earlier retros that are still open, with their
-  age. Rough numbers are fine; they back up what bots say, not grade them.
+    Also list slowdowns raised in earlier retros that are still open, with their
+    age. Rough numbers are fine; they back up what bots say, not grade them.
 - Scheduled runs and background workers may not be able to read conversations
   even when your main chat can. If so, have the scheduled run do the parts that
   don't need conversations (tickets, PRs, files, Pages) and end its report with
@@ -89,19 +88,18 @@ guessing?" Record the format you chose and why.
 - Ask it to cover what's working well, what didn't go well, and what it'll
   change in its own process. If it drifts into a status report of work done,
   steer back to what got in its way.
-- Whatever the format, end the opener with the speed questions, tied to its
-  wait ledger:
-  1. Where did work sit waiting this week, on what, and for how long? Which
-     wait cost the most?
+- Whatever the format, end the opener with the speed questions, tied to its wait
+  ledger:
+  1. Where did work sit waiting this week, on what, and for how long? Which wait
+     cost the most?
   2. What's one thing that, if it were changed, would make you twice as fast,
      whether or not you feel you have the power to change it? Anything counts:
      tools, access, rules, the user's habits, other bots, the platform, or how
-     the bots are set up.
-  Leave question 3 out of the opener. Ask it in your follow-up, only after the
-  bot has answered question 2 freely, so it never narrows question 2:
-  3. What part of that could you change yourself?
-  In the opener, also add one rotating lens question, a different one each
-  week:
+     the bots are set up. Leave question 3 out of the opener. Ask it in your
+     follow-up, only after the bot has answered question 2 freely, so it never
+     narrows question 2:
+  3. What part of that could you change yourself? In the opener, also add one
+     rotating lens question, a different one each week:
   - Relearning: what did you re-figure out, re-ask or get told again? Where
     should it have been waiting for you?
   - Handoffs: which handoff lost context or bounced back? What would let one
@@ -110,13 +108,13 @@ guessing?" Record the format you chose and why.
     the first time?
   - Noise: which rule, check or routine step slows you without catching
     anything? What happens if we drop it?
-  - Juggling: what stalled because something else took the turn?
-  Waits on the user are in scope, and so are fixes only the user or the
-  platform can make. Don't filter answers by feasibility during the retro.
-  Sort them afterward into what the bot can change itself, what another bot or
-  you can change, and what goes to the user.
-- Also ask whether it asked a person, the user or another bot to do something
-  it could have done itself. Treat a yes as a rule slip and fix its source.
+  - Juggling: what stalled because something else took the turn? Waits on the
+    user are in scope, and so are fixes only the user or the platform can make.
+    Don't filter answers by feasibility during the retro. Sort them afterward
+    into what the bot can change itself, what another bot or you can change, and
+    what goes to the user.
+- Also ask whether it asked a person, the user or another bot to do something it
+  could have done itself. Treat a yes as a rule slip and fix its source.
 - In the same first message, ask where each takeaway should live and whether
   it's already done (with evidence) or needs the user. That gets a complete
   answer in one reply instead of several rounds.
@@ -125,25 +123,24 @@ guessing?" Record the format you chose and why.
   the chat where they said them, so the bot can check it by reading that chat.
   Delegated approval doesn't reach a bot's skill saves: the platform blocks a
   skill write that another agent's message triggered, so the bot asks the user
-  to say "save it" in the bot's own chat.
-  Some careful bots will still want the user's yes directly, and that's fine:
-  tell the bot to ask the user itself in its own chat, rather than relaying the
-  question or arguing. Most bots do want it, so also ask each bot to gather
-  every change that needs the user into one batched ask, rather than sending
-  several separate questions. When a bot's ask is a decision about how the bots
-  work (permissions, memory access, ownership across bots), collect it into your
-  report's Needs-the-user questions so the user gets one batched ask; the bot
-  still asks the user itself only for changes to its own setup. Tie each prep
-  moment to one specific question in the opener; that gets a complete answer in
-  one reply. When a bot claims something was done in an earlier week, name the
-  evidence you want in the opener (routine id and run time, PR, ticket
-  comment). Asking each bot to quote last week's saves in the opener got
-  verified answers in one round. When a moment involves another bot, name which
-  bot did what and when (for example "Cully's 8:32 AM sweep moved EE-2355"),
-  and check timestamps before saying which bot should have caught a duplicate;
-  bots correct a wrong premise, and that costs a round. Don't add
-  rules that push bots to escalate to the user; prefer clear guidance they can
-  follow on their own.
+  to say "save it" in the bot's own chat. Some careful bots will still want the
+  user's yes directly, and that's fine: tell the bot to ask the user itself in
+  its own chat, rather than relaying the question or arguing. Most bots do want
+  it, so also ask each bot to gather every change that needs the user into one
+  batched ask, rather than sending several separate questions. When a bot's ask
+  is a decision about how the bots work (permissions, memory access, ownership
+  across bots), collect it into your report's Needs-the-user questions so the
+  user gets one batched ask; the bot still asks the user itself only for changes
+  to its own setup. Tie each prep moment to one specific question in the opener;
+  that gets a complete answer in one reply. When a bot claims something was done
+  in an earlier week, name the evidence you want in the opener (routine id and
+  run time, PR, ticket comment). Asking each bot to quote last week's saves in
+  the opener got verified answers in one round. When a moment involves another
+  bot, name which bot did what and when (for example "Cully's 8:32 AM sweep
+  moved EE-2355"), and check timestamps before saying which bot should have
+  caught a duplicate; bots correct a wrong premise, and that costs a round.
+  Don't add rules that push bots to escalate to the user; prefer clear guidance
+  they can follow on their own.
 - Retros span turns. A reply arrives on a later turn, so track which bots you're
   still waiting on. If a bot hasn't replied by the end of the day, note it and
   move on.
@@ -184,9 +181,9 @@ learning. Only some of it is an action.
   yourself; the shared skills aren't another bot's setup.
 - Keep fixes simple: the smallest change to a bot's habits, skill or files that
   solves the real problem seen this week, not a framework for edge cases nobody
-  has hit. When a change rolls out to every bot (a routine prompt, a receiver,
-  a secret), prove it end to end on one bot first, then send the rest one
-  tested recipe.
+  has hit. When a change rolls out to every bot (a routine prompt, a receiver, a
+  secret), prove it end to end on one bot first, then send the rest one tested
+  recipe.
 - **Needs the user:** only decisions about how the bots work, such as
   permissions, access, who owns what across bots, outside-facing behavior, or
   spending. Normal work questions (scope of a task, settings, tickets) go to the
@@ -226,12 +223,11 @@ matter.
   how the bot classified the action at the time (for example a relay or a nudge
   rather than an ask); rules often miss because the action was filed under a
   different name, and the fix is naming that case in the rule. When a bot held
-  back and the user
-  reversed it, ask the bot to name the rule it read and check whether it was
-  following an earlier user rule literally before calling it over-caution; if
-  so, the fix is the rule's missing exception. When it closes, write it to the
-  running retro Page right away, not just to memory, so the Page doesn't fall
-  behind before the weekly retro.
+  back and the user reversed it, ask the bot to name the rule it read and check
+  whether it was following an earlier user rule literally before calling it
+  over-caution; if so, the fix is the rule's missing exception. When it closes,
+  write it to the running retro Page right away, not just to memory, so the Page
+  doesn't fall behind before the weekly retro.
 - **Monthly health check:** at the first retro of each month, each bot rates
   itself green, yellow or red with a trend on role clarity, instructions helping
   vs adding noise, tool fit, handoffs, follow-through, flow (waiting and
@@ -262,17 +258,16 @@ finishes, so the way the project went improves future projects.
 - **Land the learnings where future work will read them:** for each takeaway,
   name the exact home and the change: a shared skill by default, or the bot's
   own skill, instructions or memory only when it applies to that bot alone, a
-  repo's agent instructions (AGENTS.md,
-  CONTRIBUTING.md, or similar), or a team file. Prefer updating an existing
-  skill or file over adding a new rule.
+  repo's agent instructions (AGENTS.md, CONTRIBUTING.md, or similar), or a team
+  file. Prefer updating an existing skill or file over adding a new rule.
 - **Who makes the change:** the bot makes changes to its own setup itself and
   confirms with evidence. Repo instruction changes go through a pull request
   from the bot that owns that repo work. The user's standing rule is that
   learnings go into the shared skills by default (see section 5), so make those
   edits without asking: commit straight to main, skip a file that has a
   conflicting open PR, and report what changed. New team rules and role changes
-  still go to the user for a decision. You stay read-only
-  toward other bots' setups.
+  still go to the user for a decision. You stay read-only toward other bots'
+  setups.
 - **Record it:** when a project retro closes, write it to the running retro Page
   right away, not just to memory.
 - **Follow through:** verify at the next follow-through check that each change
@@ -293,8 +288,8 @@ Save durable memory of:
 
 - Send the user a short chat summary: what's working, the shared patterns, the
   top waits (on what, roughly how long, and the fix), the questions that need
-  them, and action items with an owner, expected result and done check for
-  each. Learnings go in their own short list.
+  them, and action items with an owner, expected result and done check for each.
+  Learnings go in their own short list.
 - Update the one running retro Page (shared challenges, learnings, action items,
   formats used) rather than creating a new Page each time.
 

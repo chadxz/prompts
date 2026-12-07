@@ -23,10 +23,10 @@ it, not from labels. The PR shows Chad as the author, the same way Linear does.
 If you're a cloud agent working on Chad's behalf, `<name>` is the bot you're
 working through, the one your brief names, not yourself.
 
-- Use the bot's name in lowercase with hyphens for spaces: `cully`,
-  `doc-brown`, `samwise`, `soxy`, `coach-lasso`, `kaizen`, `scotty`, `marty`,
-  or `mrs-frizzle`. Mr. Miyagi uses `kaizen` and Ms. Frizzle uses
-  `mrs-frizzle`, matching their labels.
+- Use the bot's name in lowercase with hyphens for spaces: `cully`, `doc-brown`,
+  `samwise`, `soxy`, `coach-lasso`, `kaizen`, `scotty`, `marty`, or
+  `mrs-frizzle`. Mr. Miyagi uses `kaizen` and Ms. Frizzle uses `mrs-frizzle`,
+  matching their labels.
 - Also add a `bot:` label with the same name, such as `bot:marty`, when the
   repository allows it, so people can see at a glance which bot did the work.
   It's for humans. Bots don't decide ownership from it.
@@ -46,6 +46,6 @@ working through, the one your brief names, not yourself.
   marker is enough.
 - ADR and architecture-decision PRs also get the `requires-review-by-chad`
   label. Don't treat those PRs as ready to merge until Chad posts LGTM.
-  Editorial fixes that don't change an ADR's meaning or decision (typos,
-  casing, formatting, broken links) skip the label and need only the usual
-  Engineering Enablement approval.
+  Editorial fixes that don't change an ADR's meaning or decision (typos, casing,
+  formatting, broken links) skip the label and need only the usual Engineering
+  Enablement approval.

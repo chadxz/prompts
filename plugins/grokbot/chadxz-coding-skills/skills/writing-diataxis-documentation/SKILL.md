@@ -45,8 +45,8 @@ separates reference from explanation when both contain theoretical knowledge.
 
 ## Keep it evergreen
 
-Write documentation that stays true. Describe how things are and how to do
-them, not where the work stands today.
+Write documentation that stays true. Describe how things are and how to do them,
+not where the work stands today.
 
 - Leave out status notes, dated caveats, and hedges that go stale quickly:
   "still open", "not yet merged", "nobody has tested this yet", "as of today".

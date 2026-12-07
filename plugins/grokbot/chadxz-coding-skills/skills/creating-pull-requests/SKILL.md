@@ -28,8 +28,8 @@ apply the PR overrides below.
 
 1. If the work spans several dependent PRs, use the stacked pull request
    workflow below instead. When a consumer PR needs a separate shared-library
-   fix, stack it on the fix PR or keep it in draft until the fix merges, main
-   is merged in, and staging is re-verified.
+   fix, stack it on the fix PR or keep it in draft until the fix merges, main is
+   merged in, and staging is re-verified.
 2. If currently on the default branch, create a new branch before committing,
    following the environment's branch naming rules.
 3. At the publication boundary, re-read this skill and the `creating-commits`
@@ -56,13 +56,12 @@ apply the PR overrides below.
     comments and fix what comes up, including merge conflicts, until it's ready
     to merge. Never merge it yourself unless explicitly asked. Never ask people
     or teams for review in Slack or by @-mentioning them on the PR; the bot that
-    launched you routes review requests.
-    When you ask Cursor Bugbot (`bugbot run`) or Codex (`@codex review`) to
-    review again, fix every open finding in one batch, push once, wait for CI
-    to pass, then ask once. Don't ask while a review is pending or CI is
-    running, or more often than every 30 minutes, and don't ask again for a
-    commit that only fixes nits or touches nothing a reviewer flagged. ADR and
-    docs-only PRs get a single pass.
+    launched you routes review requests. When you ask Cursor Bugbot
+    (`bugbot run`) or Codex (`@codex review`) to review again, fix every open
+    finding in one batch, push once, wait for CI to pass, then ask once. Don't
+    ask while a review is pending or CI is running, or more often than every 30
+    minutes, and don't ask again for a commit that only fixes nits or touches
+    nothing a reviewer flagged. ADR and docs-only PRs get a single pass.
 
 ## ADR Pull Requests
 
@@ -294,8 +293,8 @@ repository working tree.
 - **Chad's Mac:** use Codex's Browser Use plugin with Chrome (Computer Use only
   if Browser Use is unavailable or fails) to upload the media through GitHub's
   PR description editor. Create the PR with `gh` first, attach the files with
-  the editor's attachment control, wait for each upload, add captions, and
-  save. Preserve that markup in later `gh pr edit` updates.
+  the editor's attachment control, wait for each upload, add captions, and save.
+  Preserve that markup in later `gh pr edit` updates.
 
 Either way, read the saved body with `gh pr view <url> --json body,url` and
 confirm the images display and videos play. Report an upload blocker only after

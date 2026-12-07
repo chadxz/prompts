@@ -35,8 +35,8 @@ writing RFCs, writing Diataxis documentation, working in Notion, and choosing
 Notion tools. It's the only plugin a cloud agent should see. It also holds
 `loading-chadxz-skills`, which every cloud agent brief calls first: on a cloud
 agent, the plugin skill files only appear on disk after a skill is invoked with
-a slash command. These skills are written for cloud VMs, and the parts that
-only work on my Mac are conditional.
+a slash command. These skills are written for cloud VMs, and the parts that only
+work on my Mac are conditional.
 
 `chadxz-bot-skills` holds the orchestration skills every bot shares: tracking
 work in Linear, weighing requests before agreeing, using Codex for browser work
@@ -56,12 +56,12 @@ reports, and running bot retrospectives. Add it only to personal bots.
 A hosted cloud agent loads the plugins installed for my Cursor account and my
 team ([Customize Cursor][customize]), and so does Grok Bot: the bots' box lists
 the same plugin IDs the cloud agents report. Cursor doesn't document a way to
-pick plugins per cloud agent, environment, or repository. Installation modes
-and marketplace access apply to whole people or groups ([Plugins][plugins]),
-and the bots and their cloud agents all run as me. So uninstalling
-`chadxz-bot-skills` or `chadxz-personal-skills` from my account probably
-removes them from the bots too. Until there's a supported way to split them,
-their descriptions say they're for bots, so a cloud agent can skip them.
+pick plugins per cloud agent, environment, or repository. Installation modes and
+marketplace access apply to whole people or groups ([Plugins][plugins]), and the
+bots and their cloud agents all run as me. So uninstalling `chadxz-bot-skills`
+or `chadxz-personal-skills` from my account probably removes them from the bots
+too. Until there's a supported way to split them, their descriptions say they're
+for bots, so a cloud agent can skip them.
 
 [customize]: https://cursor.com/docs/customize-cursor#what-each-surface-reads-from-your-home-folder
 [plugins]: https://cursor.com/docs/plugins#plugin-installation-modes

@@ -144,9 +144,9 @@ Schema changes follow expand and contract. Old pods keep running during a
 rolling deploy, and rollback has to stay possible, so a migration never breaks
 the code that's running now. Expand first with additive, backward-compatible
 changes (new tables, nullable or defaulted columns) and code that works with
-both shapes. Contract (drop a column, rename, tighten NOT NULL, change a type) in
-a later change, merged only after the expand is live and healthy in production.
-A rename is an expand, a backfill, then a contract.
+both shapes. Contract (drop a column, rename, tighten NOT NULL, change a type)
+in a later change, merged only after the expand is live and healthy in
+production. A rename is an expand, a backfill, then a contract.
 
 ### Internal APIs between apps
 
@@ -161,8 +161,8 @@ Authenticate service-to-service calls without passwords or static secrets:
   issuer, the audience, and that the token's subject is on its allow list.
   Kubernetes issues and rotates these tokens, so there's no app registration or
   stored secret. Platform default-deny `allowedCallers` controls the network
-  path but isn't authentication on its own. See `docs/in-cluster-service-calls.md`
-  in `ee-monorepo`.
+  path but isn't authentication on its own. See
+  `docs/in-cluster-service-calls.md` in `ee-monorepo`.
 - **Leaving the cluster:** use Entra workload identity JWTs and validate the
   issuer, audience, and the caller's exact client or object ID (see
   `docs/oidc-calls-to-platform-apps.md` in `ee-monorepo`).
@@ -179,8 +179,8 @@ identity writes only its own), and production reads the registry and does the
 global work. New clusters just start reporting. Never give one environment
 direct access to another environment's cluster, and don't build a
 cross-environment API for this. Vaults are different: one 1Password Connect
-server can serve every environment's vaults, so a production workload may hold
-a Connect token scoped to staging vaults it manages.
+server can serve every environment's vaults, so a production workload may hold a
+Connect token scoped to staging vaults it manages.
 
 ### Temporal
 

@@ -4,8 +4,9 @@ description: >-
   Use whenever you (one of Chad's bots) are about to start, hand off, pause, or
   finish a piece of work for Chad that lasts beyond the current reply, so it is
   tracked as a Linear ticket on the Engineering Enablement (EE) board. Also use
-  when you want a ticket for work for later (send it to Marty), or before you
-  open a pull request or brief a cloud agent, so the work has its ticket first.
+  when you want a ticket for new scope for later (send it to Marty), or before
+  you open a pull request or brief a cloud agent, so the work has its ticket
+  first.
 ---
 
 # Tracking bot work in Linear
@@ -60,9 +61,17 @@ PRs), and existing shared libraries that already cover the same problem or app.
 If one covers it, build on it instead. If you take over a ticket that carries
 another bot's label, tell that bot when you do.
 
-## Work for later goes to Marty
+## Finish leftovers on the ticket you're working
 
-When you want a ticket for work nobody plans to start soon, don't create it
+Leftover pieces of the ticket you're already working on aren't work for later.
+Finish them under that ticket the same day, such as a missing permission, an app
+still on a personal key, or a doc the PR missed. Don't file a new ticket for
+them or send them to Marty.
+
+## New scope for later goes to Marty
+
+Triage and Marty are only for new scope nobody plans to start soon, or for any
+work you find while you're wound down. For those, don't create the ticket
 yourself. Send the details to Marty, the EE backlog bot (agent id
 c55f687f-6f56-465a-b270-de34b0f2bd8b): title, description, context and links,
 and which bot asked for it. Marty creates it in Triage, unassigned, with a
@@ -251,4 +260,5 @@ truly urgent can't wait, say so in the new ticket.
 
 If you don't have a working Linear connector, send the ticket details to Cully,
 Chad's executive assistant bot (id 05c7f039-309c-47a2-8156-1a26a46018b6), and
-Cully will open the ticket for you. Tickets for later work still go to Marty.
+Cully will open the ticket for you. Tickets for new scope for later still go to
+Marty.

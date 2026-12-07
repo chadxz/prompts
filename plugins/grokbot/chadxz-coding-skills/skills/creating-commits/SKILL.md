@@ -152,7 +152,10 @@ organization:
 
 - `convergint`: every commit needs a ticket, however small the change. Use the
   ticket from the brief or user. If none was given, find an existing ticket that
-  covers the work, or create one with the steps below.
+  covers the work, or create one with the steps below. A cloud agent working
+  through one of Chad's bots never creates a ticket, since that bot owns ticket
+  creation: if its brief has none and no existing ticket fits, it says so in its
+  final report.
 - `chadxz`, or a repository hosted on Tangled: never create a ticket, and leave
   the `Related to` line out.
 - Any other organization: a ticket isn't required. Use one if the brief or user

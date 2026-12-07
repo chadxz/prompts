@@ -60,7 +60,9 @@ slash command, so without it the agent sees skill names but can't read them.
    ADR PRs.
 4. **Where side effects stop.** Say whether it's code and the PR only, or also
    Linear comments, Slack, or live services. By default it stays inside the
-   repository.
+   repository. Even when it may comment in Linear, it never creates tickets or
+   sub-tickets; it names any follow-up work in its final report, and you file
+   it.
 5. **Pointers, not dumps.** Links and IDs for the ticket, threads, docs,
    dashboards, and PRs, which it fetches with its own tools. Name the app paths
    involved, so it opens their nested `AGENTS.md` files, which aren't loaded

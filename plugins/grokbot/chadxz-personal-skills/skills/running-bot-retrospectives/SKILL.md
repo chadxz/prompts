@@ -43,6 +43,8 @@ tend to claim success they haven't verified.
     longest wait.
   - **Rework and repeats:** work redone after a correction or failed check,
     tickets moved back a status, and any correction the bot has had before.
+    Before calling something a repeat, check the user's later messages for an
+    override of the earlier rule; following a newer instruction isn't a repeat.
   Also list slowdowns raised in earlier retros that are still open, with their
   age. Rough numbers are fine; they back up what bots say, not grade them.
 - Scheduled runs and background workers may not be able to read conversations
@@ -121,6 +123,9 @@ guessing?" Record the format you chose and why.
 - Say up front which changes the bot can make itself. If the user has delegated
   approval to you to pass on, quote the user's exact words, with the date and
   the chat where they said them, so the bot can check it by reading that chat.
+  Delegated approval doesn't reach a bot's skill saves: the platform blocks a
+  skill write that another agent's message triggered, so the bot asks the user
+  to say "save it" in the bot's own chat.
   Some careful bots will still want the user's yes directly, and that's fine:
   tell the bot to ask the user itself in its own chat, rather than relaying the
   question or arguing. Most bots do want it, so also ask each bot to gather
@@ -133,8 +138,10 @@ guessing?" Record the format you chose and why.
   one reply. When a bot claims something was done in an earlier week, name the
   evidence you want in the opener (routine id and run time, PR, ticket
   comment). Asking each bot to quote last week's saves in the opener got
-  verified answers in one round. Check timestamps before saying which bot should have caught a
-  duplicate; bots correct a wrong premise, and that costs a round. Don't add
+  verified answers in one round. When a moment involves another bot, name which
+  bot did what and when (for example "Cully's 8:32 AM sweep moved EE-2355"),
+  and check timestamps before saying which bot should have caught a duplicate;
+  bots correct a wrong premise, and that costs a round. Don't add
   rules that push bots to escalate to the user; prefer clear guidance they can
   follow on their own.
 - Retros span turns. A reply arrives on a later turn, so track which bots you're
@@ -177,7 +184,9 @@ learning. Only some of it is an action.
   yourself; the shared skills aren't another bot's setup.
 - Keep fixes simple: the smallest change to a bot's habits, skill or files that
   solves the real problem seen this week, not a framework for edge cases nobody
-  has hit.
+  has hit. When a change rolls out to every bot (a routine prompt, a receiver,
+  a secret), prove it end to end on one bot first, then send the rest one
+  tested recipe.
 - **Needs the user:** only decisions about how the bots work, such as
   permissions, access, who owns what across bots, outside-facing behavior, or
   spending. Normal work questions (scope of a task, settings, tickets) go to the

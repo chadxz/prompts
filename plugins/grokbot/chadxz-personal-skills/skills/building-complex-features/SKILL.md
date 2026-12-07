@@ -4,7 +4,7 @@ description: >-
   Use before implementation starts on a non-trivial or major feature that spans
   multiple components (services, infrastructure, configuration, docs, or agent
   tooling). Runs the work as a Cursor Project and guides research, a simple
-  reviewed plan, the build, PR review, CI babysitting, and end-to-end
+  reviewed plan, the build, PR review, CI and review follow-up, and end-to-end
   verification.
 ---
 
@@ -116,9 +116,12 @@ repo, next to the plan.
    time. _Why:_ cheap, fast extra eyes before human review; review bots often
    ignore triggers from bot accounts and skip draft PRs.
 
-10. **Babysit the PR.** Watch CI and address every bot comment and failing check
-    until checks pass and every comment has a fix or a reply explaining why it
-    doesn't apply. _Why:_ a red or noisy PR wastes reviewer time.
+10. **See the PR through.** Get checks passing and give every bot comment a fix
+    or a reply explaining why it doesn't apply. Agents stand down once CI is
+    green on a push (see the `cloud-agent-brief-checklist` skill); the bot that
+    launched the Project watches the PR with PR Notifier and sends each new
+    comment or failure back to the Project. _Why:_ a red or noisy PR wastes
+    reviewer time.
 
 11. **Verify end to end.** Exercise the feature as a user would, in a real
     environment (a realistic one only if real is impossible, and say which).

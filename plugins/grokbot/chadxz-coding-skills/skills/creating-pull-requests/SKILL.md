@@ -52,16 +52,17 @@ apply the PR overrides below.
 9. Read the live PR with `gh pr view <url> --json isDraft,title,body,labels,url`
    and compare it with the requested draft state, prepared title, body, labels,
    and publication checklist before reporting success.
-10. If the brief asks you to babysit the PR, keep watching CI and review
-    comments and fix what comes up, including merge conflicts, until it's ready
-    to merge. Never merge it yourself unless explicitly asked. Never ask people
-    or teams for review in Slack or by @-mentioning them on the PR; the bot that
-    launched you routes review requests. When you ask Cursor Bugbot
-    (`bugbot run`) or Codex (`@codex review`) to review again, fix every open
-    finding in one batch, push once, wait for CI to pass, then ask once. Don't
-    ask while a review is pending or CI is running, or more often than every 30
-    minutes, and don't ask again for a commit that only fixes nits or touches
-    nothing a reviewer flagged. ADR and docs-only PRs get a single pass.
+10. When you work from a brief, watch the PR for as long as it says, usually
+    until CI is green on your push, then end the run with a report that links
+    the PR. Fix what comes up while you watch, including merge conflicts. Never
+    merge it yourself unless explicitly asked. Never ask people or teams for
+    review in Slack or by @-mentioning them on the PR; the bot that launched you
+    routes review requests. When you ask Cursor Bugbot (`bugbot run`) or Codex
+    (`@codex review`) to review again, fix every open finding in one batch, push
+    once, wait for CI to pass, then ask once. Don't ask while a review is
+    pending or CI is running, or more often than every 30 minutes, and don't ask
+    again for a commit that only fixes nits or touches nothing a reviewer
+    flagged. ADR and docs-only PRs get a single pass.
 
 ## ADR Pull Requests
 
@@ -86,7 +87,7 @@ decision.
   the repository doesn't have it yet, adding it through the PR labels API
   creates it, the same as bot labels.
 - Leave it unmerged until Chad posts LGTM, even with green checks and other
-  approvals. Babysitting ends when the PR is ready for Chad's LGTM.
+  approvals. Your watch ends when the PR is ready for Chad's LGTM.
 - Exception: an editorial fix to an existing ADR that doesn't change its meaning
   or decision (typos, casing, formatting, broken links) skips the label and
   needs only the usual Engineering Enablement approval. New ADRs, status

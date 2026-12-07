@@ -205,8 +205,9 @@ parts stay with you:
   find or create its ticket (see "Ticket first" above).
 - When a cloud agent opens the PR, put the exact marker line, the label, and the
   ticket in its brief, and check the live PR's body and labels afterward. Its
-  brief also has to cover babysitting the PR and whose voice the PR is written
-  in. The `cloud-agent-brief-checklist` skill lists both.
+  brief also has to say the agent watches CI on its first push and then stands
+  down, and whose voice the PR is written in. The `cloud-agent-brief-checklist`
+  skill lists both.
 
 ## Writing as Chad
 

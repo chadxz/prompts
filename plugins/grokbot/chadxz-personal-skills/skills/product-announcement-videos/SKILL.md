@@ -97,8 +97,9 @@ Project instead of launching a separate agent (see the
    **not** use Grok Imagine / GenerateVideo for UI demos. Ticket ID and `bot:`
    label in the brief. Explicitly require: first frame = banner; unique music
    bed per video; unique VO voice per video; unique visual theme per video; VO
-   ducking rules; pronunciation pins; `op://` when relevant. Babysit the PR;
-   never merge.
+   ducking rules; pronunciation pins; `op://` when relevant. The agent stands
+   down once CI is green and never merges; you watch the PR with PR Notifier
+   (see `shepherding-pull-requests`).
 7. **Deliver.** Send Chad the MP4s (and poster frames) in chat; note track
    choices + loudness.
 8. **Stand down.** Comment progress on the Linear ticket; move to Ready to Close

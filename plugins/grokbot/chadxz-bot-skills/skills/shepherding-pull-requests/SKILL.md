@@ -5,8 +5,9 @@ description: >-
   colleagues' PRs, getting comments on the owner's PRs addressed, merging ready
   PRs you opened and dependency-bot PRs, fixing broken CI, and closing out
   post-merge follow-ups. Also use when you open or take over a PR or a PR
-  Notifier delivery wakes you, and before telling anyone whether a PR is
-  approved, lost an approval, or needs a fresh one.
+  Notifier delivery wakes you, before telling anyone whether a PR is approved,
+  lost an approval, or needs a fresh one, and before merging or saying a piece
+  of work is done.
 ---
 
 # Shepherding pull requests
@@ -107,6 +108,10 @@ matches the inventory count for each repo.
 
 ## 2. Check facts before stating them
 
+- **Test the real path before merging or saying done.** Run the work live
+  against the real system first, such as a test pull against the real source, a
+  prod sign-in, or the script against every target. Merge or say it's done only
+  after that check passes. CI and reviews alone don't count.
 - **Real blocker:** read reviewDecision, mergeStateStatus, pending review
   requests, and CODEOWNERS for the changed paths. A required code owner team
   that hasn't approved is a different blocker from a stale approval or a missing
@@ -344,7 +349,8 @@ rules in section 4 are standing asks. Don't merge any other PR you didn't open.
 5. Use judgment, and merge only when it's clearly ready: approved, all checks
    green, no unresolved threads (including an open hold thread from someone
    else; see section 4b), no open questions, no "don't merge yet" or pending
-   manual steps, and the change looks correct and safe.
+   manual steps, the real-path check in section 2 passed, and the change looks
+   correct and safe.
 6. Merge in stack order. Never bypass branch protection or use admin merge.
    GitHub rejects `gh pr merge` and the plain merge endpoint for PRs in a native
    stack; use `PUT repos/{owner}/{repo}/pulls/{n}/merge-async` with

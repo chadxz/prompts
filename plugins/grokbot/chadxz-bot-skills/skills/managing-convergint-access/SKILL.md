@@ -47,8 +47,9 @@ the CLI has no command for what's asked.
   onboarding) change real access. Run them only when Chad asked for that change
   for that person, and confirm the exact email and tier or team if anything is
   unclear.
-- GitHub onboarding opens a Terraform pull request. Access lands only after that
-  PR merges and `mise //infrastructure/github:apply` runs.
+- GitHub onboarding opens a Terraform pull request. Access lands shortly after
+  that PR merges, when Terrakube's GitHub main apply runs on its own. Don't tell
+  anyone a person still has to run the apply.
 - GitHub onboarding needs the Linear ticket for the access request, passed as
   `--linear EE-123`. Create or find the ticket first. A ticket for later work
   goes in Triage. The only exception is Entra-only onboarding with

@@ -41,10 +41,11 @@ work on my Mac are conditional.
 `chadxz-bot-skills` holds the orchestration skills every bot shares: tracking
 work in Linear, weighing requests before agreeing, using Codex for browser work
 on my Mac, shepherding pull requests, routing PR review requests to Slack,
-managing Convergint employee access, creating skills, enriching idea cards, and
-the checklist every brief to a cloud agent has to carry. Team bots in Slack can
-only see plugin skills and their own team skills, so anything they need has to
-live here or in `chadxz-coding-skills`.
+managing Convergint employee access, onboarding repositories to Actions Values
+Sync, creating skills, enriching idea cards, and the checklist every brief to a
+cloud agent has to carry. Team bots in Slack can only see plugin skills and
+their own team skills, so anything they need has to live here or in
+`chadxz-coding-skills`.
 
 `chadxz-personal-skills` holds skills that only make sense for my personal bots:
 building complex features, briefing engineering leadership, reporting work

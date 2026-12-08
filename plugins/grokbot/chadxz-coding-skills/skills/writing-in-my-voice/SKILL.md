@@ -280,7 +280,8 @@ These are always wrong in my writing:
     state checkpointing, or recovery logic."
 - No unicode arrows, smart/curly quotes, or other special characters that can't
   be easily typed on a standard keyboard.
-- No diagrams unless explicitly requested.
+- No diagrams unless explicitly requested or a task-specific skill calls for
+  one, such as `writing-adrs` for a decision that draws boundaries.
 - No vague attributions ("Experts argue", "Industry reports suggest"). If you
   can't name the source, you don't have one.
 - No "The truth is simple", "The reality is simpler", "History is clear". If you

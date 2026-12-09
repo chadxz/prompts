@@ -122,7 +122,7 @@ payload:
   "repo": "<owner>/<repo>",
   "number": 123,
   "commit_id": "<head commit SHA>",
-  "event": "APPROVE|REQUEST_CHANGES|COMMENT",
+  "event": "COMMENT|APPROVE|REQUEST_CHANGES",
   "body": "<review summary>",
   "comments": [
     {
@@ -137,19 +137,23 @@ payload:
 ```
 
 `start_line` is optional; include it only for a comment that spans several
-lines. Every `body` is final Markdown that ends with the `<!-- bot:<label> -->`
-marker, and any GIF is a GIPHY media URL the agent checked returns 200. You post
-the payload with your own `gh`:
-`gh api repos/<owner>/<repo>/pulls/<n>/reviews --input payload.json`.
+lines. `REQUEST_CHANGES` follows the approval rule below. Every `body` is final
+Markdown that ends with the `<!-- bot:<label> -->` marker, and any GIF is a
+GIPHY media URL the agent checked returns 200. You post the payload with your
+own `gh`: `gh api repos/<owner>/<repo>/pulls/<n>/reviews --input payload.json`.
 
-Include the approval rule in every review brief: when each problem is spelled
-out in an inline or file-level review comment the author can fix and resolve,
-set `event` to `APPROVE` instead of `REQUEST_CHANGES`, since the repo's
+Include the approval rule in every review brief: reviews run on trust, so when
+each problem is spelled out in an inline or file-level review comment the author
+can fix and resolve, set `event` to `APPROVE`, since the repo's
 conversation-resolution requirement gates the merge on those threads. **Any
 change expected before merge MUST be posted in `comments` as an inline or
 file-level review comment**, never only in the approval `body` or a top-level PR
-comment, since the author can miss it there. Blocking (`REQUEST_CHANGES` or
-withholding approval) is only for real safety, security, or correctness
-problems, or design disagreements the author needs to discuss. A broken CI check
-with an obvious fix, such as a stale `CODEOWNERS` line, isn't one of those, and
-non-blocking design feedback never holds an approval.
+comment, since the author can miss it there. Use `REQUEST_CHANGES` only when
+merging as-is would be dangerous (a security hole, data loss, an outage, or
+breaking a sequencing requirement) or the change makes no sense at all, because
+it blocks the PR for every other reviewer. Everything else, including
+correctness bugs with a clear fix and design questions, gets `APPROVE` with the
+fix as an inline thread, or a `COMMENT` review without approval. Sequencing
+holds stay as unresolved hold threads. A broken CI check with an obvious fix,
+such as a stale `CODEOWNERS` line, and non-blocking design feedback never hold
+an approval.

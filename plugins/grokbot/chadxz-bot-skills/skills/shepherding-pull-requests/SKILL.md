@@ -199,10 +199,12 @@ matches the inventory count for each repo.
 - **Approve when every fix can be tracked as a review thread.** Reviews run on
   trust: when reviewing someone else's PR, if each problem you found is spelled
   out in an inline or file-level review comment the author can fix and resolve,
-  `APPROVE` the PR. Resolving those threads under the repo's
-  conversation-resolution requirement gates the merge without making the author
-  wait on another review. **Any change you expect before merge MUST be posted as
-  an inline or file-level review comment**, because GitHub's
+  `APPROVE` the PR. The trust is in the author: assume they'll address every
+  comment you leave, so approve instead of blocking them with `REQUEST_CHANGES`;
+  conversation resolution is only the backstop. Resolving those threads under
+  the repo's conversation-resolution requirement gates the merge without making
+  the author wait on another review. **Any change you expect before merge MUST
+  be posted as an inline or file-level review comment**, because GitHub's
   conversation-resolution rule only requires those to be resolved. Never put a
   required change only in the approval body or a top-level PR comment, since the
   author can miss it and merge without addressing it. The review summary may

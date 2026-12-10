@@ -94,8 +94,8 @@ Add these when they apply:
   babysitting once it's ready for Chad's LGTM.
 - **Docs.** User and team documentation goes to Notion, not Git.
 - **Model for deep work.** For architecture, design, an ADR, a complex feature,
-  or deep problem solving, launch with `claude-fable-5-2` and
-  `model_params.effort: medium`.
+  or deep problem solving, launch with `gemini-4-neon` and
+  `model_params.reasoning_effort: high`.
 - **Delegated reviews.** See below.
 
 ## What to leave out

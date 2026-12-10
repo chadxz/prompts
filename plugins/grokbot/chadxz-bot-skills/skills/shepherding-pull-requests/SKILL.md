@@ -37,15 +37,19 @@ secret, and never print it.
 ### Watching a PR
 
 - **Subscribe** when you open a PR, take one over, or a cloud agent stands down
-  on one. That's a `one_off`, `"payload": "minimal"` subscription for
-  `comment.created`, `review.changed` and `pr.mergeable`. Add `--post-merge` for
-  `pr.merged` only when the PR has post-merge work. Pass your bot's name as
-  `--label` (Mr. Miyagi's is `kaizen`); it identifies and keys the subscription.
-  Subscriptions don't need bot ownership anymore: you can watch any open PR in a
-  repo the token can read, with no `opened-by-bot` marker or bot label on it.
-  `--bot-name` still works as a hidden alias for `--label`. The subscription
-  ends when the PR closes. Right after subscribing, check the PR once on GitHub,
-  since one that's already ready to merge won't send `pr.mergeable`.
+  on one. Without an active subscription, PR events won't wake you, and the
+  daily sweep is only a backstop. Create a `one_off`, `"payload": "minimal"`
+  subscription for `comment.created`, `review.changed` and `pr.mergeable`. Add
+  `--post-merge` for `pr.merged` only when the PR has post-merge work. Pass your
+  bot's name as `--label` (Mr. Miyagi's is `kaizen`); it identifies and keys the
+  subscription. Subscriptions don't need bot ownership anymore: you can watch
+  any open PR in a repo the token can read, with no `opened-by-bot` marker or
+  bot label on it. `--bot-name` still works as a hidden alias for `--label`. The
+  subscription ends when the PR closes. Right after subscribing, confirm the
+  subscription shows active
+  (`GET /api/subscriptions?repository=<owner/repo>&status=active`) before moving
+  on, and check the PR once on GitHub, since one that's already ready to merge
+  won't send `pr.mergeable`.
 
   ```sh
   prn_agent.py subscribe --repo <owner/repo> --pr <n> --label <your-bot-name> \

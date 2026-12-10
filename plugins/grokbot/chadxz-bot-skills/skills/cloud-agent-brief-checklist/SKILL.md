@@ -79,13 +79,13 @@ slash command, so without it the agent sees skill names but can't read them.
 7. **Watch CI on the first push, then stand down.** It watches CI and fixes what
    fails, including merge conflicts, until checks are green on its first push.
    Then it ends its run with a final report that links the PR. It never merges.
-   Ending the run is what wakes you: subscribe to the PR with PR Notifier right
-   away (see the `shepherding-pull-requests` skill) and handle reviews and the
-   merge from its deliveries. Hand any code change back to an agent, which
-   stands down again once CI is green. It never asks people or teams for review.
-   If a team's review is needed, you hand it to Doc Brown (see
-   `routing-pr-review-requests`), except in convergint/ee-monorepo and
-   convergint/platform-examples, where the PR notifier posts it.
+   Ending the run is what wakes you to subscribe (see "When the agent reports
+   back" below) and handle reviews and the merge from PR Notifier deliveries.
+   Hand any code change back to an agent, which stands down again once CI is
+   green. It never asks people or teams for review. If a team's review is
+   needed, you hand it to Doc Brown (see `routing-pr-review-requests`), except
+   in convergint/ee-monorepo and convergint/platform-examples, where the PR
+   notifier posts it.
 
 Add these when they apply:
 
@@ -106,6 +106,13 @@ Add these when they apply:
 - Step-by-step instructions for problems the agent can solve itself.
 
 Keep the brief short. If it runs long, it's probably carrying dumps.
+
+## When the agent reports back
+
+When the agent's report names a new PR, subscribe to it with PR Notifier before
+doing anything else with the report (see the `shepherding-pull-requests` skill's
+"Watching your own PRs with PR Notifier" section). Keep this step on the bot
+side and leave it out of the brief.
 
 ## Delegated reviews
 

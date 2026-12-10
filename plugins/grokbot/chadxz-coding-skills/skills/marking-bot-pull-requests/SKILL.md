@@ -3,8 +3,8 @@ name: marking-bot-pull-requests
 description: >-
   Use whenever you open or work on a GitHub pull request for Chad, whether
   you're one of Chad's bots or a Cursor cloud agent working on Chad's behalf
-  through one, so the PR carries the bot marker and `bot:` label and links its
-  Linear ticket.
+  through one, so the PR carries the bot marker and `bot:` label, links its
+  Linear ticket, and gets a PR Notifier subscription.
 ---
 
 # Marking bot pull requests
@@ -33,6 +33,14 @@ working through, the one your brief names, not yourself.
 - Link the PR to its Linear ticket by referencing the ticket ID in the PR title
   or body. A cloud agent uses the ticket from its brief. Work in
   `chadxz/prompts` never has a ticket.
+- Subscribe to PR Notifier as a required bot step. As soon as a bot opens a PR,
+  learns a cloud agent opened one for it, or takes one over, it subscribes with
+  `prn_agent.py subscribe --label <bot-name>` to its own receiver routine and
+  confirms the subscription shows active
+  (`GET /api/subscriptions?repository=<owner/repo>&status=active`) before moving
+  on (see the `shepherding-pull-requests` skill's "Watching your own PRs with PR
+  Notifier" section). Cloud agents skip this step, since the receiver routine
+  and its signing secret live on the bot's side.
 - Don't merge a PR you didn't open unless you're specifically asked to. Chad's
   standing asks count, such as the one that lets any bot merge release-version
   bump PRs (see `shepherding-pull-requests`). A cloud agent never merges.

@@ -158,11 +158,13 @@ blocking them with `REQUEST_CHANGES`; conversation resolution is only the
 backstop. **Any change expected before merge MUST be posted in `comments` as an
 inline or file-level review comment**, never only in the approval `body` or a
 top-level PR comment, since the author can miss it there. Use `REQUEST_CHANGES`
-only when merging as-is would be dangerous (a security hole, data loss, an
-outage, or breaking a sequencing requirement) or the change makes no sense at
-all, because it blocks the PR for every other reviewer. Everything else,
-including correctness bugs with a clear fix and design questions, gets `APPROVE`
-with the fix as an inline thread, or a `COMMENT` review without approval.
-Sequencing holds stay as unresolved hold threads. A broken CI check with an
-obvious fix, such as a stale `CODEOWNERS` line, and non-blocking design feedback
-never hold an approval.
+only when merging as-is would be dangerous (a security hole, data loss, or an
+outage) or the change makes no sense at all, because it blocks the PR for every
+other reviewer. Everything else, including correctness bugs with a clear fix and
+design questions, gets `APPROVE` with the fix as an inline thread, or a
+`COMMENT` review without approval. Never put a hold comment or unresolved hold
+thread on someone else's PR: merging in the right order is the author's
+responsibility, so leave any sequencing or ordering concern as a normal comment
+or inline thread the author can resolve, without blocking approval or using
+`REQUEST_CHANGES`. A broken CI check with an obvious fix, such as a stale
+`CODEOWNERS` line, and non-blocking design feedback never hold an approval.

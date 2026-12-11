@@ -229,12 +229,15 @@ matches the inventory count for each repo.
   author can miss it and merge without addressing it. The review summary may
   point to the inline comments, but it must never be the only place a required
   fix appears. Use `REQUEST_CHANGES` only when merging as-is would be dangerous
-  (a security hole, data loss, an outage, or breaking a sequencing requirement)
-  or the change makes no sense at all, because it blocks the PR for every other
-  reviewer. Everything else, including correctness bugs with a clear fix and
-  design questions, gets `APPROVE` with the fix as an inline thread, or a
-  `COMMENT` review without approval. Sequencing holds stay as unresolved hold
-  threads (section 4b). A broken CI check with an obvious fix, such as a stale
+  (a security hole, data loss, or an outage) or the change makes no sense at
+  all, because it blocks the PR for every other reviewer. Everything else,
+  including correctness bugs with a clear fix and design questions, gets
+  `APPROVE` with the fix as an inline thread, or a `COMMENT` review without
+  approval. Never leave a hold comment or unresolved hold thread on someone
+  else's PR (section 4b): merging in the right order is the author's
+  responsibility, so note any sequencing or ordering concern as a normal comment
+  or inline thread the author can resolve, without blocking approval or using
+  `REQUEST_CHANGES`. A broken CI check with an obvious fix, such as a stale
   `CODEOWNERS` line, and non-blocking design feedback never hold an approval.
 - **Automation PRs** (Renovate, Dependabot, release-daemon release PRs, other
   bot-authored dependency or release bumps): if the owner allows it, don't hold
@@ -286,11 +289,12 @@ matches the inventory count for each repo.
   review comment the author can resolve, and put every required pre-merge change
   in an inline or file-level comment (never only in the approval body or
   summary). Reserve `REQUEST_CHANGES` for PRs that would be dangerous to merge
-  as-is (a security hole, data loss, an outage, or breaking a sequencing
-  requirement) or make no sense at all, since it blocks other reviewers. Use
-  `APPROVE` with inline threads or `COMMENT` for everything else, including
-  correctness bugs with a clear fix and design questions, and keep sequencing
-  holds as unresolved hold threads.
+  as-is (a security hole, data loss, or an outage) or make no sense at all,
+  since it blocks other reviewers. Use `APPROVE` with inline threads or
+  `COMMENT` for everything else, including correctness bugs with a clear fix and
+  design questions. Never put a hold comment, unresolved hold thread, or
+  `REQUEST_CHANGES` on someone else's PR for merge order; leave sequencing notes
+  as normal review comments the author can resolve, without blocking approval.
 - Post reviews as the owner only with your own `gh` (check that `gh auth status`
   shows the owner). Never post through Linear's diff-review tools or a cloud
   agent's Cursor bot.
@@ -324,10 +328,16 @@ matches the inventory count for each repo.
 
 ## 4b. Holding a PR from merging
 
-A comment in the PR body or conversation doesn't block a merge. To actually hold
-a PR, leave an unresolved review comment on a changed file line, written in your
-own voice, that states the hold and that you'll resolve the thread when it's
-ready.
+**Only put hold threads on PRs we opened ourselves.** Never put a hold comment
+or unresolved hold thread on someone else's PR (Chad, Dec 11, 2026). Reviews run
+on trust and merging in the right order is the author's responsibility; on
+someone else's PR, leave a sequencing or ordering concern as a normal note or
+inline comment the author can resolve, without blocking approval.
+
+For our own PRs, a comment in the PR body or conversation doesn't block a merge.
+To actually hold a PR we opened, leave an unresolved review comment on a changed
+file line, written in your own voice, that states the hold and that you'll
+resolve the thread when it's ready.
 
 This only works when the target branch requires conversation resolution
 (`required_review_thread_resolution` on a ruleset, or
@@ -339,22 +349,23 @@ check each requirement it names live (the apply ran, the other PR deployed, the
 secret or item exists), not from memory or a plan. Never merge a PR that still
 has an open hold thread from someone else.
 
-**Always hold a PR that has a sequencing requirement.** Whenever you see that
-merging or deploying a PR before something else happens would break systems or
-open a security gap, leave a hold thread on that PR right away. Examples are an
-infrastructure change that has to be applied first, another PR that has to merge
-or deploy first, or a secret or permission that has to exist first. The thread
-names the requirement, why merging early would break things, and the exact steps
-that resolve it (what to apply or merge, and how to verify it). It's there so
-the requirement survives if you lose context: the blocking thread reminds you,
-and stops anyone else from merging early. Don't rely on memory, a task note or
-the PR body alone (Chad, Nov 26, 2026). A date hold (no merge until X) gets the
-same unresolved hold thread on the PR as a sequencing hold; a hold kept only in
-notes or memory doesn't stop a PR pass. When a GitHub App needs a new
-permission, open the allowlist (`known_github_app_installations.csv`) or
-workflow token PR first, never the grant alone; change the App's permissions
-preferably after that PR merges, or paired with the pushed PR as long as it
-merges before the next 12:00 UTC drift run.
+**Always hold our own PR when it has a sequencing requirement.** Whenever
+merging or deploying a PR we opened before something else happens would break
+systems or open a security gap, leave a hold thread on that PR right away.
+Examples are an infrastructure change that has to be applied first, another PR
+that has to merge or deploy first, or a secret or permission that has to exist
+first. The thread names the requirement, why merging early would break things,
+and the exact steps that resolve it (what to apply or merge, and how to verify
+it). It's there so the requirement survives if you lose context: the blocking
+thread reminds you, and stops anyone else from merging early. Don't rely on
+memory, a task note or the PR body alone (Chad, Nov 26, 2026). A date hold (no
+merge until X) gets the same unresolved hold thread on our PR as a sequencing
+hold; a hold kept only in notes or memory doesn't stop a PR pass. When a GitHub
+App needs a new permission, open the allowlist
+(`known_github_app_installations.csv`) or workflow token PR first, never the
+grant alone; change the App's permissions preferably after that PR merges, or
+paired with the pushed PR as long as it merges before the next 12:00 UTC drift
+run.
 
 ## 5. Merging
 

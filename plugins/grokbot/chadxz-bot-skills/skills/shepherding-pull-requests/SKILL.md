@@ -141,6 +141,13 @@ matches the inventory count for each repo.
 
 ## 3. Owner's PRs
 
+- **Chad can't approve the owner's PRs.** Bots open PRs as chadxz, and GitHub
+  won't let a PR's author approve it. Never ask Chad to approve or review one,
+  or tell him one is waiting on his approval. Route the review through Doc Brown
+  (see `routing-pr-review-requests`), or in ee-monorepo and platform-examples
+  rely on the PR notifier post or Ship auto-approve, and report the PR as
+  waiting on another reviewer. Ask Chad only for an ADR's LGTM comment or a
+  decision.
 - Failing checks, conflicts, a stale stacked base, or unaddressed review
   comments: hand them to the agent that owns the PR (look it up by PR). If
   another bot owns the work, tell that bot instead of taking over its agent.
@@ -434,9 +441,9 @@ deliberately didn't merge, with the Datadog-side change that keeps an unmerged
 one from reopening; review requests sent or drafted, by channel, or handed to
 Doc Brown; decisions needed; PRs held for Chad's LGTM by the
 `requires-review-by-chad` label; and the owner's PRs that have waited more than
-a workday for approval, with who could review. Use a numbered list. Refer to
-work by descriptive names with labeled links. Say nothing when nothing is
-actionable. When you write a status list of PRs, re-read every PR with
+a workday for approval, with who could review (never Chad). Use a numbered list.
+Refer to work by descriptive names with labeled links. Say nothing when nothing
+is actionable. When you write a status list of PRs, re-read every PR with
 `gh pr view` (state, mergedAt, mergedBy) in the same step. Don't report from
 memory.
 

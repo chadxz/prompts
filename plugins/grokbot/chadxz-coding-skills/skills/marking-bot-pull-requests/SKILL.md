@@ -35,7 +35,8 @@ working through, the one your brief names, not yourself.
   `chadxz/prompts` never has a ticket.
 - Subscribe to PR Notifier as a required bot step. As soon as a bot opens a PR,
   learns a cloud agent opened one for it, or takes one over, it subscribes with
-  `prn_agent.py subscribe --label <bot-name>` to its own receiver routine and
+  `prn_agent.py subscribe --label <bot-name>` to its own receiver routine,
+  passing the skill's full `--events` set (including `readiness.changed`), and
   confirms the subscription shows active
   (`GET /api/subscriptions?repository=<owner/repo>&status=active`) before moving
   on (see the `shepherding-pull-requests` skill's "Watching your own PRs with PR

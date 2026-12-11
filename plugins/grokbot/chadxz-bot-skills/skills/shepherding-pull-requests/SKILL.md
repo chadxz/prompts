@@ -39,14 +39,21 @@ secret, and never print it.
 - **Subscribe** when you open a PR, take one over, or a cloud agent stands down
   on one. Without an active subscription, PR events won't wake you, and the
   daily sweep is only a backstop. Create a `one_off`, `"payload": "minimal"`
-  subscription for `comment.created`, `review.changed` and `pr.mergeable`. Add
-  `--post-merge` for `pr.merged` only when the PR has post-merge work. Pass your
-  bot's name as `--label` (Mr. Miyagi's is `kaizen`); it identifies and keys the
-  subscription. Subscriptions don't need bot ownership anymore: you can watch
-  any open PR in a repo the token can read, with no `opened-by-bot` marker or
-  bot label on it. `--bot-name` still works as a hidden alias for `--label`. The
-  subscription ends when the PR closes. Right after subscribing, confirm the
-  subscription shows active
+  subscription with
+  `--events review.changed comment.created pr.mergeable readiness.changed`, and
+  add `pr.merged` to that list only when the PR has post-merge work. The
+  helper's defaults leave out `readiness.changed`, so always pass `--events`.
+  `pr.mergeable` fires only when a PR becomes ready to merge; when a push to the
+  base branch makes a PR conflict, the notifier's 15-minute sweep sends
+  `readiness.changed` instead and drops it for any subscription that didn't ask
+  for it. Subscriptions can't be PATCHed (the API returns 405), so to change a
+  subscription's events, subscribe again with the new set, confirm it's active,
+  then delete the old one. Pass your bot's name as `--label` (Mr. Miyagi's is
+  `kaizen`); it identifies and keys the subscription. Subscriptions don't need
+  bot ownership anymore: you can watch any open PR in a repo the token can read,
+  with no `opened-by-bot` marker or bot label on it. `--bot-name` still works as
+  a hidden alias for `--label`. The subscription ends when the PR closes. Right
+  after subscribing, confirm the subscription shows active
   (`GET /api/subscriptions?repository=<owner/repo>&status=active`) before moving
   on, and check the PR once on GitHub, since one that's already ready to merge
   won't send `pr.mergeable`.
@@ -54,7 +61,8 @@ secret, and never print it.
   ```sh
   prn_agent.py subscribe --repo <owner/repo> --pr <n> --label <your-bot-name> \
     --target-url <your receiver routine's webhook URL> \
-    --secret-env ROUTINE_WEBHOOK_SECRET_<ID>
+    --secret-env ROUTINE_WEBHOOK_SECRET_<ID> \
+    --events review.changed comment.created pr.mergeable readiness.changed
   ```
 
 - **Receive** in that routine. On each wake, pipe the delivery text to

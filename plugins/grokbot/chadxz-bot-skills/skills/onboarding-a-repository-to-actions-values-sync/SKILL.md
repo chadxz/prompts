@@ -81,13 +81,22 @@ Use the smallest team with write access on this repository.
 
 ```yaml
 # yaml-language-server: $schema=https://releases.platform.convergint.tech/actions-values-sync/vX.Y.Z/schemas/manifest/schema.json
+# Team guide: https://app.notion.com/p/4095f445bd3181d69ea8f3a1557fdcba
+# Sync Status: https://actions-values-sync.convergint.tech
 version: 1
 repository:
   variables:
     SOME_SETTING: literal-value
   secrets:
     SECRET_NAME: op://<Team> - GitHub Actions/<item>/<field>
+environments:
 ```
+
+- Keep the three header comments in that order, with the `yaml-language-server`
+  line first.
+- Always write the `repository` (with `variables` and `secrets`) and
+  `environments` keys so readers see what's available. Leave an unused one as a
+  bare key, never `{}`. A bare key is null, and the schema allows null.
 
 `.github/workflows/validate-actions-values.yml`, as in the team guide's step 4,
 with a named job:
@@ -107,7 +116,8 @@ jobs:
   `gh api repos/convergint/ee-monorepo/commits/<tag> --jq .sha`.
 - Declare every variable and the secret being fixed. Other secrets can follow in
   later PRs; list them in the PR body.
-- Leave out `prune` and `dependabot` unless needed.
+- Leave out `prune` and `dependabot` unless needed. Declaring `dependabot`, even
+  empty, makes the sync manage the repository's Dependabot secrets.
 - Check nothing pushes straight to the default branch (workflows with
   `contents: write`, release bots, recent history).
 - The PR body lists the 1Password items (vault, item, field) that must exist

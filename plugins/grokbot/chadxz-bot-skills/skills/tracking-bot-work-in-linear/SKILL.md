@@ -86,9 +86,10 @@ unassigned, with your bot label so you and Cully can find it.
 - Team: EE (Engineering Enablement).
 - Status: always set it explicitly when you create the ticket. Never rely on the
   team's default. See "Statuses" below.
-- Assignee: Chad McElligott, set when a bot starts the ticket (In Progress). The
-  work is his, even when a bot is doing it. Tickets in Triage or Todo stay
-  unassigned.
+- Assignee: Chad McElligott, set in the same save as any move to In Progress, In
+  Review or Ready to Close when the assignee is empty, including a ticket that
+  skips In Progress. The work is his, even when a bot is doing it. Tickets in
+  Triage or Todo stay unassigned.
 - Labels: when you start the ticket, add your own name from the `bot` label
   group (Cully, Doc Brown, Samwise, Soxy, Coach Lasso, Kaizen, Scotty, Marty, or
   Mrs. Frizzle). Mr. Miyagi uses Kaizen, and Ms. Frizzle uses Mrs. Frizzle.

@@ -193,9 +193,13 @@ Don't describe a local preview as verified GitHub rendering.
 
 ### Frontend demos
 
-For changes that include frontend work, add `Demo` as the third section after
-`Why?` and `How?`, before the separator and any ticket footer. Match the
-template's heading style.
+For changes that include frontend work, or any other change people will see
+(Slack Block Kit messages and modals, emails, CLI or TUI output), add `Demo` as
+the third section after `Why?` and `How?`, before the separator and any ticket
+footer. Match the template's heading style. Show before and after screenshots of
+changed UI, or after screenshots of new UI, with realistic data and no secrets
+or real credential values. For Slack Block Kit, screenshot the blocks JSON in
+Slack's [Block Kit Builder](https://app.slack.com/block-kit-builder).
 
 Include screenshots for static content and videos for interactions or multi-step
 workflows. Include both when the change needs both kinds of evidence. Capture

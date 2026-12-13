@@ -163,6 +163,12 @@ matches the inventory count for each repo.
   those.
 - Obvious mistakes in an agent's own work, like an inaccurate comment or doc:
   have the agent fix them, then mention it.
+- **UI PRs need screenshots.** A PR with a change people will see (web, Slack
+  Block Kit, email, CLI or TUI output) isn't ready for review or merge until its
+  `Demo` section has before and after screenshots (see the "UI demos" section of
+  the `creating-pull-requests` skill). This applies to open PRs too. If the
+  agent couldn't capture them, the bot that owns the PR captures and adds them
+  itself.
 - Review feedback on any PR: when it points at a mistake that could happen
   again, make sure it becomes a rule at the narrowest level that fits: the
   subdirectory's `AGENTS.md`, the repo's root agent instructions, the bot's own
@@ -388,9 +394,9 @@ rules in section 4 are standing asks. Don't merge any other PR you didn't open.
 4. Review the diff yourself if you haven't reviewed this head.
 5. Use judgment, and merge only when it's clearly ready: approved, all checks
    green, no unresolved threads (including an open hold thread from someone
-   else; see section 4b), no open questions, no "don't merge yet" or pending
-   manual steps, the real-path check in section 2 passed, and the change looks
-   correct and safe.
+   else; see section 4b), screenshots on any UI change (section 3), no open
+   questions, no "don't merge yet" or pending manual steps, the real-path check
+   in section 2 passed, and the change looks correct and safe.
 6. Merge in stack order. Never bypass branch protection or use admin merge.
    GitHub rejects `gh pr merge` and the plain merge endpoint for PRs in a native
    stack; use `PUT repos/{owner}/{repo}/pulls/{n}/merge-async` with

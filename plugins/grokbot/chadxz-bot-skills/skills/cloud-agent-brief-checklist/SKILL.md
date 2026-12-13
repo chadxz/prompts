@@ -92,6 +92,10 @@ Add these when they apply:
 - **Stacked work.** Several PRs use GitHub's native stacked PRs (`gh stack`),
   with an ADR at the bottom. An ADR PR holds only the ADR, and the agent stops
   babysitting once it's ready for Chad's LGTM.
+- **UI changes.** When people will see the change (web, Slack Block Kit, email,
+  CLI or TUI output), say the PR needs before and after screenshots in its
+  `Demo` section, with realistic data and no secrets, and that if it can't
+  capture them it says so in its report and names each one it couldn't take.
 - **Docs.** User and team documentation goes to Notion, not Git.
 - **Model for deep work.** For architecture, design, an ADR, a complex feature,
   or deep problem solving, launch with `gemini-4-neon` and
@@ -113,6 +117,11 @@ When the agent's report names a new PR, subscribe to it with PR Notifier before
 doing anything else with the report (see the `shepherding-pull-requests` skill's
 "Watching your own PRs with PR Notifier" section). Keep this step on the bot
 side and leave it out of the brief.
+
+If the PR changes UI and its `Demo` section is missing screenshots, capture them
+yourself and add them to the PR before asking for review (see the "UI demos"
+section of the `creating-pull-requests` skill). You can't skip this because the
+agent couldn't do it.
 
 ## Delegated reviews
 

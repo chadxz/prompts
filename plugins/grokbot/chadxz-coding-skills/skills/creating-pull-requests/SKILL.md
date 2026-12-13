@@ -269,11 +269,16 @@ Apply the diagram legibility checks above: concise labels, light and dark
 rendering, and zoom checks. The `htmlLabels` frontmatter is flowchart-specific,
 so check state diagram labels visually.
 
-### Frontend demos
+### UI demos
 
-For changes that include frontend work, add `Demo` as the third section after
-`Why?` and `How?`, before the separator and any ticket footer. Match the
-template's heading style.
+Any PR with a change people will see gets a `Demo` section: web pages, Slack
+Block Kit messages, modals and Home tabs, emails, and CLI or TUI output. Add
+`Demo` as the third section after `Why?` and `How?`, before the separator and
+any ticket footer. Match the template's heading style.
+
+Show before and after screenshots of a changed UI, or after screenshots of a new
+one. Use realistic data, and never show a secret or a real credential value; use
+fake or redacted values instead.
 
 Include screenshots for static content and videos for interactions or multi-step
 workflows. Include both when the change needs both kinds of evidence. Capture
@@ -283,7 +288,18 @@ promises to add media later don't satisfy this requirement. Verify the media is
 accessible from the live PR. If capture or upload is blocked, report the blocker
 and the missing demo explicitly.
 
-Omit the `Demo` section when the change has no frontend work.
+A cloud agent that can't capture a screenshot (no browser, no Slack access) says
+so in its final report and names each screenshot it couldn't take. The bot that
+launched it then captures them and adds them to the PR itself before asking for
+review. The bot can't skip this, and a UI PR without its screenshots isn't ready
+for review or merge.
+
+For Slack Block Kit UI, paste the blocks JSON the code builds (from a test or a
+dump) into Slack's [Block Kit Builder](https://app.slack.com/block-kit-builder)
+and screenshot the preview, or post it to a test channel or your own DM and
+screenshot that.
+
+Omit the `Demo` section when the change has no UI people will see.
 
 ### Screenshot and video attachments
 
@@ -299,6 +315,12 @@ repository working tree.
   PR description editor. Create the PR with `gh` first, attach the files with
   the editor's attachment control, wait for each upload, add captions, and save.
   Preserve that markup in later `gh pr edit` updates.
+- **Grok Bot:** the box has no browser, so do the upload through Chad's Mac with
+  the `using-codex-for-mac-browser-work` skill, as above.
+
+GitHub hosts each upload at a `github.com/user-attachments/...` URL. Keep that
+markup in the body; `gh` can't upload images, so use the web editor for the
+upload and `gh pr edit` only for text changes after it.
 
 Either way, read the saved body with `gh pr view <url> --json body,url` and
 confirm the images display and videos play. Report an upload blocker only after
@@ -336,9 +358,10 @@ Before creating or updating the pull request, verify all of the following:
 - A PR that changes Temporal workflows, activities, signals, child workflows,
   schedules, or their triggers has a Mermaid `stateDiagram-v2` in `How?`, built
   from the branch's code with real workflow, activity, and signal names.
-- Frontend changes include a third `Demo` section after `Why?` and `How?`, with
-  accessible screenshots for static content and videos for interactions or
-  multi-step workflows, absent from the Git commit.
+- UI changes, including Slack Block Kit, emails, and CLI or TUI output, include
+  a third `Demo` section after `Why?` and `How?`, with before and after (or, for
+  new UI, after) screenshots and videos for interactions or multi-step
+  workflows, showing realistic data and no secrets, absent from the Git commit.
 - Every newly created pull request is ready for review unless explicitly asked
   for a draft.
 - The PR body carries the `<!-- opened-by-bot: <name> -->` line from the brief

@@ -105,8 +105,11 @@ repo, next to the plan.
    next contributor.
 
 8. **Ship a working example.** The pull request includes a working example or
-   demo of the feature. _Why:_ reviewers can see it work instead of inferring it
-   from the diff.
+   demo of the feature. Any UI change (web, Slack Block Kit, email, CLI or TUI
+   output) has before and after screenshots in the PR's `Demo` section (see the
+   `creating-pull-requests` skill). When the Project can't capture them, the bot
+   that launched it does, before review. _Why:_ reviewers can see it work
+   instead of inferring it from the diff.
 
 9. **Request bot reviews, as the human.** Ask the code-review bots used in the
    repo to review the PR by commenting with each bot's trigger phrase. Post

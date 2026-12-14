@@ -258,13 +258,14 @@ matches the inventory count for each repo.
   `CODEOWNERS` line, and non-blocking design feedback never hold an approval.
 - **Automation PRs** (Renovate, Dependabot, release-daemon release PRs, other
   bot-authored dependency or release bumps): if the owner allows it, don't hold
-  off. After your own review finds the change clean and safe, approve it as the
-  owner, merge it (section 5), and tell the owner afterward with a one-line
-  verdict per PR. Anything with manual steps, skipped deploy jobs or
-  infrastructure-as-code still follows section 3's check-and-ask rule. PRs
-  opened by `eng-enablement-release-daemon[bot]` can always be merged without
-  asking anyone to review them, as long as they're green and you don't bypass
-  branch protections or rulesets.
+  off. Chad does for Dependabot: "dependabot PRs can be approved as me at your
+  discretion" (Dec 7, 2026). After your own review finds the change clean and
+  safe, approve it as the owner, merge it (section 5), and tell the owner
+  afterward with a one-line verdict per PR. Anything with manual steps, skipped
+  deploy jobs or infrastructure-as-code still follows section 3's check-and-ask
+  rule. PRs opened by `eng-enablement-release-daemon[bot]` can always be merged
+  without asking anyone to review them, as long as they're green and you don't
+  bypass branch protections or rulesets.
 - **No cute comments or GIFs on automation PRs.** Don't leave jokes, playful
   remarks or GIFs on bot-authored PRs. Any approval text or comment you leave is
   for the other engineers reading the PR, not the bot: never address the bot
@@ -302,16 +303,9 @@ matches the inventory count for each repo.
 - **Review checklist** (spell these out in any brief that hands a review to
   another agent, since it won't share your memory): flag leftover dual-mode or
   optional code for an approach the team dropped, so only the chosen path
-  remains. `APPROVE` when every fix is spelled out in an inline or file-level
-  review comment the author can resolve, and put every required pre-merge change
-  in an inline or file-level comment (never only in the approval body or
-  summary). Reserve `REQUEST_CHANGES` for PRs that would be dangerous to merge
-  as-is (a security hole, data loss, or an outage) or make no sense at all,
-  since it blocks other reviewers. Use `APPROVE` with inline threads or
-  `COMMENT` for everything else, including correctness bugs with a clear fix and
-  design questions. Never put a hold comment, unresolved hold thread, or
-  `REQUEST_CHANGES` on someone else's PR for merge order; leave sequencing notes
-  as normal review comments the author can resolve, without blocking approval.
+  remains, and apply the approval rule above, including its limits on
+  `REQUEST_CHANGES` and holds. The `cloud-agent-brief-checklist` skill has the
+  wording to paste into a review brief.
 - Post reviews as the owner only with your own `gh` (check that `gh auth status`
   shows the owner). Never post through Linear's diff-review tools or a cloud
   agent's Cursor bot.

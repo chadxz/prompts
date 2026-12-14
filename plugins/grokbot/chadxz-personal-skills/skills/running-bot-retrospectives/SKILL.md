@@ -45,9 +45,9 @@ tend to claim success they haven't verified.
     Before calling something a repeat, check the user's later messages for an
     override of the earlier rule; following a newer instruction isn't a repeat.
     Before calling two reviews or runs duplicates, compare their head SHAs; a
-    review of a new push isn't a duplicate.
-    Also list slowdowns raised in earlier retros that are still open, with their
-    age. Rough numbers are fine; they back up what bots say, not grade them.
+    review of a new push isn't a duplicate. Also list slowdowns raised in
+    earlier retros that are still open, with their age. Rough numbers are fine;
+    they back up what bots say, not grade them.
 - Scheduled runs and background workers may not be able to read conversations
   even when your main chat can. If so, have the scheduled run do the parts that
   don't need conversations (tickets, PRs, files, Pages) and end its report with
@@ -140,12 +140,11 @@ guessing?" Record the format you chose and why.
   the opener got verified answers in one round. Likewise, when a bot says it's
   waiting on the user, ask where and when it asked (which chat, the time, the
   ask quoted). Taking "waiting on the user" at face value hid asks that were
-  never sent. When a moment involves another
-  bot, name which bot did what and when (for example "Cully's 8:32 AM sweep
-  moved EE-2355"), and check timestamps before saying which bot should have
-  caught a duplicate; bots correct a wrong premise, and that costs a round.
-  Don't add rules that push bots to escalate to the user; prefer clear guidance
-  they can follow on their own.
+  never sent. When a moment involves another bot, name which bot did what and
+  when (for example "Cully's 8:32 AM sweep moved EE-2355"), and check timestamps
+  before saying which bot should have caught a duplicate; bots correct a wrong
+  premise, and that costs a round. Don't add rules that push bots to escalate to
+  the user; prefer clear guidance they can follow on their own.
 - Retros span turns. A reply arrives on a later turn, so track which bots you're
   still waiting on. If a bot hasn't replied by the end of the day, note it and
   move on.
@@ -202,10 +201,10 @@ learning. Only some of it is an action.
   get more out of it (batch asks, do the rest meanwhile), then make other work
   fit around it, and only then ask to remove it. A slowdown raised two retros
   running becomes an action item or a Needs-the-user question with its age and
-  cost; it doesn't carry silently. When human-review waits come up, ask each
-  bot which change to the auto-approval tier would have covered that PR, and
-  collect those as recommendations rather than raising a separate review path
-  with the user.
+  cost; it doesn't carry silently. When human-review waits come up, ask each bot
+  which change to the auto-approval tier would have covered that PR, and collect
+  those as recommendations rather than raising a separate review path with the
+  user.
 
 ## 6. Follow-through
 
@@ -232,13 +231,12 @@ matter.
   rather than an ask); rules often miss because the action was filed under a
   different name, and the fix is naming that case in the rule. Also check
   whether the rule reached the bot's routines and background runs, not just its
-  main chat; a rule or hold given only in the main chat doesn't bind a
-  scheduled run. When a bot held
-  back and the user reversed it, ask the bot to name the rule it read and check
-  whether it was following an earlier user rule literally before calling it
-  over-caution; if so, the fix is the rule's missing exception. When it closes,
-  write it to the running retro Page right away, not just to memory, so the Page
-  doesn't fall behind before the weekly retro.
+  main chat; a rule or hold given only in the main chat doesn't bind a scheduled
+  run. When a bot held back and the user reversed it, ask the bot to name the
+  rule it read and check whether it was following an earlier user rule literally
+  before calling it over-caution; if so, the fix is the rule's missing
+  exception. When it closes, write it to the running retro Page right away, not
+  just to memory, so the Page doesn't fall behind before the weekly retro.
 - **Monthly health check:** at the first retro of each month, each bot rates
   itself green, yellow or red with a trend on role clarity, instructions helping
   vs adding noise, tool fit, handoffs, follow-through, flow (waiting and

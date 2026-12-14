@@ -405,35 +405,15 @@ rules in section 4 are standing asks. Don't merge any other PR you didn't open.
    and safe. Don't hold a green PR for an approval the repo's rules or required
    checks don't ask for: "if the team requires reviews they'll setup required
    reviews in their repo config" (Chad, Dec 14, 2026).
-6. Merge in stack order. Never bypass branch protection or use admin merge.
-   GitHub rejects `gh pr merge` and the plain merge endpoint for PRs in a native
-   stack; use `PUT repos/{owner}/{repo}/pulls/{n}/merge-async` with
-   `merge_method`, `merge_action: direct_merge`, the expected head `sha` and
-   `bypass_rules: false`, then poll `.../merge-async/{uuid}`. Use a merge method
-   the repo allows: check `allow_squash_merge`, `allow_merge_commit` and
-   `allow_rebase_merge` on `repos/{owner}/{repo}` first, because repos differ
-   (for example, one repo may allow only merge commits while another squashes).
-   First confirm the stack is a native GitHub stack: a PR whose base is just
-   another PR's branch (a plain stacked branch) is not one, and merge-async on
-   its top PR only merges it into the branch below, not into the default branch.
-   For plain stacks, merge bottom-up into the default branch. **Merge from as
-   far up the stack as is ready**: find the highest PR whose own PR and every PR
-   below it are all ready (section 5 rules applied to each), and merge-async
-   that one; it merges everything below it in one step, which is faster than
-   merging bottom-up. Never merge an upper PR if any PR below it isn't ready.
-   **Who can make the call:** the GitHub connector, `gh pr merge` and cloud
-   agents can't run merge-async, so don't hand a stacked merge to any of them.
-   Run it with a `gh` CLI that's logged in as the owner's account, on your own
-   computer or the owner's machine. Check `gh auth status` first; if your own
-   computer is logged in, use it and don't wait on the owner's machine. Example:
-   `gh api -X PUT repos/{owner}/{repo}/pulls/{top}/merge-async -f
-   merge_method=merge -f merge_action=direct_merge -f sha={top head sha} -F
-   bypass_rules=false`
-   returns `"status":"pending"` and a `uuid`. Poll
-   `gh api repos/{owner}/{repo}/pulls/{top}/merge-async/{uuid}` every few
-   seconds until it reads `"status":"merged"` with the merge commit `sha`. Then
-   run `gh pr view` on every PR in the stack and confirm each one reads MERGED
-   with that commit before you report the merge.
+6. Merge in stack order. Never bypass branch protection or use admin merge. Use
+   a merge method the repo allows: check `allow_squash_merge`,
+   `allow_merge_commit` and `allow_rebase_merge` on `repos/{owner}/{repo}`
+   first, because repos differ (one repo may allow only merge commits while
+   another squashes). For a native GitHub stack, follow
+   [references/merging-native-stacks.md](references/merging-native-stacks.md):
+   `gh pr merge`, the GitHub connector, and cloud agents can't merge one, so you
+   merge it with the owner's `gh` through `merge-async`, from the highest ready
+   PR down.
 7. When in doubt, don't merge. Report what gave you pause.
 
 ## 6. After every merge

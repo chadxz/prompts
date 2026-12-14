@@ -123,7 +123,12 @@ matches the inventory count for each repo.
 - **Test the real path before merging or saying done.** Run the work live
   against the real system first, such as a test pull against the real source, a
   prod sign-in, or the script against every target. Merge or say it's done only
-  after that check passes. CI and reviews alone don't count.
+  after that check passes. CI and reviews alone don't count. When the real path
+  is sure to run within about a day, such as a nightly job, check that run. When
+  it's event-driven and may not fire soon, such as a Datadog alert, a passing
+  staging end-to-end test plus a healthy prod deploy is enough to move the
+  ticket to Ready to Close; reopen it if the first real run fails (Chad, Dec 7,
+  2026).
 - **Real blocker:** read reviewDecision, mergeStateStatus, pending review
   requests, and CODEOWNERS for the changed paths. A required code owner team
   that hasn't approved is a different blocker from a stale approval or a missing

@@ -128,6 +128,12 @@ matches the inventory count for each repo.
   requests, and CODEOWNERS for the changed paths. A required code owner team
   that hasn't approved is a different blocker from a stale approval or a missing
   review. Name the exact team.
+- **Name what a PR is waiting on.** Before telling the owner what a PR is
+  waiting on, read its required checks and the review-policy check's list of
+  missing items, and name exactly what's missing: the Bugbot or Codex review on
+  the head commit, a CI check, or a human approval. Never say "waiting on a
+  review" when only bot reviews are missing. If they're bot reviews, request
+  them (`bugbot run`, `@codex review`) instead of reporting a wait.
 - **Trust live mergeability.** Approval words in any status line, summary, or
   roll call (approved, lost approval, needs a fresh or new approval) are claims,
   in a shepherding run or not. Read GitHub's live `reviewDecision` and

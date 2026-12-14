@@ -157,8 +157,8 @@ of a pull request:
 
 ## Pull Request Body
 
-The PR body must use the commit template's visible structure, with the frontend
-`Demo` addition below, and satisfy the message content contract in the
+The PR body must use the commit template's visible structure, with the UI `Demo`
+addition below, and satisfy the message content contract in the
 `creating-commits` skill. The template is a structural skeleton; the skills are
 the authoritative source for authoring requirements. Correct headings alone are
 not evidence that the description complies.

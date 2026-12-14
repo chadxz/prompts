@@ -96,8 +96,8 @@ of a pull request:
 
 ## Pull Request Body
 
-The PR body must use the commit template's visible structure, with the frontend
-`Demo` addition below, and satisfy the message content contract in the
+The PR body must use the commit template's visible structure, with the UI `Demo`
+addition below, and satisfy the message content contract in the
 `creating-commits` skill. The template is a structural skeleton; the skills are
 the authoritative source for authoring requirements. Correct headings alone are
 not evidence that the description complies.
@@ -191,7 +191,7 @@ rendered diagrams when browser access is available. If that inspection is
 unavailable, use local previews in both themes and state the verification limit.
 Don't describe a local preview as verified GitHub rendering.
 
-### Frontend demos
+### UI demos
 
 For changes that include frontend work, or any other change people will see
 (Slack Block Kit messages and modals, emails, CLI or TUI output), add `Demo` as
@@ -209,7 +209,7 @@ promises to add media later don't satisfy this requirement. Verify the media is
 accessible from the live PR. If capture or upload is blocked, report the blocker
 and the missing demo explicitly.
 
-Omit the `Demo` section when the change has no frontend work.
+Omit the `Demo` section when the change has no UI people will see.
 
 ### Screenshot and video attachments
 
@@ -267,9 +267,9 @@ Before creating or updating the pull request, verify all of the following:
   needed. Mermaid flowcharts use SVG text labels by default. Rendering checks
   cover PR column width, light and dark themes, and multiple zoom levels; any
   limitation on inspecting the live GitHub rendering is reported.
-- Frontend changes include a third `Demo` section after `Why?` and `How?`, with
-  accessible screenshots for static content and videos for interactions or
-  multi-step workflows.
+- UI changes, including Slack Block Kit, emails, and CLI or TUI output, include
+  a third `Demo` section after `Why?` and `How?`, with accessible screenshots
+  for static content and videos for interactions or multi-step workflows.
 - PR screenshots and videos are uploaded through Browser Use with Chrome,
   accessible from the live description, and absent from the Git commit. A `gh`
   attachment limitation hasn't been used to skip the upload workflow.

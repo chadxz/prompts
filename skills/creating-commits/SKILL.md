@@ -177,4 +177,4 @@ leaving a placeholder.
 - Body: line length must not exceed 72 characters.
 - Preserve the template's section structure unless the ticket handling rules say
   to remove the `Related to` line or the `creating-pull-requests` skill adds a
-  frontend `Demo` section to the prepared PR body.
+  UI `Demo` section to the prepared PR body.

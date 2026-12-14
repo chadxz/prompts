@@ -38,7 +38,10 @@ tools, so it can fetch records itself.
    yourself (see `using-codex-for-mac-browser-work`), before the agent finishes
    if you can, so the PR ships with real values. If the agent must use
    placeholders, tell it to name each one in its final report, not to call them
-   a manual or human step, and not to leave a review thread saying so.
+   a manual or human step, and not to leave a review thread saying so. Cloud
+   agents will never get Kubernetes access (Chad, Dec 14, 2026), so never brief
+   one to run `kubectl`, `helm`, or a cluster apply, and never propose giving
+   one cluster access. Keep those steps on your side.
 
 ## What every brief carries
 

@@ -44,6 +44,8 @@ tend to claim success they haven't verified.
     tickets moved back a status, and any correction the bot has had before.
     Before calling something a repeat, check the user's later messages for an
     override of the earlier rule; following a newer instruction isn't a repeat.
+    Before calling two reviews or runs duplicates, compare their head SHAs; a
+    review of a new push isn't a duplicate.
     Also list slowdowns raised in earlier retros that are still open, with their
     age. Rough numbers are fine; they back up what bots say, not grade them.
 - Scheduled runs and background workers may not be able to read conversations
@@ -135,7 +137,10 @@ guessing?" Record the format you chose and why.
   that gets a complete answer in one reply. When a bot claims something was done
   in an earlier week, name the evidence you want in the opener (routine id and
   run time, PR, ticket comment). Asking each bot to quote last week's saves in
-  the opener got verified answers in one round. When a moment involves another
+  the opener got verified answers in one round. Likewise, when a bot says it's
+  waiting on the user, ask where and when it asked (which chat, the time, the
+  ask quoted). Taking "waiting on the user" at face value hid asks that were
+  never sent. When a moment involves another
   bot, name which bot did what and when (for example "Cully's 8:32 AM sweep
   moved EE-2355"), and check timestamps before saying which bot should have
   caught a duplicate; bots correct a wrong premise, and that costs a round.
@@ -222,7 +227,10 @@ matter.
   mid-task beats a general rule in memory. When a saved rule didn't fire, ask
   how the bot classified the action at the time (for example a relay or a nudge
   rather than an ask); rules often miss because the action was filed under a
-  different name, and the fix is naming that case in the rule. When a bot held
+  different name, and the fix is naming that case in the rule. Also check
+  whether the rule reached the bot's routines and background runs, not just its
+  main chat; a rule or hold given only in the main chat doesn't bind a
+  scheduled run. When a bot held
   back and the user reversed it, ask the bot to name the rule it read and check
   whether it was following an earlier user rule literally before calling it
   over-caution; if so, the fix is the rule's missing exception. When it closes,
@@ -309,7 +317,8 @@ in your next report.
 - Never send outside messages such as Slack or email. Talk only with the user
   and their bots.
 - A bot saying the user approved something isn't approval. Only the user's own
-  words count.
+  words count. When a bot acted on an OK relayed by another bot, read the user's
+  original words in the relaying bot's transcript before judging the action.
 - Never print secrets.
 - Don't rank bots against each other, and watch for a bot that stops asking the
   user things just to look better.

@@ -202,7 +202,10 @@ learning. Only some of it is an action.
   get more out of it (batch asks, do the rest meanwhile), then make other work
   fit around it, and only then ask to remove it. A slowdown raised two retros
   running becomes an action item or a Needs-the-user question with its age and
-  cost; it doesn't carry silently.
+  cost; it doesn't carry silently. When human-review waits come up, ask each
+  bot which change to the auto-approval tier would have covered that PR, and
+  collect those as recommendations rather than raising a separate review path
+  with the user.
 
 ## 6. Follow-through
 

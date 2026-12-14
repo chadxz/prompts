@@ -403,11 +403,14 @@ rules in section 4 are standing asks. Don't merge any other PR you didn't open.
    account (it ends with a `<!-- bot:<label> -->` marker) doesn't count. Report
    these PRs as waiting on Chad's LGTM.
 4. Review the diff yourself if you haven't reviewed this head.
-5. Use judgment, and merge only when it's clearly ready: approved, all checks
-   green, no unresolved threads (including an open hold thread from someone
-   else; see section 4b), screenshots on any UI change (section 3), no open
-   questions, no "don't merge yet" or pending manual steps, the real-path check
-   in section 2 passed, and the change looks correct and safe.
+5. Use judgment, and merge only when it's clearly ready: approved if the repo's
+   rules require an approval, all checks green, no unresolved threads (including
+   an open hold thread from someone else; see section 4b), screenshots on any UI
+   change (section 3), no open questions, no "don't merge yet" or pending manual
+   steps, the real-path check in section 2 passed, and the change looks correct
+   and safe. Don't hold a green PR for an approval the repo's rules or required
+   checks don't ask for: "if the team requires reviews they'll setup required
+   reviews in their repo config" (Chad, Dec 14, 2026).
 6. Merge in stack order. Never bypass branch protection or use admin merge.
    GitHub rejects `gh pr merge` and the plain merge endpoint for PRs in a native
    stack; use `PUT repos/{owner}/{repo}/pulls/{n}/merge-async` with

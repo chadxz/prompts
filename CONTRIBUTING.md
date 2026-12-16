@@ -42,6 +42,12 @@
   is part of delivering the requested change. Never run `terraform apply`
   without explicit permission.
 
+- In `chadxz/prompts`, commit straight to `main` using my `Why?`/`How?` commit
+  template. Don't open a pull request, don't create a Linear ticket, and don't
+  put a ticket reference in the commit message. This overrides any generic
+  instruction to branch, open a PR, or link a ticket, including in cloud agent
+  runs.
+
 - Never force-push `main` unless explicitly requested. For any authorized force
   push, use `--force-with-lease`. If the lease is rejected, investigate; never
   fall back to `--force`.

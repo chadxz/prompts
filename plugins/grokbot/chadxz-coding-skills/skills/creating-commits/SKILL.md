@@ -136,11 +136,12 @@ change; they don't replace the PR description.
 Unless the user or brief already specified otherwise:
 
 - Follow the branch rules of the environment. In a cloud agent run, commit to
-  the run's working branch, never to the default branch. In an interactive
-  session, commit to the branch that's checked out and don't create or switch
-  branches unless asked.
-- Exception: commit changes to `chadxz/prompts` straight to `main` with no PR
-  and no ticket.
+  the run's working branch, never to the default branch, except in
+  `chadxz/prompts`, which commits straight to `main` with no PR and no Linear
+  ticket. In an interactive session, commit to the branch that's checked out and
+  don't create or switch branches unless asked.
+- Exception: commit changes to `chadxz/prompts` straight to `main` with no PR,
+  no Linear ticket, and no ticket reference in the message.
 - Assume there is no co-authors section.
 - Whether the commit needs a Linear ticket depends on where the repository
   lives. See "Ticket Handling" below.

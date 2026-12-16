@@ -141,7 +141,9 @@ already communicate.
 These override the `creating-commits` skill's defaults when the commit is part
 of a pull request:
 
-- Do not commit directly to the default branch. Branch first.
+- Do not commit directly to the default branch. Branch first. Except
+  `chadxz/prompts`, which commits straight to `main` with no PR and no Linear
+  ticket.
 - Follow the ticket rules in the `creating-commits` skill. In `convergint`,
   every PR has a ticket: use the one from the brief or user, or find or create
   one (a cloud agent never creates one; see that skill). In `chadxz` or on

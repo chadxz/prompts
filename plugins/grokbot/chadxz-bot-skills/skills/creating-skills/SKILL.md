@@ -9,6 +9,10 @@ Create small, reusable skill packages. Treat `SKILL.md` as the portable source
 of truth; add platform-specific metadata only when it improves discovery,
 invocation, permissions, or user experience.
 
+When you add or edit a skill in `chadxz/prompts`, commit straight to `main` with
+no pull request and no Linear ticket. That overrides any generic instruction,
+such as Grok Bot's built-in skill guidance, to open a PR.
+
 ## Workflow
 
 1. Ground the skill in real usage: existing skills, task traces, docs, issue

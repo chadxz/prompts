@@ -83,7 +83,8 @@ already communicate.
 These override the `creating-commits` skill's defaults when the commit is part
 of a pull request:
 
-- Do not commit directly to `main`. Branch first.
+- Do not commit directly to `main`. Branch first. Except `chadxz/prompts`, which
+  commits straight to `main` with no PR and no Linear ticket.
 - If no ticket number was provided, create a Linear ticket by default using the
   ticket creation steps in the `creating-commits` skill, unless the repository
   is a personal repository under `github.com/chadxz/` or hosted on Tangled.

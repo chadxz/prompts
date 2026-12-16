@@ -66,14 +66,6 @@
   passed through `linctl`. Preserve intentional Markdown structure and let the
   target UI wrap prose.
 
-- When generating Excalidraw architecture diagrams, follow the
-  `creating-self-hosted-excalidraw-diagrams` skill: self-host `excalidraw-mcp`
-  locally with zero Excalidraw cloud dependency (never call
-  `export_to_excalidraw`), embed developer-recognized SVG icon packs (Official
-  Azure Architecture Icons, AWS Architecture Icons or Cloudscape, and Simple
-  Icons), omit legends and diagram chrome unless requested, export locally at
-  2x+ PNG with visual QA, and keep a real-time exploration log when iterating.
-
 ## Connected Services and Browser
 
 - When opening or inspecting a GitHub URL, use the `gh` CLI rather than browser

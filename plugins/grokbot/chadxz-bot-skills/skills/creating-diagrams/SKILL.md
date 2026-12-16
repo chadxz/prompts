@@ -1,20 +1,25 @@
 ---
-name: creating-self-hosted-excalidraw-diagrams
+name: creating-diagrams
 description: >-
-  Builds and exports Excalidraw architecture diagrams using a locally
-  self-hosted excalidraw-mcp server with zero Excalidraw cloud dependency. Use
-  when creating, revising, or exporting system, cloud, or application
-  architecture diagrams in Excalidraw, embedding official Azure, AWS,
-  Cloudscape, or Simple Icons vector SVGs, rendering local 2x+ PNGs with
-  bundled Excalifont fonts, or keeping a real-time diagram exploration log.
+  Default tool for creating any kind of diagram: architecture, system, cloud,
+  workflow, sequence, component, docs, slides, PR descriptions, and ADRs. Use
+  whenever a diagram is requested or would help, even when the user doesn't
+  name a tool, and use it instead of Mermaid or image generation unless another
+  format is explicitly requested. Builds Excalidraw diagrams with a locally
+  self-hosted excalidraw-mcp server and zero Excalidraw cloud dependency,
+  embeds developer-familiar SVG icon packs (official Azure, AWS or Cloudscape,
+  and Simple Icons), keeps layouts clean and legend-free, exports local 2x+
+  PNGs with bundled Excalifont fonts, and keeps a live exploration log.
 ---
 
-# Creating self-hosted Excalidraw diagrams
+# Creating diagrams
 
-Build architecture diagrams in Excalidraw locally from grounded codebase
+Use self-hosted Excalidraw by default for every kind of diagram, including
+diagrams that go into Markdown files, PR descriptions, and ADRs, unless another
+format is explicitly requested. Build each diagram locally from grounded
 evidence, with official vector vendor icons, clean left-to-right zoning, and
 high-resolution local PNG exports. Keep every step offline from Excalidraw's
-cloud services so internal architecture never leaves the local machine.
+cloud services so internal designs never leave the local machine.
 
 ## Gotchas
 

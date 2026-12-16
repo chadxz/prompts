@@ -31,21 +31,21 @@ Each skill lives in exactly one plugin.
 `chadxz-coding-skills` holds the writing and building skills anyone doing the
 work needs, bot or cloud agent: creating commits, creating pull requests,
 marking bot pull requests with their marker and label, writing in my voice,
-writing RFCs, writing Diataxis documentation, working in Notion, and choosing
-Notion tools. It's the only plugin a cloud agent should see. It also holds
-`loading-chadxz-skills`, which every cloud agent brief calls first: on a cloud
-agent, the plugin skill files only appear on disk after a skill is invoked with
-a slash command. These skills are written for cloud VMs, and the parts that only
-work on my Mac are conditional.
+writing RFCs, writing Diataxis documentation, creating diagrams, working in
+Notion, and choosing Notion tools. It's the only plugin a cloud agent should
+see. It also holds `loading-chadxz-skills`, which every cloud agent brief calls
+first: on a cloud agent, the plugin skill files only appear on disk after a
+skill is invoked with a slash command. These skills are written for cloud VMs,
+and the parts that only work on my Mac are conditional.
 
 `chadxz-bot-skills` holds the orchestration skills every bot shares: tracking
 work in Linear, weighing requests before agreeing, using Codex for browser work
 on my Mac, shepherding pull requests, routing PR review requests to Slack,
 managing Convergint employee access, onboarding repositories to Actions Values
-Sync, creating diagrams, creating skills, enriching idea cards, and the
-checklist every brief to a cloud agent has to carry. Team bots in Slack can only
-see plugin skills and their own team skills, so anything they need has to live
-here or in `chadxz-coding-skills`.
+Sync, creating skills, enriching idea cards, and the checklist every brief to a
+cloud agent has to carry. Team bots in Slack can only see plugin skills and
+their own team skills, so anything they need has to live here or in
+`chadxz-coding-skills`.
 
 `chadxz-personal-skills` holds skills that only make sense for my personal bots:
 building complex features, briefing engineering leadership, reporting work

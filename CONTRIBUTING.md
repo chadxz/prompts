@@ -60,6 +60,14 @@
   passed through `linctl`. Preserve intentional Markdown structure and let the
   target UI wrap prose.
 
+- When generating Excalidraw architecture diagrams, follow the
+  `creating-self-hosted-excalidraw-diagrams` skill: self-host `excalidraw-mcp`
+  locally with zero Excalidraw cloud dependency (never call
+  `export_to_excalidraw`), embed developer-recognized SVG icon packs (Official
+  Azure Architecture Icons, AWS Architecture Icons or Cloudscape, and Simple
+  Icons), omit legends and diagram chrome unless requested, export locally at
+  2x+ PNG with visual QA, and keep a real-time exploration log when iterating.
+
 ## Connected Services and Browser
 
 - When opening or inspecting a GitHub URL, use the `gh` CLI rather than browser
@@ -88,17 +96,17 @@
   Entra tenant, GitHub enterprise and organization, Datadog, 1Password, and
   Temporal Cloud.
 
-- My team, Engineering Enablement, owns the Convergint Engineering Platform
-  and its shared infrastructure and developer capabilities. Application teams
-  own their applications, access, data, and application on-call coverage.
+- My team, Engineering Enablement, owns the Convergint Engineering Platform and
+  its shared infrastructure and developer capabilities. Application teams own
+  their applications, access, data, and application on-call coverage.
 
 - Start platform investigations in `convergint/ee-monorepo` and the
   [Platform documentation][platform-docs] in Notion. The usual public HTTP
-  request path is Cloudflare -> AKS edge load balancers -> Kubernetes ingress
-  -> F5 NGINX ingress -> application.
+  request path is Cloudflare -> AKS edge load balancers -> Kubernetes ingress ->
+  F5 NGINX ingress -> application.
 
-- Use connected service tools and source configuration to investigate systems
-  in my scope before suggesting a handoff. Verify tool availability and actual
+- Use connected service tools and source configuration to investigate systems in
+  my scope before suggesting a handoff. Verify tool availability and actual
   configuration, and label unverified causes as hypotheses.
 
 [platform-docs]: https://www.notion.so/1e45f445bd3180deace1e7b125d83aa1

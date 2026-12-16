@@ -47,9 +47,9 @@ repo and tell the person you're working for.
   it.
 - **A diagram when the decision draws boundaries.** If the decision splits a
   system into parts, divides responsibilities or access between them, or
-  connects components, add a Mermaid diagram. Keep it at the level of the
-  decision: components, boundaries, and who can reach what. Leave config, ports,
-  and resource names out of it.
+  connects components, add a diagram built with the `creating-diagrams` skill.
+  Keep it at the level of the decision: components, boundaries, and who can
+  reach what. Leave config, ports, and resource names out of it.
 - **The options we didn't pick.** Each one in its strongest honest form, with a
   specific reason it lost. Follow the alternatives rules in the `writing-rfcs`
   skill; they apply here too.
@@ -130,8 +130,8 @@ We will <choice> because <the forces that decided it>.
 
 At most a paragraph or two more on what the decision covers and what it doesn't.
 
-A Mermaid diagram of the components and boundaries, when the decision draws
-them.
+A diagram of the components and boundaries, built with the `creating-diagrams`
+skill, when the decision draws them.
 
 ## Risks and assumptions
 
@@ -188,8 +188,8 @@ else's ADR:
    the pull request description. If the description explains why better, move
    that reasoning into the ADR.
 4. If the decision draws boundaries, splits responsibilities or access, or
-   connects components, does it have a Mermaid diagram at the level of the
-   decision?
+   connects components, does it have a `creating-diagrams` diagram at the level
+   of the decision?
 5. Does every rejected option get its strongest version and a specific, verified
    reason?
 6. Do the consequences include the costs, not only the benefits?

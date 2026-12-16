@@ -70,13 +70,13 @@ repo, next to the plan.
    or plan so they get reviewed before implementation starts. Don't let an
    interface first appear in the implementation PR. When the feature adds or
    changes Temporal workflows, activities, signals, child workflows, schedules
-   or their triggers, include a Mermaid `stateDiagram-v2` in the ADR or plan
-   that shows how the workflows and activities flow, using the names they'll
-   have in code, so the flow is reviewed before implementation. That diagram
-   later carries into the PR's `How?` section (see the `creating-pull-requests`
-   skill). _Why:_ public interfaces and Temporal workflow flows are expensive to
-   change once others depend on them, so they need review while they're still
-   cheap to change.
+   or their triggers, include a state diagram, built with the
+   `creating-diagrams` skill, in the ADR or plan that shows how the workflows
+   and activities flow, using the names they'll have in code, so the flow is
+   reviewed before implementation. That diagram later carries into the PR's
+   `How?` section (see the `creating-pull-requests` skill). _Why:_ public
+   interfaces and Temporal workflow flows are expensive to change once others
+   depend on them, so they need review while they're still cheap to change.
 
 4. **Write a simple, high-level plan.** Capture requirements and research
    findings, not implementation details. Keep both the plan and the intended

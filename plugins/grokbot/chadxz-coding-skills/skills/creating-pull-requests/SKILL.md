@@ -217,21 +217,10 @@ problem.
 
 ### Diagram legibility
 
-Apply these checks whenever creating or updating a diagram in a PR description.
-
-For Mermaid flowcharts, default to SVG text labels to avoid browser-specific
-clipping of HTML labels, including in Safari at non-default zoom. Put this
-frontmatter before the diagram definition; keep the nested setting for Mermaid
-versions that use the older configuration:
-
-```yaml
----
-config:
-  htmlLabels: false
-  flowchart:
-    htmlLabels: false
----
-```
+Build every diagram in a PR description with the `creating-diagrams` skill
+(self-hosted Excalidraw), not Mermaid, unless another format is explicitly
+requested. Embed the exported 2x+ PNG in the body, and apply these checks
+whenever creating or updating one.
 
 Keep node labels, edge labels, and container titles concise. Wrap long labels
 with explicit line breaks and retain actual workflow, activity, and API names
@@ -239,37 +228,36 @@ when they matter. Move explanations into surrounding prose or split a crowded
 diagram instead of shrinking text until it fits. Include a clear legend when
 colors, shapes, or arrow styles carry meaning; don't rely on color alone.
 
-Let GitHub select the light or dark theme. When assigning a custom fill, set the
-text and border colors explicitly and check their contrast together. For
-example, a pale blue box can use `fill:#e8f1ff,stroke:#3567aa,color:#172b3a`. A
-custom light fill with inherited light text becomes unreadable in dark mode.
-Check edge labels, container titles, arrows, and the legend as well as node
-labels.
+The PNG doesn't follow GitHub's light or dark theme, so give it an opaque
+background and set text, border, and fill colors that contrast with each other
+on that background. Check edge labels, container titles, arrows, and any legend
+as well as node labels.
 
-Before publishing, render every diagram in both light and dark themes at a width
-comparable to GitHub's PR description column. Check at 80%, 100%, and 125% zoom
-for clipped or truncated text, overlapping labels, and poor contrast. Parsing
-successfully isn't a visual check. Fix rendering issues before publishing.
+Before publishing, view the PNG at a width comparable to GitHub's PR description
+column, on both light and dark page backgrounds, and at 80%, 100%, and 125%
+zoom. Look for clipped or truncated text, overlapping labels, and poor contrast.
+Exporting successfully isn't a visual check. Fix rendering issues before
+publishing.
 
-After publishing, read back the saved body with `gh` and inspect GitHub's
-rendered diagrams when browser access is available. If that inspection is
-unavailable, use local previews in both themes and state the verification limit.
-Don't describe a local preview as verified GitHub rendering.
+After publishing, read back the saved body with `gh` and confirm the image loads
+in GitHub's rendering when browser access is available. If that inspection is
+unavailable, state the verification limit. Don't describe a local preview as
+verified GitHub rendering.
 
 ### Temporal workflow diagrams
 
 When a PR adds or changes Temporal workflows, activities, signals, child
-workflows, schedules, or how they're triggered, `How?` includes a Mermaid
-`stateDiagram-v2` showing how the workflows and activities flow. Show what
-starts each workflow (webhook, schedule, or signal), which activities it calls
-in order, the branches that matter, child workflows and continue-as-new, retry
-and failure paths that change the outcome, and terminal states. Use the real
-workflow, activity, and signal names from the code. Build the diagram from the
-code on the branch, not from an earlier description.
+workflows, schedules, or how they're triggered, `How?` includes a state diagram,
+built with the `creating-diagrams` skill, showing how the workflows and
+activities flow. Show what starts each workflow (webhook, schedule, or signal),
+which activities it calls in order, the branches that matter, child workflows
+and continue-as-new, retry and failure paths that change the outcome, and
+terminal states. Use the real workflow, activity, and signal names from the
+code. Build the diagram from the code on the branch, not from an earlier
+description.
 
-Apply the diagram legibility checks above: concise labels, light and dark
-rendering, and zoom checks. The `htmlLabels` frontmatter is flowchart-specific,
-so check state diagram labels visually.
+Apply the diagram legibility checks above: concise labels, contrast on light and
+dark backgrounds, and zoom checks.
 
 ### UI demos
 
@@ -354,12 +342,13 @@ Before creating or updating the pull request, verify all of the following:
 - The body is unwrapped for GitHub while preserving intentional Markdown
   structure.
 - Every included diagram has readable labels, titles, and a clear legend where
-  needed. Mermaid flowcharts use SVG text labels by default. Rendering checks
-  cover PR column width, light and dark themes, and multiple zoom levels; any
-  limitation on inspecting the live GitHub rendering is reported.
+  needed, and is built with the `creating-diagrams` skill. Rendering checks
+  cover PR column width, light and dark backgrounds, and multiple zoom levels;
+  any limitation on inspecting the live GitHub rendering is reported.
 - A PR that changes Temporal workflows, activities, signals, child workflows,
-  schedules, or their triggers has a Mermaid `stateDiagram-v2` in `How?`, built
-  from the branch's code with real workflow, activity, and signal names.
+  schedules, or their triggers has a `creating-diagrams` state diagram in
+  `How?`, built from the branch's code with real workflow, activity, and signal
+  names.
 - UI changes, including Slack Block Kit, emails, and CLI or TUI output, include
   a third `Demo` section after `Why?` and `How?`, with before and after (or, for
   new UI, after) screenshots and videos for interactions or multi-step

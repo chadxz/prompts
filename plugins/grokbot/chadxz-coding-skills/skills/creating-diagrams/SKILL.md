@@ -8,8 +8,9 @@ description: >-
   format is explicitly requested. Builds Excalidraw diagrams with a locally
   self-hosted excalidraw-mcp server and zero Excalidraw cloud dependency,
   embeds developer-familiar SVG icon packs (official Azure, AWS or Cloudscape,
-  and Simple Icons), keeps layouts clean and legend-free, exports local 2x+
-  PNGs with bundled Excalifont fonts, and keeps a live exploration log.
+  and Simple Icons), adapts layout, visual hierarchy, and storytelling craft to
+  the information, exports local 2x+ PNGs with bundled Excalifont fonts, and
+  keeps a live exploration log.
 ---
 
 # Creating diagrams
@@ -17,9 +18,12 @@ description: >-
 Use self-hosted Excalidraw by default for every kind of diagram, including
 diagrams that go into Markdown files, PR descriptions, and ADRs, unless another
 format is explicitly requested. Build each diagram locally from grounded
-evidence, with official vector vendor icons, clean left-to-right zoning, and
-high-resolution local PNG exports. Keep every step offline from Excalidraw's
-cloud services so internal designs never leave the local machine.
+evidence, with official vector vendor icons, Excalidraw's hand-drawn aesthetic
+(`roughness: 1` and Excalifont) by default, and high-resolution local PNG
+exports. Adapt the layout, visual devices, and density to the information being
+presented so each diagram fits its system and audience instead of repeating one
+rigid template. Keep every step offline from Excalidraw's cloud services so
+internal designs never leave the local machine.
 
 ## Gotchas
 
@@ -32,12 +36,19 @@ cloud services so internal designs never leave the local machine.
 - Don't let `@excalidraw/excalidraw` fetch Excalifont or static assets from a
   CDN during export. Set `window.EXCALIDRAW_ASSET_PATH` to a local `127.0.0.1`
   path and verify zero outbound calls with Chrome DevTools Protocol (CDP).
-- Don't use curved multi-segment arrows. Long curved connectors bulge into zone
-  headers and cards. Use orthogonal 90-degree elbows with `roundness: null`.
-- Omit legends, icon-pack attribution badges, and solid/dashed key pills unless
-  explicitly requested.
-- Don't skip visual inspection of the exported PNG, and don't backfill the
-  exploration log at the end. Append to the log after each milestone.
+- Keep Excalidraw's hand-drawn roughness (`"roughness": 1`) and Excalifont as
+  the default. Switch to a crisp (`"roughness": 0`, sans-serif) variant only
+  when explicitly requested.
+- Don't stamp every diagram into the same left-to-right pastel-column layout.
+  Choose the topology and visual devices that best fit the information.
+- Don't use curved multi-segment arrows or bidirectional arrows. Use
+  unidirectional orthogonal 90-degree elbows (`"roundness": null`) routed in
+  gutters with active-verb + protocol labels.
+- Keep icon-pack attribution badges and decorative chrome off the canvas. Add a
+  compact single-row inline legend in the bottom-right corner only when two or
+  more line styles or trust boundaries need decoding.
+- Don't skip the 7-point visual QA gate on the exported PNG, and don't backfill
+  the exploration log at the end. Append to the log after each milestone.
 
 ## Workflow
 
@@ -45,10 +56,12 @@ cloud services so internal designs never leave the local machine.
 2. Self-host and verify `excalidraw-mcp` locally over stdio with zero cloud
    calls.
 3. Fetch and embed developer-familiar vector SVG icons into the scene.
-4. Ground every node and flow in real code or docs and build the zoned scene.
-5. Render and export at 2x+ PNG locally over `127.0.0.1` with bundled Excalifont
-   assets and a CDP network audit.
-6. Visually inspect the PNG, fix layout defects, and finalize the log.
+4. Ground every node and flow in real code or docs, pick a topology matched to
+   the information, and build the scene.
+5. Render and export at 2x to 3x PNG locally over `127.0.0.1` with bundled
+   Excalifont assets and a CDP network audit.
+6. Run the 7-point visual QA gate on the exported PNG, fix layout defects, and
+   finalize the log.
 
 ## 1. Start the real-time exploration log
 
@@ -61,11 +74,11 @@ instead of summarizing everything at the end:
    handshake, and confirmed avoidance of `export_to_excalidraw`).
 2. Local install, font asset path, and export server configuration.
 3. Icon pack selection and inventory of fetched and embedded SVGs.
-4. Grounded components, zones, and directed flows, noting the source files or
-   docs inspected.
+4. Grounded components, chosen layout topology, zones, and directed flows,
+   noting the source files or docs inspected.
 5. Export settings (scale, padding, background, dimensions) and CDP network
    audit results.
-6. Errors encountered, layout adjustments, and each visual QA pass.
+6. Errors encountered, layout adjustments, and each 7-point visual QA pass.
 7. Final summary and list of generated artifacts (`.excalidraw`, `.png`, and
    exploration log).
 
@@ -161,37 +174,112 @@ self-contained with zero external image fetches:
 
 Log the selected icon packs and each embedded icon in the exploration log.
 
-## 4. Construct the architecture diagram
+## 4. Design and construct the diagram
 
 Ground every component, boundary, and directed flow in real source code,
 infrastructure manifests, or authoritative docs. Don't guess services, queues,
 or request paths.
 
-Structure the canvas cleanly:
+### Adapt the design to the information
 
-- Flow left-to-right across 4 to 5 pastel-shaded zones representing major
-  architectural stages (for example: clients and edge, ingress and routing, core
-  services, data and state, and external integrations).
-- Add a horizontal bottom band for cross-cutting concerns such as observability,
-  CI/CD delivery, or reconciliation loops.
-- Pair low-saturation pastel zone fills with darker matching borders and dark
-  text so cards and arrows stay readable inside each zone.
-- Distinguish flow types with stroke style:
-  - Solid arrows (`"strokeStyle": "solid"`) for primary request, write, or event
-    flows.
-  - Dashed arrows (`"strokeStyle": "dashed"`) for upstream reference feeds,
-    config pulls, or read-only syncs.
-- Route multi-segment arrows with orthogonal 90-degree elbows: set
-  `"roundness": null` and compute explicit horizontal and vertical waypoints in
-  `points` so long connectors travel cleanly along gutters instead of curving
-  into zone headers or component cards.
-- Strip legends and diagram chrome: omit legend boxes, icon-pack attribution
-  badges, and solid/dashed key pills unless explicitly requested. Let zone
-  titles, vendor icons, clear node labels, and concise arrow labels carry the
-  meaning.
+Treat the layout archetypes, visual tokens, numbered steps, outcome cards, and
+legend guidelines below as adaptable starting points. Before placing any box,
+decide what the reader needs to understand first, then adjust the layout and
+visual devices to serve that specific system and audience. Combine archetypes,
+invent a clearer structure, or leave out optional devices whenever doing so
+makes the diagram easier to read. Avoid forcing unrelated systems into the same
+cookie-cutter layout.
+
+See [references/visual-craft.md](references/visual-craft.md) for the full
+archetype matrix, exact spacing and stroke token tables, color palette, and
+opt-in crisp variant values.
+
+### Choose a topology matched to the information
+
+Pick a starting structure that reflects the system's real boundaries and flows:
+
+- **Left-to-right pipeline.** Ordered request, ETL, or delivery stages, with an
+  optional bottom band for cross-cutting concerns such as observability or CI
+  when it clarifies the picture.
+- **Control, identity, and data plane split.** Separate bands for control or
+  auth decisions versus runtime traffic.
+- **Security perimeter and trust-boundary topology.** Nested or adjacent trust
+  zones that highlight network edges, ingress gates, and blocked paths.
+- **Hub-and-spoke or cellular.** A central broker, registry, or orchestrator
+  surrounded by callers or repeatable cluster cells.
+- **Read and write path split.** Parallel lanes for CQRS, cache-aside, or
+  synchronous writes paired with asynchronous projections.
+- **Layered stack or C4 zoom.** Stacked platform tiers, or two companion views
+  (System Context plus Container zoom) when one view would crowd the canvas.
+
+Combine these starting patterns or invent a different arrangement whenever the
+information calls for it.
+
+### Aesthetic default and cohesive visual baseline
+
+- **Hand-drawn default.** Keep Excalidraw's hand-drawn look (`"roughness": 1`
+  and Excalifont) as the default. Switch to a crisp variant (`"roughness": 0`
+  and a clean sans-serif font) only when the user explicitly asks for it.
+- **8px spatial grid.** Snap coordinates and spacing to an 8px grid: 16px card
+  padding, 32px gutters between cards and zones, 24px zone padding, 40px export
+  padding, and a 30% to 40% open whitespace target.
+- **Card anatomy.** Give primary nodes a vendor SVG icon, a 14px semibold title,
+  an 11px muted tech or role subtitle, and a 1px neutral solid card border.
+- **Typography scale.** Use 24px for the story title, 13px for the one-line
+  scope subtitle, 14px for zone headers and node titles, and 11px for muted tech
+  subtitles and edge labels.
+- **Semantic strokes.** Use 2.5px solid blue for the primary hot path, 1.5px
+  solid neutral for secondary flows, 1.5px dashed for async or control-plane
+  flows, 2px red dashed for trust or security boundaries, and 1px neutral solid
+  for card borders.
+- **Restrained zone surfaces.** Use soft neutral or semantic zone tints with
+  darker matching borders and dark text so cards and arrows read clearly, rather
+  than decorative rainbow pastel columns.
+
+### Storytelling craft
+
+Apply these techniques where they sharpen the diagram's takeaway:
+
+- **Story-first title and scope subtitle.** Name what the diagram proves or
+  explains in the 24px title, paired with a one-line 13px scope subtitle. Never
+  use generic titles such as "System Architecture" or "Overview".
+- **Unidirectional arrows only.** Never draw bidirectional arrows. If two
+  components exchange traffic in both directions for different reasons, draw two
+  separate directed arrows with distinct labels.
+- **Active-verb and protocol edge labels.** State both the protocol or transport
+  and the action (for example `HTTPS: validates JWT` or `gRPC: syncs config`).
+  Never use vague verbs like `calls`, `uses`, or `connects to`.
+- **Orthogonal 90-degree routing.** Set `"roundness": null` on multi-segment
+  arrows and compute explicit horizontal and vertical waypoints in `points` so
+  long connectors travel cleanly along 32px gutters instead of curving into zone
+  headers or cards.
+- **Optional flow and decision devices.** When they fit the story, add circled
+  numbered step badges (`1`, `2`, `3`, ...) for sequential flows, explicit 2px
+  red dashed blocked paths ending in an `X` marker for denied routes, or compact
+  outcome and decision cards when security enforcement or branching behavior is
+  the central point. Leave them out when they add clutter.
+
+### Semantic color and legend rule
+
+- Use color to encode meaning (primary hot path, trust boundary, denied path,
+  neutral structure) and pair every color cue with a stroke style, shape, or
+  text label for colorblind safety and grayscale readability.
+- Keep icon-pack attribution badges, tool watermarks, and decorative chrome off
+  the canvas.
+- When the diagram uses two or more line styles or trust boundaries that need
+  decoding, tuck a compact, single-row inline legend into the bottom-right
+  corner. Omit the legend when a single flow style is self-evident without one.
+
+### Cognitive-load budget
+
+- Aim for 10 to 15 primary nodes and 0 to 2 edge crossings per view.
+- When a system is denser than that budget, split it into separate views (for
+  example, a C4 System Context overview plus a focused Container view) instead
+  of shrinking fonts below 11px or squeezing gutters.
 
 Validate the scene through `create_view` (or your local generator checks) and
-log the grounded sources, zones, components, and flows in the exploration log.
+log the grounded sources, chosen topology, zones, components, and flows in the
+exploration log.
 
 ## 5. Export at 2x+ resolution locally
 
@@ -207,8 +295,8 @@ CDP:
    - `elements` and `files` from the `.excalidraw` scene
    - `appState` configured for a white background (`exportBackground: true`,
      `viewBackgroundColor: "#ffffff"`)
-   - `exportPadding` (for example `32` to `48` px) so outer zone borders and
-     edge labels have margin
+   - `exportPadding` of `40` px (within `32` to `48` px) so outer zone borders
+     and edge labels have margin
    - `scale: 2` (or `3` for slides or dense diagrams) via `exportScale` or
      canvas scaling so text and SVG icons render razor-sharp
 4. Attach a CDP `Network.requestWillBeSent` listener before navigating headless
@@ -221,22 +309,40 @@ CDP:
 Log the export scale, pixel dimensions, padding, and CDP network audit results
 in the exploration log.
 
-## 6. Visually inspect and finalize
+## 6. Run the 7-point visual QA gate and finalize
 
 Open and inspect the exported PNG before delivering it. Treat visual QA as
 mandatory; clean JSON generation doesn't prove legible layout.
 
-Check the rendered image for:
+Score the rendered image against all seven checks:
 
-- Clipped, overflowing, or awkwardly wrapped text in cards, zone headers, or
-  arrow labels.
-- Arrows colliding with text, icons, or unrelated cards.
-- Missing, distorted, or low-contrast vector icons.
-- Misaligned zone columns, cramped gutters, or unbalanced spacing in the bottom
-  band.
-- Unrequested legends, attribution badges, or chrome.
+1. **5-second squint test.** Zoom out or blur your eyes; the story title,
+   primary hot path, and major boundaries should stand out immediately without
+   reading fine print.
+2. **Standalone readability.** A reader opening only the PNG understands the
+   scope, flow direction, and takeaway without reading the surrounding PR, ADR,
+   or chat message.
+3. **Node and crossing audit.** Confirm the view stays near 10 to 15 primary
+   nodes and 0 to 2 edge crossings, or split it into companion views if it feels
+   crowded or tangled.
+4. **Arrow and label hygiene.** Every arrow is unidirectional, routes along
+   orthogonal 90-degree gutters (`roundness: null`), carries an active-verb +
+   protocol label, and stays clear of text, icons, and unrelated cards.
+5. **Card and grid alignment.** Cards follow consistent anatomy (icon, 14px
+   title, 11px subtitle), snap cleanly to the 8px grid, have unclipped text, and
+   preserve 30% to 40% open whitespace.
+6. **Semantic color and contrast.** Color encodes meaning paired with stroke
+   style or labels for colorblind safety, stays high-contrast on light and dark
+   hosts, includes a compact bottom-right single-row legend only when two or
+   more line styles or trust boundaries need decoding, and contains zero
+   attribution badges or decorative chrome.
+7. **Zero-cloud and hi-DPI verification.** Confirm 2x to 3x export crispness,
+   local Excalifont rendering (or the explicitly requested sans-serif variant),
+   sharp vector SVG icons, and a clean CDP network audit with zero external
+   requests.
 
 Fix every defect in the scene source, re-export at 2x+, re-verify the CDP
-network audit, and re-inspect the PNG until clean. Append each QA pass and fix
-to the exploration log, then close with a final summary listing the exact paths
-of the `.excalidraw` source, exported `.png`, and exploration log.
+network audit, and re-inspect the PNG until all seven checks pass. Append each
+QA pass and fix to the exploration log, then close with a final summary listing
+the exact paths of the `.excalidraw` source, exported `.png`, and exploration
+log.

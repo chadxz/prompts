@@ -26,7 +26,9 @@ Choose Notion MCP for:
 
 Choose `ntn` for:
 
-- uploading local files
+- uploading local files, including larger attachments over 20 MiB (single-part
+  Notion file upload API calls fail with "File too large"; `ntn` handles
+  multi-part uploads so you don't need to downscale or compress them)
 - creating HTML blocks through a file upload and `embed` block
 - Notion Workers development and operations
 - repeatable shell or CI automation
@@ -51,7 +53,9 @@ Also inspect the currently exposed Notion MCP tools. Treat an absent MCP wrapper
 as a tool-surface gap, not proof that Notion itself lacks the capability.
 
 `ntn` isn't installed on the Grok Bot box. For bulk tree walks there, use the
-Notion MCP fetch, write the output to a file, and parse it locally.
+Notion MCP fetch, write the output to a file, and parse it locally. For large
+Notion uploads from Grok Bot, run `ntn` on Chad's Mac (where it's installed)
+instead of falling back to 20 MiB-capped single-part uploads.
 
 ## Authentication
 

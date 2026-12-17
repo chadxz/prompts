@@ -141,7 +141,8 @@ description: Conventions for searching, creating and editing pages and databases
 1. Default to Notion MCP. Use `ntn` for file uploads, HTML embeds and repeatable
    scripts. Load the `choosing-notion-tools` skill for details.
 2. Convergint Tech is on the Enterprise plan. Free-plan upload limits don't
-   apply.
+   apply. Single-part API uploads still hit Notion's 20 MiB cap, so use the
+   `ntn` CLI for larger attachments instead of compressing them.
 3. Check the live tool list before saying a tool can't do something.
 4. `update-page` returns only the page ID, so fetch the page to check the
    result.

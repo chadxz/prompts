@@ -104,16 +104,16 @@ fill gaps in team outcomes, attribution, and engineering-wide context.
    - Name the feature or product in every story (for example PR notifier,
      authentication gate, Actions Values Sync, iQuote, or Platform Operations
      app), so a reader knows what it's about without clicking a link.
-   - Keep the text minimal: a short headline plus one or two short sentences
-     per story. Cut background, mechanism, and secondary detail; the
-     learn-more link carries it. Drop the weakest stories before the page
-     overflows rather than shrinking type or squeezing spacing.
+   - Keep the text minimal: a short headline plus one or two short sentences per
+     story. Cut background, mechanism, and secondary detail; the learn-more link
+     carries it. Drop the weakest stories before the page overflows rather than
+     shrinking type or squeezing spacing.
    - Include exactly three stat tiles below the hero and above the three
-     sections. In a tile that names something shipped, the name of what
-     shipped (such as "PR notifier") is the biggest, boldest text, with a
-     small upper label and a short description. Use a big number only in a
-     tile that's genuinely a count, and only when that count earns a tile.
-     Link each tile to its source. Keep the stories organized around outcomes.
+     sections. In a tile that names something shipped, the name of what shipped
+     (such as "PR notifier") is the biggest, boldest text, with a small upper
+     label and a short description. Use a big number only in a tile that's
+     genuinely a count, and only when that count earns a tile. Link each tile to
+     its source. Keep the stories organized around outcomes.
    - Label scope clearly: Chad-authored merged PRs, examples shipped, duplicate
      checks retired, or team contributions accepted upstream. Avoid presenting
      team totals as Chad's personal work or activity counts as measured impact.
@@ -141,9 +141,9 @@ fill gaps in team outcomes, attribution, and engineering-wide context.
    - Link a Slack or Teams conversation when the conversation itself is material
      and the intended reader can access it. Prefer a durable source when one
      covers the same evidence.
-   - Give every story at least one clickable learn-more link to its PR,
-     ticket, RFC, or Notion page, either inline or as a short labeled link at
-     the end of its body. Cutting text never removes a story's link.
+   - Give every story at least one clickable learn-more link to its PR, ticket,
+     RFC, or Notion page, either inline or as a short labeled link at the end of
+     its body. Cutting text never removes a story's link.
    - Keep a compact evidence footer with short, human-readable link labels.
      Verify that every PDF link annotation resolves to the intended URL.
 8. Include representative iconic images by default to add personality and
@@ -157,20 +157,22 @@ fill gaps in team outcomes, attribution, and engineering-wide context.
      the headline's project (for example its app or announcement art) when one
      exists and has no baked-in text; otherwise generate one, using the owning
      bot's idea if it gave one, with no text, letters, or logos in the image.
-     When there are several options, confirm with Chad or the owning bot
-     which art to use; the newest version isn't always the one to pick. Crop it so the subject stays clear of the headline, and put a
-     dark gradient behind the text so it reads.
+     When there are several options, confirm with Chad or the owning bot which
+     art to use; the newest version isn't always the one to pick. Crop it so the
+     subject stays clear of the headline, and put a dark gradient behind the
+     text so it reads.
    - Give each story a big work-specific icon or an accurate contributor
-     portrait (about 25pt square, in its own column to the left of the
-     headline and body) when one fits. A product's icon matches the icon it
-     actually uses live, such as its Slack app icon.
-   - Give every platform feature story that feature's official icon: its
-     app or Slack app icon, its favicon or logo in ee-monorepo, or its Notion
-     page icon (for example the authentication gate's custom emoji). Never use
-     a generic emoji or clip-art stand-in for a platform feature. If you can't
-     find an official icon, say so and ask Chad or the owning bot; don't make
-     one up. Vendor products keep their official vendor logos. Omit the visual only when it would mislead, add
-     clutter, or compete with the one-page reading hierarchy.
+     portrait (about 25pt square, in its own column to the left of the headline
+     and body) when one fits. A product's icon matches the icon it actually uses
+     live, such as its Slack app icon.
+   - Give every platform feature story that feature's official icon: its app or
+     Slack app icon, its favicon or logo in ee-monorepo, or its Notion page icon
+     (for example the authentication gate's custom emoji). Never use a generic
+     emoji or clip-art stand-in for a platform feature. If you can't find an
+     official icon, say so and ask Chad or the owning bot; don't make one up.
+     Vendor products keep their official vendor logos. Omit the visual only when
+     it would mislead, add clutter, or compete with the one-page reading
+     hierarchy.
    - Prefer the capability's actual Notion page icon when available, including
      the Static Sites icon. Fetch the page's icon metadata and download its
      source asset; refresh expiring file URLs when necessary.
@@ -204,7 +206,8 @@ fill gaps in team outcomes, attribution, and engineering-wide context.
    - Keep the evidence footer when omitting an empty leadership callout.
 10. Render and inspect the final page. Verify exact pagination, spacing,
     typography, the hero crop and headline legibility, portrait crops, brand
-    icons, alignment, and link annotations before delivering it. Check every expected inline link as well as the
-    headline, statistics, and footer links. Wrapped linked phrases may create
-    multiple annotations; verify their destinations and coverage, not just the
-    annotation count. Confirm the three section headings have no number labels.
+    icons, alignment, and link annotations before delivering it. Check every
+    expected inline link as well as the headline, statistics, and footer links.
+    Wrapped linked phrases may create multiple annotations; verify their
+    destinations and coverage, not just the annotation count. Confirm the three
+    section headings have no number labels.

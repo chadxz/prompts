@@ -137,7 +137,12 @@ to Triage or Todo with a comment saying why.
 - **Reconcile at every trigger.** When a PR opens or merges, when a post-merge
   step finishes, and when a cloud agent's completion wakes you with a PR ready
   for review, reconcile the ticket's status in that same turn or wake, without
-  waiting to be asked.
+  waiting to be asked. When a PR merges against a long-running In Progress
+  parent ticket whose status stays In Progress, still post a brief Linear status
+  comment in that same turn linking the merged PR and what remains so the ticket
+  doesn't go stale. When a PR has post-merge manual steps (such as accepting new
+  GitHub App permissions), list them in both the PR body and the ticket comment
+  so closeout doesn't miss them.
 - **After merge.** Start the live check in the same turn as the merge, or brief
   an agent to follow the post-merge deploy or apply. PR watch subscriptions
   close on merge, so a PR watcher is not a follow-up. If the check can't finish

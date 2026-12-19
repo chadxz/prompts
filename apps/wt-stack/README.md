@@ -137,8 +137,8 @@ you control.
 
 GitHub.com is covered by the automated HTTP suite. GitHub Enterprise Server and
 GitHub Enterprise Cloud subdomains use their corresponding API endpoints, but
-the target host must expose the Stacks API. Windows is not currently
-supported because repository locking uses Unix file locks.
+the target host must expose the Stacks API. Windows is not currently supported
+because repository locking uses Unix file locks.
 
 ## Global options
 
@@ -179,8 +179,8 @@ no branch is provided, `init` adopts the current branch.
 - `--name <name>` sets the local Stack name. It defaults to the first branch
   name.
 - `--remote <remote>` selects the Git remote. It defaults to `origin`.
-- `--base <branch>` selects the trunk branch on the remote. It defaults to
-  the selected remote's default branch. If discovery fails, specify `--base`.
+- `--base <branch>` selects the trunk branch on the remote. It defaults to the
+  selected remote's default branch. If discovery fails, specify `--base`.
 
 Successful initialization enables Git rerere for the repository and writes the
 Stack to shared state.
@@ -292,11 +292,11 @@ wt-stack [--stack <name>] merge --pr <number> --resume <uuid> \
   [--timeout <duration>]
 ```
 
-Merges published branches through the selected branch using GitHub's async
-merge API. It defaults to the last branch recorded in the local Stack. The
-command checks the selected PRs' state, bases, head commits, and remote Stack
-membership against the local branch chain. Selected active worktrees must be
-clean. Sync first if published heads, branch order, or PR bases differ.
+Merges published branches through the selected branch using GitHub's async merge
+API. It defaults to the last branch recorded in the local Stack. The command
+checks the selected PRs' state, bases, head commits, and remote Stack membership
+against the local branch chain. Selected active worktrees must be clean. Sync
+first if published heads, branch order, or PR bases differ.
 
 - `--through <branch>` selects a prefix ending at that local branch. Branches
   above it aren't part of this merge.
@@ -312,9 +312,9 @@ A pending request can finish after the command exits. Save its UUID and PR
 number from human or JSON output and resume to inspect the outcome. GitHub
 retains results for 24 hours after their last update. If submission returns an
 existing request (HTTP 409), wt-stack reports it without polling automatically;
-its options may differ from the attempted submission. Inspect it with `--resume`.
-An uncertain submission can be checked by retrying: GitHub returns an existing
-pending operation instead of starting a second concurrent one.
+its options may differ from the attempted submission. Inspect it with
+`--resume`. An uncertain submission can be checked by retrying: GitHub returns
+an existing pending operation instead of starting a second concurrent one.
 
 The API chooses direct merging or queue admission from repository rules.
 `merged`, `enqueued`, and `failed` are distinct terminal results for the merge

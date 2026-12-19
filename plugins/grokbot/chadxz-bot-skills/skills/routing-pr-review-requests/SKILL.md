@@ -111,7 +111,9 @@ bot hands it.
 7. Every message goes out under the owner's name, so follow the drafting and
    sending rules in your instructions. Record what you sent, so the next pass
    can respect rule 5, and tell each bot that handed you a PR when its request
-   went out.
+   went out. Only say a request went out after the Slack post succeeds and you
+   re-read it; if you showed Chad a draft card instead, tell the requesting bot
+   it was drafted for Chad.
 
 ## 4. Keeping the map current
 

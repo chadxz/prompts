@@ -102,6 +102,14 @@ Add these when they apply:
   CLI or TUI output), say the PR needs before and after screenshots in its
   `Demo` section, with realistic data and no secrets, and that if it can't
   capture them it says so in its report and names each one it couldn't take.
+- **Diagrams.** When a PR adds or edits diagrams (including in ADRs, docs, or PR
+  descriptions), tell the agent to use `creating-diagrams` (Excalidraw, saved
+  under `assets/` if not obvious) instead of Mermaid unless Chad explicitly
+  asked for Mermaid.
+- **New released actions or products.** When adding a new released action or
+  product in `ee-monorepo`, check `release-products.json` and match the existing
+  release shape (for example, composite-action-only without widening
+  `eng-enablement-release-daemon` to `Workflows: write`).
 - **Docs.** User and team documentation goes to Notion, not Git.
 - **Model for deep work.** For architecture, design, an ADR, a complex feature,
   or deep problem solving, launch with `gemini-4-neon` and

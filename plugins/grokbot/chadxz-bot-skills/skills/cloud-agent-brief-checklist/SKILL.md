@@ -82,6 +82,11 @@ slash command, so without it the agent sees skill names but can't read them.
      else, it writes as itself or the bot it works through, and never posts or
      comments as Chad.
    - Never run `terraform apply` or other live writes unless the brief says so.
+   - Never pause to ask Chad questions that have only one right answer, such as
+     obvious doc or copy fixes, factual corrections, or cleanup minutia (Chad,
+     Dec 22, 2026). Make the call, do the work, and report after. Reserve
+     questions for genuine trade-offs, irreversible or destructive actions,
+     spending money, granting or widening access, or outside sends.
 7. **Watch CI on the first push, then stand down.** It watches CI and fixes what
    fails, including merge conflicts, until checks are green on its first push.
    Then it ends its run with a final report that links the PR. It never merges.
@@ -136,6 +141,12 @@ If the PR changes UI and its `Demo` section is missing screenshots, capture them
 yourself and add them to the PR before asking for review (see the "UI demos"
 section of the `creating-pull-requests` skill). You can't skip this because the
 agent couldn't do it.
+
+Never relay a question from an agent or Project to Chad when there's only one
+right answer (obvious doc or copy fixes, factual corrections, cleanup minutia).
+Answer the agent directly and keep it moving. Only bring Chad a question when it
+involves a genuine trade-off, an irreversible or destructive action, spending
+money, granting or widening access, or an outside send.
 
 ## Delegated reviews
 

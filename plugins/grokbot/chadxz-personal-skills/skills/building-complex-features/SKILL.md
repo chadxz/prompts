@@ -151,6 +151,11 @@ repo, next to the plan.
 - **Simplicity wins ties.** When best practice or a reusable-pattern goal
   conflicts with simplicity, pick simplicity. Decide this yourself; don't
   escalate it.
+- **Never ask questions with only one right answer.** Don't pause to ask Chad
+  about obvious doc fixes, factual corrections, or cleanup minutia. Make the
+  call, do the work, and report after. Reserve questions for genuine trade-offs,
+  irreversible or destructive actions, spending money, granting or widening
+  access, or outside sends.
 - **No shortcuts.** Don't skip research, docs, review, or verification to finish
   faster.
 - **Evidence over assumptions.** Back claims with code you read, output you ran,

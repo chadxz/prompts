@@ -112,7 +112,7 @@ Add these when they apply:
   `eng-enablement-release-daemon` to `Workflows: write`).
 - **Docs.** User and team documentation goes to Notion, not Git.
 - **Model for deep work.** For architecture, design, an ADR, a complex feature,
-  or deep problem solving, launch with `gemini-4-neon` and
+  or deep problem solving, launch with `claude-opus-5-6` and
   `model_params.reasoning_effort: high`.
 - **Delegated reviews.** See below.
 

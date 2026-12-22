@@ -18,11 +18,11 @@ never skip research, docs, review, or verification.
 
 Do all complex work in a Cursor Project, not a single cloud agent or a local
 session. Launch the Project on the work's repository (for a Grok Bot, the
-CloudAgent tool's launch with `project: true`, model `gemini-4-neon` and
+CloudAgent tool's launch with `project: true`, model `claude-opus-5-6` and
 `model_params.reasoning_effort: high`), give the coordinator the outcome you
 want, and let it plan, delegate this workflow's steps to its agents, and bring
 the results back. Tell the coordinator to run every worker agent on model
-`gemini-4-neon` with `reasoning_effort: high`. Send follow-ups to the same
+`claude-opus-5-6` with `reasoning_effort: high`. Send follow-ups to the same
 Project rather than starting new agents beside it. A Project only goes one level
 deep, so its agents can't start Projects of their own. _Why:_ a Project keeps
 shared context across months of work and many PRs, runs agents in parallel, and

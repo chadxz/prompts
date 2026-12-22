@@ -142,6 +142,17 @@ yourself and add them to the PR before asking for review (see the "UI demos"
 section of the `creating-pull-requests` skill). You can't skip this because the
 agent couldn't do it.
 
+If a PR we opened must wait on a prior PR's deploy, production verification, or
+another prerequisite before merging (including a higher PR in a stack), check
+GitHub live to confirm it already has an unresolved `HOLD` inline review thread
+on a changed file line listing every condition to verify live before resolving
+(see section 4b of the `shepherding-pull-requests` skill). If that thread is
+missing, post it yourself before reporting the PR to Chad, and convert the PR to
+draft as well if the target branch doesn't require conversation resolution.
+Never relay a rollout doc or agent note saying nothing in GitHub enforces that
+order without first confirming the `HOLD` thread is live. Only put hold threads
+on PRs we opened ourselves, never on someone else's PR.
+
 Never relay a question from an agent or Project to Chad when there's only one
 right answer (obvious doc or copy fixes, factual corrections, cleanup minutia).
 Answer the agent directly and keep it moving. Only bring Chad a question when it

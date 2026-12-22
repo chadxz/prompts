@@ -341,16 +341,18 @@ matches the inventory count for each repo.
 
 ## 4b. Holding a PR from merging
 
-**Only put hold threads on PRs we opened ourselves.** Never put a hold comment
-or unresolved hold thread on someone else's PR (Chad, Dec 11, 2026). Reviews run
-on trust and merging in the right order is the author's responsibility; on
-someone else's PR, leave a sequencing or ordering concern as a normal note or
-inline comment the author can resolve, without blocking approval.
+**Only put hold threads on PRs we opened ourselves**, including PRs a cloud
+agent or Cursor Project opened on our behalf. Never put a hold comment or
+unresolved hold thread on someone else's PR (Chad, Dec 11, 2026). Reviews run on
+trust and merging in the right order is the author's responsibility; on someone
+else's PR, leave a sequencing or ordering concern as a normal note or inline
+comment the author can resolve, without blocking approval.
 
-For our own PRs, a comment in the PR body or conversation doesn't block a merge.
-To actually hold a PR we opened, leave an unresolved review comment on a changed
-file line, written in your own voice, that states the hold and that you'll
-resolve the thread when it's ready.
+For our own PRs, a note in the PR body, a rollout doc, or a conversation comment
+doesn't block a merge. To actually hold a PR we opened, post an unresolved
+`HOLD` inline review thread on a changed file line, written in your own voice,
+that states the hold, lists every prerequisite to verify live before resolving,
+and says you'll resolve the thread once those checks pass.
 
 This only works when the target branch requires conversation resolution
 (`required_review_thread_resolution` on a ruleset, or
@@ -358,21 +360,27 @@ This only works when the target branch requires conversation resolution
 first. If it isn't required, also convert the PR to draft.
 
 Resolve the thread yourself when you're ready to release the hold, after you
-check each requirement it names live (the apply ran, the other PR deployed, the
-secret or item exists), not from memory or a plan. Never merge a PR that still
-has an open hold thread from someone else.
+check each requirement it names live (the apply ran, the other PR deployed and
+was verified in production, the secret or item exists), not from memory or a
+plan. Never merge a PR that still has an open hold thread from someone else.
 
-**Always hold our own PR when it has a sequencing requirement.** Whenever
-merging or deploying a PR we opened before something else happens would break
-systems or open a security gap, leave a hold thread on that PR right away.
-Examples are an infrastructure change that has to be applied first, another PR
-that has to merge or deploy first, or a secret or permission that has to exist
-first. The thread names the requirement, why merging early would break things,
-and the exact steps that resolve it (what to apply or merge, and how to verify
-it). It's there so the requirement survives if you lose context: the blocking
-thread reminds you, and stops anyone else from merging early. Don't rely on
-memory, a task note or the PR body alone (Chad, Nov 26, 2026). A date hold (no
-merge until X) gets the same unresolved hold thread on our PR as a sequencing
+**Always hold our own PR when it has a sequencing requirement.** This applies
+whenever you, a cloud agent, or a Cursor Project opens or reports a PR that must
+wait on a prerequisite before merging, not only when someone asks for a hold in
+chat. Whenever merging or deploying a PR we opened before something else happens
+would break systems or open a security gap, leave an unresolved `HOLD` inline
+review thread on that PR right away. Examples are a prior PR that has to merge,
+publish, deploy, and be verified in production first (including a lower PR in a
+stack), an infrastructure change that has to be applied first, or a secret or
+permission that has to exist first. The thread names each requirement, why
+merging early would break things, and the exact steps that resolve it (what to
+apply, deploy, or verify live). It's there so the requirement survives if you
+lose context: the blocking thread reminds you and stops anyone else from merging
+early. Don't rely on memory, a task note, a rollout doc, or the PR body alone
+(Chad, Nov 26, 2026), and if a cloud agent or Project reports a PR with an unmet
+prerequisite and no `HOLD` thread live on GitHub, post the `HOLD` thread
+yourself before reporting the PR to the owner. A date hold (no merge until X)
+gets the same unresolved `HOLD` inline review thread on our PR as a sequencing
 hold; a hold kept only in notes or memory doesn't stop a PR pass. When a GitHub
 App needs a new permission, open the allowlist
 (`known_github_app_installations.csv`) or workflow token PR first, never the

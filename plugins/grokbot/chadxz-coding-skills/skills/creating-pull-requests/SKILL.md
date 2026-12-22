@@ -49,10 +49,15 @@ apply the PR overrides below.
 8. Apply the labels from the brief, such as `bot:<name>`, plus
    `requires-review-by-chad` on ADR pull requests (see below and
    `marking-bot-pull-requests`).
-9. Read the live PR with `gh pr view <url> --json isDraft,title,body,labels,url`
-   and compare it with the requested draft state, prepared title, body, labels,
-   and publication checklist before reporting success.
-10. When you work from a brief, watch the PR for as long as it says, usually
+9. If this PR we opened must wait before merging on a prior PR's deploy or
+   production verification, an infrastructure apply, a secret or permission, a
+   date, or another prerequisite, post an unresolved `HOLD` inline review thread
+   on a changed file line right away (see "Holding a PR from merging" below).
+10. Read the live PR with
+    `gh pr view <url> --json isDraft,title,body,labels,url` and compare it with
+    the requested draft state, prepared title, body, labels, and publication
+    checklist before reporting success.
+11. When you work from a brief, watch the PR for as long as it says, usually
     until CI is green on your push, then end the run with a report that links
     the PR. Fix what comes up while you watch, including merge conflicts. Before
     you merge or report the work as done, run the real path live, as the
@@ -135,6 +140,39 @@ pull request in a stack to merge first. GitHub's native stack UI shows the
 order, and its merge workflow handles the required lower layers and retargets
 the remaining higher layers. Reserve callouts for context GitHub does not
 already communicate.
+
+GitHub's native stack UI enforces merge order, while deploy and production
+verification gates still need a hold. When a higher PR in a stack we opened must
+wait until a lower PR is published, deployed, or verified in production before
+merging, post an unresolved `HOLD` inline review thread on that higher PR right
+away (see "Holding a PR from merging" below).
+
+## Holding a PR from merging
+
+**Only put hold threads on PRs we opened ourselves.** Never put a hold comment
+or unresolved hold thread on someone else's PR; merging in the right order is
+the author's responsibility.
+
+Whenever you open a PR that must wait on a prerequisite before merging, post an
+unresolved `HOLD` inline review thread on a changed file line right away (using
+the run's pull request tool's inline comment action or `gh api`). Examples
+include a prior PR that must be merged, published, deployed, and verified in
+production first, an infrastructure apply, a secret or permission that must
+exist first, or a date hold. Don't rely on a note in the PR body, a rollout doc,
+or your final report, and never write that nothing in GitHub enforces that
+order: an unresolved inline review thread is how we enforce it in GitHub (see
+section 4b of the `shepherding-pull-requests` skill).
+
+The `HOLD` comment should state the hold clearly, explain why merging early
+would break things, list every condition to verify live before resolving, and
+note that the thread stays unresolved until those live checks pass.
+
+Check whether the target branch requires conversation resolution
+(`required_review_thread_resolution` on a ruleset, or
+`required_conversation_resolution` on classic branch protection). If it doesn't,
+also convert the PR to draft (or leave it in draft). If your environment can't
+post an inline review comment, flag the missing `HOLD` thread explicitly in your
+final report so the launching bot posts it before reporting the PR.
 
 ## PR Overrides
 
@@ -355,6 +393,11 @@ Before creating or updating the pull request, verify all of the following:
   workflows, showing realistic data and no secrets, absent from the Git commit.
 - Every newly created pull request is ready for review unless explicitly asked
   for a draft.
+- Any PR we opened that must wait on a prior PR's deploy, production
+  verification, or another prerequisite before merging has an unresolved `HOLD`
+  inline review thread live on a changed file line (and is in draft if the
+  target branch doesn't require conversation resolution), listing every
+  condition to verify live before resolving.
 - The PR body carries the `<!-- opened-by-bot: <name> -->` line from the brief
   on its own line, and the PR carries the bot label from the brief, when they
   were given.

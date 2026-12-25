@@ -16,7 +16,7 @@
     {
       "name": "chadxz-coding-skills",
       "source": "./plugins/grokbot/chadxz-coding-skills",
-      "description": "Writing and building skills for Chad's bots and the Cursor cloud agents they launch: commits and pull requests to Chad's conventions, marking bot PRs, writing in Chad's voice, RFCs, Diataxis documentation, creating diagrams, and Notion conventions and tool choice. The only plugin cloud agents get. Chad's personal bot plugin, not team-approved tooling."
+      "description": "Writing and building skills for Chad's bots and the Cursor cloud agents they launch: commits and pull requests to Chad's conventions, marking bot PRs, writing in Chad's voice, RFCs, Diataxis documentation, creating diagrams, building user interfaces, and Notion conventions and tool choice. The only plugin cloud agents get. Chad's personal bot plugin, not team-approved tooling."
     },
     {
       "name": "chadxz-personal-skills",

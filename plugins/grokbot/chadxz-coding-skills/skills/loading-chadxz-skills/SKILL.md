@@ -11,5 +11,5 @@ description: >-
 Chad's skills are now on disk. From here on, open whichever ones apply by
 reading their `SKILL.md`: writing in Chad's voice, creating commits, creating
 pull requests, marking bot pull requests, writing RFCs, writing ADRs, writing
-Diataxis documentation, creating diagrams, working in Notion, and following EE
-architecture.
+Diataxis documentation, creating diagrams, building user interfaces, working in
+Notion, and following EE architecture.

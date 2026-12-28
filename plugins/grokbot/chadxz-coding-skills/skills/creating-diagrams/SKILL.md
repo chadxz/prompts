@@ -41,6 +41,9 @@ internal designs never leave the local machine.
   when explicitly requested.
 - Don't stamp every diagram into the same left-to-right pastel-column layout.
   Choose the topology and visual devices that best fit the information.
+- Don't lump everything into one diagram. When several smaller diagrams make
+  the point more clearly than one big one, split it up, with one diagram per
+  idea, view, or question the reader has (Chad, Dec 28, 2026).
 - Don't use curved multi-segment arrows or bidirectional arrows. Use
   unidirectional orthogonal 90-degree elbows (`"roundness": null`) routed in
   gutters with active-verb + protocol labels.
@@ -281,6 +284,18 @@ Apply these techniques where they sharpen the diagram's takeaway:
   decoding, tuck a compact, single-row inline legend into the bottom-right
   corner. Omit the legend when a single flow style is self-evident without one.
 
+### Split into multiple diagrams when it reads better
+
+- Each diagram should make one point. If a single canvas is trying to explain
+  two things, such as how requests flow and how identity is checked, or the
+  steady state and the failure path, draw two diagrams.
+- Splitting is a judgment call about clarity, not only about size. A diagram
+  that fits the node budget below can still be clearer as two or three focused
+  diagrams.
+- Give each diagram its own story-first title so it stands alone, and keep
+  shared components named and styled the same across the set so readers can
+  follow them from one diagram to the next.
+
 ### Cognitive-load budget
 
 - Aim for 10 to 15 primary nodes and 0 to 2 edge crossings per view.
@@ -335,9 +350,10 @@ Score the rendered image against all seven checks:
    or chat message. Titles, subtitles, zones, and labels use plain architectural
    names and don't refer to internal phase numbers ("Phase 4"), sprint or
    milestone numbers, or timeline shorthand.
-3. **Node and crossing audit.** Confirm the view stays near 10 to 15 primary
-   nodes and 0 to 2 edge crossings, or split it into companion views if it feels
-   crowded or tangled.
+3. **Node, crossing, and single-point audit.** Confirm the view stays near 10
+   to 15 primary nodes and 0 to 2 edge crossings and makes one point. Split it
+   into companion diagrams if it feels crowded or tangled, or if it's making
+   more than one point.
 4. **Arrow and label hygiene.** Every arrow is unidirectional, routes along
    orthogonal 90-degree gutters (`roundness: null`), carries an active-verb +
    protocol label, and stays clear of text, icons, and unrelated cards.

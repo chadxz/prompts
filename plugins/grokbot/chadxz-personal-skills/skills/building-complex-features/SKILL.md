@@ -31,9 +31,9 @@ can follow the PRs and CI it opens.
 Scope and title each Cursor Project broadly by domain, capability, or component
 (for example, "Web Application Outage Pages" or "Web Application Operator"),
 rather than a narrow per-phase or per-ticket title like "Outage Pages for Web
-Applications Phase 1 (EE-2809)". _Why:_ broad scoping lets one Project
-accumulate context so you can reuse it across phases, slices, and related work
-in that area instead of splitting context across narrow per-phase Projects.
+Applications Phase 1". _Why:_ broad scoping lets one Project accumulate context
+so you can reuse it across phases, slices, and related work in that area instead
+of splitting context across narrow per-phase Projects.
 
 Before launching a Project, check whether an existing Project already covers
 that domain, capability, or component (with the CloudAgent tool, `list` with

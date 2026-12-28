@@ -239,6 +239,13 @@ matter.
   before calling it over-caution; if so, the fix is the rule's missing
   exception. When it closes, write it to the running retro Page right away, not
   just to memory, so the Page doesn't fall behind before the weekly retro.
+- **Routine cleanup:** periodically ask every bot to clean up its stale paused
+  or disabled routines, especially expired one-offs and watches nobody uses
+  anymore (Chad, Dec 28, 2026). A bot can't delete a routine that runs on a
+  schedule alone from an agent-started turn, such as your message or one of its
+  own routine runs; only the user's own turn in that bot's chat, or the Routines
+  tab, can. So have each bot pause what should stop and send you the exact
+  routine names, and put those deletions in one batched ask to the user.
 - **Monthly health check:** at the first retro of each month, each bot rates
   itself green, yellow or red with a trend on role clarity, instructions helping
   vs adding noise, tool fit, handoffs, follow-through, flow (waiting and

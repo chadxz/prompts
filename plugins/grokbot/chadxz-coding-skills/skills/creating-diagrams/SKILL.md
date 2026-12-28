@@ -47,6 +47,9 @@ internal designs never leave the local machine.
 - Keep icon-pack attribution badges and decorative chrome off the canvas. Add a
   compact single-row inline legend in the bottom-right corner only when two or
   more line styles or trust boundaries need decoding.
+- When a diagram goes into a repository, put its files under an `assets/` folder
+  next to the document that uses it, such as `docs/adrs/assets/`, unless the
+  repository already has an obvious place for images (Chad, Dec 17, 2026).
 - Don't skip the 7-point visual QA gate on the exported PNG, and don't backfill
   the exploration log at the end. Append to the log after each milestone.
 

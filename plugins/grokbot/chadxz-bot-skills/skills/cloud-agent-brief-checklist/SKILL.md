@@ -108,9 +108,8 @@ Add these when they apply:
   `Demo` section, with realistic data and no secrets, and that if it can't
   capture them it says so in its report and names each one it couldn't take.
 - **Diagrams.** When a PR adds or edits diagrams (including in ADRs, docs, or PR
-  descriptions), tell the agent to use `creating-diagrams` (Excalidraw, saved
-  under `assets/` if not obvious) instead of Mermaid unless Chad explicitly
-  asked for Mermaid.
+  descriptions), tell the agent to use the `creating-diagrams` skill instead of
+  Mermaid unless Chad explicitly asked for Mermaid.
 - **New released actions or products.** When adding a new released action or
   product in `ee-monorepo`, check `release-products.json` and match the existing
   release shape (for example, composite-action-only without widening

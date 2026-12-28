@@ -1,6 +1,0 @@
-interface:
-  display_name: "Building User Interfaces"
-  short_description: "Build and review clean, intentional user interfaces"
-  default_prompt: >-
-    Use $building-user-interfaces to build, refine, or review this user
-    interface.

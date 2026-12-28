@@ -30,7 +30,7 @@ ensure_mise_shims_on_zprofile
 install_wt_stack "$PROMPTS_DIR"
 link_path "$PROMPTS_DIR" "$CODEX_DIR/prompts"
 link_path "$PROMPTS_DIR/AGENTS.md" "$CODEX_DIR/AGENTS.md"
-link_path "$PROMPTS_DIR/skills" "$CODEX_DIR/skills/personal"
+link_path_if_present "$PROMPTS_DIR/skills" "$CODEX_DIR/skills/personal"
 
 uv run --no-project --script "$PROMPTS_DIR/codex/idle_compaction.py" \
   --codex-dir "$CODEX_DIR" install

@@ -96,8 +96,6 @@ bot.
 Bots can't edit plugin skills in place. To change one, commit the change
 straight to `main` in this repository, with no pull request or ticket. Auto
 Refresh picks up the push, and bots and cloud agents get it on their next start.
-Change only the copies under `plugins/grokbot/`, not their counterparts in the
-top-level `skills/` folder.
 
 Before pushing, run Cursor's plugin template validator from the repository root:
 

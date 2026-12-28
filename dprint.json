@@ -11,8 +11,7 @@
     "**/node_modules",
     "**/coverage",
     "**/reports",
-    "**/package-lock.json",
-    "skills/developing-temporal-applications"
+    "**/package-lock.json"
   ],
   "markdown": {
     "textWrap": "always"

@@ -24,7 +24,7 @@ done
 
 link_path "$PROMPTS_DIR/AGENTS.md" "$PI_DIR/AGENTS.md"
 link_path "$PROMPTS_DIR/pi/extensions" "$PI_DIR/extensions"
-link_path "$PROMPTS_DIR/skills" "$PI_DIR/skills"
+link_path_if_present "$PROMPTS_DIR/skills" "$PI_DIR/skills"
 
 echo "Symlinked pi JSON config, AGENTS.md, extensions, and skills."
 

@@ -178,6 +178,11 @@ mount_skills_overlay() {
     return 0
   fi
 
+  if [[ ! -d "$PROMPTS_DIR/skills" ]]; then
+    echo "Skipping Grok Bot skills overlay (no top-level skills/ directory)"
+    return 0
+  fi
+
   if ! grok_data="$(resolve_grok_data_dir)"; then
     echo "Skipping Grok Bot skills overlay (no agent-data/sand-data directory)"
     return 0

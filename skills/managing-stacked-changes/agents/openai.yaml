@@ -1,6 +1,0 @@
-interface:
-  display_name: "Managing Stacked Changes"
-  short_description: "Publish and merge dependent PRs with wt-stack."
-  default_prompt: >-
-    Use $managing-stacked-changes to manage this work as ordered wt-stack review
-    units through publication and any requested merge.

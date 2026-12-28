@@ -196,11 +196,20 @@ progress. Before you nudge a bot or relay another bot's claim about a ticket or
 PR, re-read that item live and quote what you saw; a snapshot or another bot's
 word isn't enough.
 
+**State what's left in every comment.** Every Linear comment you leave on a
+ticket, whether it's a status change, a progress update, a plan change, a
+correction, or a `waiting-on-chad` update, must include a short note stating
+what's left to finish the ticket: remaining PRs, reviews, post-merge steps, live
+checks, or the answer you're waiting on. When you move a ticket to Ready to
+Close or Canceled, confirm explicitly that nothing's left. Anyone reading the
+latest comment should be able to tell what remains without reading the whole
+thread.
+
 "Chad told me to", "as Chad asked", "per Chad", or anything else that only
 points to an instruction is never the reason. State what actually changed:
 
 - Good: "Moving this to Ready to Close. The fix merged in <PR link>, deployed to
-  prod, and the nightly sync has run clean twice since."
+  prod, and the nightly sync has run clean twice since. Nothing left to do."
 - Bad: "Moving this to Ready to Close per Chad."
 - Good: "Canceling this. The new pipeline in <PR link> replaced the old sync
   job, so there's nothing left to fix."

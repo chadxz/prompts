@@ -188,8 +188,8 @@ else's ADR:
    the pull request description. If the description explains why better, move
    that reasoning into the ADR.
 4. If the decision draws boundaries, splits responsibilities or access, or
-   connects components, does it have a `creating-diagrams` diagram at the level
-   of the decision?
+   connects components, does it have a diagram made with the `creating-diagrams`
+   skill at the level of the decision?
 5. Does every rejected option get its strongest version and a specific, verified
    reason?
 6. Do the consequences include the costs, not only the benefits?

@@ -77,8 +77,8 @@ Project instead of launching a separate agent (see the
 1. **Shortlist features.** From the week’s personal activity evidence (merged
    PRs, Done/Ready-to-Close Linear, shipped prod), pick announceable product
    features — not chore PRs. Cap at what can be finished well (usually 2–4).
-2. **Open or reuse a Linear ticket** (`tracking-bot-work-in-linear`) for the
-   video batch, labeled for the owning bot; keep WIP rules.
+2. **Open or reuse a Linear ticket** (the `tracking-bot-work-in-linear` skill)
+   for the video batch, labeled for the owning bot; keep WIP rules.
 3. **Collaborate with owning bots.** Ask each feature’s owning bot for: pitch,
    ~60–90s script beats, asset pack (real screenshots, code samples, recordings,
    URLs), and a do-not-claim list. Do not invent UI.
@@ -92,19 +92,19 @@ Project instead of launching a separate agent (see the
    when they exist. Blur secrets.
 6. **Brief Gemini Neon High cloud agents** (`gemini-4-neon`,
    `model_params.reasoning_effort=high`) — one agent per feature (or one Project
-   only if Chad asks for a Project). Follow `cloud-agent-brief-checklist`.
-   Prefer Remotion (or equivalent code-driven video) with real stills/clips; do
-   **not** use Grok Imagine / GenerateVideo for UI demos. Ticket ID and `bot:`
-   label in the brief. Explicitly require: first frame = banner; unique music
-   bed per video; unique VO voice per video; unique visual theme per video; VO
-   ducking rules; pronunciation pins; `op://` when relevant. The agent stands
-   down once CI is green and never merges; you watch the PR with PR Notifier
-   (see `shepherding-pull-requests`).
+   only if Chad asks for a Project). Follow the `cloud-agent-brief-checklist`
+   skill. Prefer Remotion (or equivalent code-driven video) with real
+   stills/clips; do **not** use Grok Imagine / GenerateVideo for UI demos.
+   Ticket ID and `bot:` label in the brief. Explicitly require: first frame =
+   banner; unique music bed per video; unique VO voice per video; unique visual
+   theme per video; VO ducking rules; pronunciation pins; `op://` when relevant.
+   The agent stands down once CI is green and never merges; you watch the PR
+   with PR Notifier (see the `shepherding-pull-requests` skill).
 7. **Deliver.** Send Chad the MP4s (and poster frames) in chat; note track
    choices + loudness.
 8. **Stand down.** Comment progress on the Linear ticket; move to Ready to Close
    when videos are accepted, with a comment that says why (the accepted videos),
-   per `tracking-bot-work-in-linear`.
+   per the `tracking-bot-work-in-linear` skill.
 
 ## Gotchas
 

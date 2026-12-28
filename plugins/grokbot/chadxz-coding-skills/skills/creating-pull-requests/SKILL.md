@@ -47,8 +47,8 @@ apply the PR overrides below.
    `gh pr create --title <title> --body <body>`, never `--fill`. Pass `--draft`
    only when the user or brief explicitly asks for a draft.
 8. Apply the labels from the brief, such as `bot:<name>`, plus
-   `requires-review-by-chad` on ADR pull requests (see below and
-   `marking-bot-pull-requests`).
+   `requires-review-by-chad` on ADR pull requests (see below and the
+   `marking-bot-pull-requests` skill).
 9. If this PR we opened must wait before merging on a prior PR's deploy or
    production verification, an infrastructure apply, a secret or permission, a
    date, or another prerequisite, post an unresolved `HOLD` inline review thread
@@ -384,9 +384,9 @@ Before creating or updating the pull request, verify all of the following:
   cover PR column width, light and dark backgrounds, and multiple zoom levels;
   any limitation on inspecting the live GitHub rendering is reported.
 - A PR that changes Temporal workflows, activities, signals, child workflows,
-  schedules, or their triggers has a `creating-diagrams` state diagram in
-  `How?`, built from the branch's code with real workflow, activity, and signal
-  names.
+  schedules, or their triggers has a state diagram made with the
+  `creating-diagrams` skill in `How?`, built from the branch's code with real
+  workflow, activity, and signal names.
 - UI changes, including Slack Block Kit, emails, and CLI or TUI output, include
   a third `Demo` section after `Why?` and `How?`, with before and after (or, for
   new UI, after) screenshots and videos for interactions or multi-step

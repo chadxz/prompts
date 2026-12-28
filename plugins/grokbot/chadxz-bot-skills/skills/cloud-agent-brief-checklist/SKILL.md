@@ -33,13 +33,13 @@ tools, so it can fetch records itself.
    main, no PR, no ticket reference". Skip the next item for this repo.
 3. **Ticket first.** For work in a `convergint` repository, find or create the
    Linear ticket yourself before you write the brief, with your own bot label
-   and the right status (see `tracking-bot-work-in-linear`). Never hand ticket
-   creation to the agent, and never write a no-ticket exception into the brief
-   or tell the agent not to have a ticket, however small the change.
+   and the right status (see the `tracking-bot-work-in-linear` skill). Never
+   hand ticket creation to the agent, and never write a no-ticket exception into
+   the brief or tell the agent not to have a ticket, however small the change.
 4. **Steps outside the repo are yours.** A cloud agent can't reach Chad's Mac or
    vendor consoles. List any console or live setup step the work needs and do it
-   yourself (see `using-codex-for-mac-browser-work`), before the agent finishes
-   if you can, so the PR ships with real values. If the agent must use
+   yourself (see the `using-codex-for-mac-browser-work` skill), before the agent
+   finishes if you can, so the PR ships with real values. If the agent must use
    placeholders, tell it to name each one in its final report, not to call them
    a manual or human step, and not to leave a review thread saying so. Cloud
    agents will never get Kubernetes access (Chad, Dec 14, 2026), so never brief
@@ -62,7 +62,7 @@ slash command, so without it the agent sees skill names but can't read them.
 3. **The ticket, label, and marker.** The Linear ticket ID to reference in the
    PR (required for `convergint` repositories, never for `chadxz/prompts`), the
    exact `<!-- opened-by-bot: <name> -->` line for the PR body, and the
-   `bot:<name>` label (see `marking-bot-pull-requests`). Add
+   `bot:<name>` label (see the `marking-bot-pull-requests` skill). Add
    `requires-review-by-chad` for ADR PRs.
 4. **Where side effects stop.** Say whether it's code and the PR only, or also
    Linear comments, Slack, or live services. By default it stays inside the
@@ -94,9 +94,9 @@ slash command, so without it the agent sees skill names but can't read them.
    back" below) and handle reviews and the merge from PR Notifier deliveries.
    Hand any code change back to an agent, which stands down again once CI is
    green. It never asks people or teams for review. If a team's review is
-   needed, you hand it to Doc Brown (see `routing-pr-review-requests`), except
-   in convergint/ee-monorepo and convergint/platform-examples, where the PR
-   notifier posts it.
+   needed, you hand it to Doc Brown (see the `routing-pr-review-requests`
+   skill), except in convergint/ee-monorepo and convergint/platform-examples,
+   where the PR notifier posts it.
 
 Add these when they apply:
 

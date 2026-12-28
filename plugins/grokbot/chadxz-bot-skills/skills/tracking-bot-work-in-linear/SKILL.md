@@ -159,7 +159,7 @@ to Triage or Todo with a comment saying why.
   rather than splitting them into new tickets. Split a step out only when you
   truly can't do it, such as when it needs access Chad doesn't have either, and
   link the new ticket from the original. A console step Chad's Mac browser can
-  reach isn't missing access (see `using-codex-for-mac-browser-work`).
+  reach isn't missing access (see the `using-codex-for-mac-browser-work` skill).
 - **Before Ready to Close,** read the ticket's comments and Done-when items to
   confirm everything's buttoned up. Act on comments posted under Chad's name,
   including ones bots posted through the connector, since they act on his
@@ -174,7 +174,7 @@ to Triage or Todo with a comment saying why.
   off all of it. Before you relay a resume, reversal, or other instruction to
   another bot, check Chad's last instruction in that bot's chat.
 - If a PR needs a team's review, hand it to Doc Brown rather than asking for
-  review yourself (see `routing-pr-review-requests`). PRs in
+  review yourself (see the `routing-pr-review-requests` skill). PRs in
   convergint/ee-monorepo and convergint/platform-examples need no review
   request; the PR notifier posts them.
 
@@ -223,8 +223,8 @@ next to the number, so no one reuses it.
 ## Marking and labeling pull requests
 
 Every pull request you open, or have a cloud agent open, for Chad carries the
-bot marker and `bot:` label described in `marking-bot-pull-requests`. Follow
-that skill for the marker, the label, the ADR label, and merge ownership. Two
+bot marker and `bot:` label described in the `marking-bot-pull-requests` skill.
+Follow it for the marker, the label, the ADR label, and merge ownership. Two
 parts stay with you:
 
 - Before you open a PR in `convergint`, or launch the cloud agent that will,

@@ -177,8 +177,8 @@ To create a ticket:
    available in your environment (a Linear MCP server, or
    `linctl issue create --team EE --assign-me` on Chad's Mac). Set its status
    explicitly to In Progress, since the work is underway; never rely on the
-   team's default status. Follow `tracking-bot-work-in-linear` when it's
-   available.
+   team's default status. Follow the `tracking-bot-work-in-linear` skill when
+   it's available.
 4. Use the returned ticket identifier in the commit message.
 
 The commit message's 72-character body limit does not apply to Linear ticket

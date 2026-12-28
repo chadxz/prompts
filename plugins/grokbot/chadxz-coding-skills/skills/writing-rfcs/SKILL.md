@@ -106,8 +106,8 @@ The rejection reason has to be legit:
   give a number, get it from a live query and don't estimate.
 - **No attribution.** Leave out lines like "per Chad", "decided by" or "approved
   by". The Author field covers it.
-- **Plain words.** Write in Chad's voice (load `writing-in-my-voice`): complete
-  sentences, define acronyms on first use, no coined labels.
+- **Plain words.** Write in Chad's voice (load the `writing-in-my-voice` skill):
+  complete sentences, define acronyms on first use, no coined labels.
 - **Scope to where the work really lands.** If config is moving to another repo
   or team, as Cloudflare config is moving to `it-monorepo`, say the change lands
   there and name who reviews it.

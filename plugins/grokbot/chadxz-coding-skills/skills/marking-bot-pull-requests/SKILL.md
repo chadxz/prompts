@@ -44,7 +44,8 @@ working through, the one your brief names, not yourself.
   and its signing secret live on the bot's side.
 - Don't merge a PR you didn't open unless you're specifically asked to. Chad's
   standing asks count, such as the one that lets any bot merge release-version
-  bump PRs (see `shepherding-pull-requests`). A cloud agent never merges.
+  bump PRs (see the `shepherding-pull-requests` skill). A cloud agent never
+  merges.
 - Add the label when the PR is created, or right after with
   `gh pr edit <url> --add-label bot:<name>`. If you pick up an existing PR, add
   your label next to any that are already on it, and leave its marker alone.

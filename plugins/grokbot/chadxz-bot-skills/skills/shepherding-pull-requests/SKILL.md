@@ -108,7 +108,7 @@ default branch. Paginate fully; never stop at a default page size. Sort each PR
 into one group: the owner's PRs (including ones agents opened under the owner's
 account), dependency bots (Renovate, Dependabot), other people's PRs, and broken
 CI. Tell which bot opened a PR from the `<!-- opened-by-bot: <name> -->` line in
-its body, not from its labels (see `marking-bot-pull-requests`).
+its body, not from its labels (see the `marking-bot-pull-requests` skill).
 
 **Skip draft PRs entirely**, including the owner's: no reviews, comments,
 triggers, merges or fixes until they're marked ready.
@@ -163,10 +163,10 @@ matches the inventory count for each repo.
 - **Chad can't approve the owner's PRs.** Bots open PRs as chadxz, and GitHub
   won't let a PR's author approve it. Never ask Chad to approve or review one,
   or tell him one is waiting on his approval. Route the review through Doc Brown
-  (see `routing-pr-review-requests`), or in ee-monorepo and platform-examples
-  rely on the PR notifier post or Ship auto-approve, and report the PR as
-  waiting on another reviewer. Ask Chad only for an ADR's LGTM comment or a
-  decision.
+  (see the `routing-pr-review-requests` skill), or in ee-monorepo and
+  platform-examples rely on the PR notifier post or Ship auto-approve, and
+  report the PR as waiting on another reviewer. Ask Chad only for an ADR's LGTM
+  comment or a decision.
 - Failing checks, conflicts, a stale stacked base, or unaddressed review
   comments: hand them to the agent that owns the PR (look it up by PR). If
   another bot owns the work, tell that bot instead of taking over its agent.
@@ -439,8 +439,8 @@ Make sure nothing is left hanging:
 - Follow-ups from threads or the PR body are tracked.
 - Once no step is still open and the live check has passed, move the work ticket
   to Ready to Close, never Done, within a day of the deploy, with a comment that
-  says why, such as the merge and the check that passed (see
-  `tracking-bot-work-in-linear`).
+  says why, such as the merge and the check that passed (see the
+  `tracking-bot-work-in-linear` skill).
 
 ## 7. Broken CI
 

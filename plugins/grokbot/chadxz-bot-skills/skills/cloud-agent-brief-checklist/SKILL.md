@@ -25,7 +25,13 @@ tools, so it can fetch records itself.
 1. **Existing work first.** Search open PRs, the ticket's attachments, and
    running cloud agents for one that already covers the change, file, or
    question. If one exists, extend that PR or hand the work to that agent
-   instead of opening a second one.
+   instead of opening a second one. Before you launch any standalone cloud
+   agent, also list the existing Cursor Projects (the CloudAgent tool's `list`
+   with `kind: "projects"`). A Project that's idle or finished its last task
+   won't show up as running, and it still owns its area. If a Project covers the
+   domain, app, or component, send it the work with `reply`, even a single-PR
+   fix or a bit of polish. Small, single-PR changes get a standalone agent only
+   when no existing Project covers the area.
 2. **`chadxz/prompts` is the exception: no ticket, no PR.** Work in
    `chadxz/prompts` never gets a Linear ticket or a pull request. It's committed
    straight to `main` with the `Why?`/`How?` template and no ticket reference.

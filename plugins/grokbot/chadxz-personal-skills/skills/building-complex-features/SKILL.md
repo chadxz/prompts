@@ -43,6 +43,12 @@ launching a new one. Only launch a new Project when no existing Project covers
 the area. _Why:_ the existing Project already holds the area's context, plan,
 PRs, and decisions, and a second Project splits them.
 
+Once a Project exists for a domain, capability, or component, all follow-up work
+in that area goes to it with `reply`, including single-PR bug fixes and UX
+polish. Don't launch a standalone cloud agent because the change is small or the
+Project is idle. _Why:_ a standalone agent starts without the Project's context,
+and the Project never learns what changed.
+
 Once a feature has a Cursor Project, that Project builds and revises every
 deliverable for the feature: the plan, release announcements, working-backwards
 PDFs, art, and docs. The bot that launched the Project doesn't build them itself

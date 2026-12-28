@@ -50,6 +50,10 @@ not where the work stands today.
 
 - Leave out status notes, dated caveats, and hedges that go stale quickly:
   "still open", "not yet merged", "nobody has tested this yet", "as of today".
+- Leave out internal project phase numbers ("Phase 3", "Phase 4"), sprint or
+  milestone labels, and timeline shorthand in prose and diagrams. Name the
+  capability or behavior directly so the doc stands on its own for readers who
+  weren't part of the rollout.
 - Track in-flight status in the ticket or pull request. Link to a pull request
   for what it changes, not for whether it's merged.
 - When a real caveat is needed, phrase it as a lasting condition: "IIS reports

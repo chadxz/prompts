@@ -72,12 +72,18 @@ in the ADR.
 | API endpoints, payload schemas, database schemas, field names   | The code, migrations, an OpenAPI file, or `docs/` |
 | File paths, function names, library versions, permission scopes | The code or Terraform                             |
 | Rollout order, cutover steps, task lists, runbooks              | The pull request, the Linear ticket, or `docs/`   |
+| Phase numbers ("Phase 4"), milestone labels, timeline shorthand | The Linear ticket or project plan                 |
 | Test evidence, command output, review findings, in-flight PRs   | The pull request                                  |
 | Open questions and later work                                   | Linear tickets                                    |
 
 A number belongs only when the number is the decision, such as "We will keep one
 Postgres database per application." Name the concept ("a short debounce window")
 instead of the value ("a 90-second debounce").
+
+Leave out internal project phase numbers ("Phase 3", "Phase 4"), sprint or
+milestone labels, and timeline shorthand in both prose and diagrams. A reader
+opening the ADR years from now won't have the project plan in front of them, so
+name the capability, boundary, or change directly.
 
 When reviewers ask for more implementation detail, put it in the design doc or
 pull request and link it from the ADR. Detail added to satisfy a review comment
@@ -184,9 +190,11 @@ else's ADR:
    request.
 2. Is it one decision, and does the title state it?
 3. Do Context and Decision explain the why on their own, without the pull
-   request description, the code, or the linked design doc? Compare the ADR with
-   the pull request description. If the description explains why better, move
-   that reasoning into the ADR.
+   request description, the project plan, the code, or the linked design doc?
+   Check that prose and diagrams name capabilities directly instead of referring
+   to internal phase numbers ("Phase 4"), milestone labels, or timeline
+   shorthand. Compare the ADR with the pull request description, and move any
+   better reasoning into the ADR.
 4. If the decision draws boundaries, splits responsibilities or access, or
    connects components, does it have a diagram made with the `creating-diagrams`
    skill at the level of the decision?

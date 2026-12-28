@@ -47,6 +47,10 @@ internal designs never leave the local machine.
 - Keep icon-pack attribution badges and decorative chrome off the canvas. Add a
   compact single-row inline legend in the bottom-right corner only when two or
   more line styles or trust boundaries need decoding.
+- Keep internal project phase numbers ("Phase 3", "Phase 4"), sprint or
+  milestone labels, and timeline shorthand off the canvas. Use plain
+  architectural names and descriptions so the exported PNG stands on its own
+  for readers outside the project.
 - When a diagram goes into a repository, put its files under an `assets/` folder
   next to the document that uses it, such as `docs/adrs/assets/`, unless the
   repository already has an obvious place for images (Chad, Dec 17, 2026).
@@ -246,6 +250,10 @@ Apply these techniques where they sharpen the diagram's takeaway:
 - **Story-first title and scope subtitle.** Name what the diagram proves or
   explains in the 24px title, paired with a one-line 13px scope subtitle. Never
   use generic titles such as "System Architecture" or "Overview".
+- **Self-contained titles and labels.** Name components, boundaries, and scope
+  in plain architectural terms. Leave out internal project phase numbers
+  ("Phase 3", "Phase 4"), sprint or milestone numbers, and timeline shorthand
+  that won't make sense to a reader outside the project.
 - **Unidirectional arrows only.** Never draw bidirectional arrows. If two
   components exchange traffic in both directions for different reasons, draw two
   separate directed arrows with distinct labels.
@@ -324,7 +332,9 @@ Score the rendered image against all seven checks:
    reading fine print.
 2. **Standalone readability.** A reader opening only the PNG understands the
    scope, flow direction, and takeaway without reading the surrounding PR, ADR,
-   or chat message.
+   or chat message. Titles, subtitles, zones, and labels use plain architectural
+   names and don't refer to internal phase numbers ("Phase 4"), sprint or
+   milestone numbers, or timeline shorthand.
 3. **Node and crossing audit.** Confirm the view stays near 10 to 15 primary
    nodes and 0 to 2 edge crossings, or split it into companion views if it feels
    crowded or tangled.

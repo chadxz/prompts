@@ -108,6 +108,11 @@ The rejection reason has to be legit:
   by". The Author field covers it.
 - **Plain words.** Write in Chad's voice (load the `writing-in-my-voice` skill):
   complete sentences, define acronyms on first use, no coined labels.
+- **Stand on its own.** Reviewers outside the team and future readers won't
+  have your project plan in front of them. Name the capability, boundary, or
+  change directly in prose and diagrams instead of referring to internal phase
+  numbers ("Phase 3", "Phase 4"), sprint or milestone labels, or timeline
+  shorthand.
 - **Scope to where the work really lands.** If config is moving to another repo
   or team, as Cloudflare config is moving to `it-monorepo`, say the change lands
   there and name who reviews it.

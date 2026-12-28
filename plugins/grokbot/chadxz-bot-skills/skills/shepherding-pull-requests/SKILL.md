@@ -464,9 +464,11 @@ deliberately didn't merge, with the Datadog-side change that keeps an unmerged
 one from reopening; review requests sent or drafted, by channel, or handed to
 Doc Brown; decisions needed; PRs held for Chad's LGTM by the
 `requires-review-by-chad` label; and the owner's PRs that have waited more than
-a workday for approval, with who could review (never Chad). Use a numbered list.
-Refer to work by descriptive names with labeled links. Say nothing when nothing
-is actionable. When you write a status list of PRs, re-read every PR with
+a workday for approval, with who could review (never Chad). When the Ship
+auto-approval tier could have covered one of those PRs, send your suggested tier
+change to Coach Lasso, not Chad (Chad, Dec 15, 2026). Use a numbered list. Refer
+to work by descriptive names with labeled links. Say nothing when nothing is
+actionable. When you write a status list of PRs, re-read every PR with
 `gh pr view` (state, mergedAt, mergedBy) in the same step. Don't report from
 memory.
 

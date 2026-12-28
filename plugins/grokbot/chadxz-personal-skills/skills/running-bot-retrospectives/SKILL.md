@@ -204,7 +204,9 @@ learning. Only some of it is an action.
   cost; it doesn't carry silently. When human-review waits come up, ask each bot
   which change to the auto-approval tier would have covered that PR, and collect
   those as recommendations rather than raising a separate review path with the
-  user.
+  user. Bots also send you these Ship auto-approval suggestions between retros
+  instead of sending them to the user; hold them and bring them to the user as
+  one batch.
 
 ## 6. Follow-through
 

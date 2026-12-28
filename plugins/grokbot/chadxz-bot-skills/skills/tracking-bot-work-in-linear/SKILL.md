@@ -11,8 +11,6 @@ description: >-
 
 # Tracking bot work in Linear
 
-Live since Oct 26, 2026. Chad approved it. We'll adjust it over time.
-
 Chad's bots track the work they do for him on the Engineering Enablement (EE)
 Linear team, the same board his human teammates use, so the team can see Chad's
 work there.

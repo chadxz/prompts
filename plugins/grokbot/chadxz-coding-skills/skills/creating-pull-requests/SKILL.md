@@ -297,6 +297,20 @@ description.
 Apply the diagram legibility checks above: concise labels, contrast on light and
 dark backgrounds, and zoom checks.
 
+### Inline proof
+
+Put proof and validation evidence in the PR body itself, where reviewers can see
+it without leaving GitHub:
+
+- Embed screenshots and videos, as GitHub attachments or uploaded through the
+  run's PR tool (see "Screenshot and video attachments" below).
+- Paste terminal output into a fenced code block, trimmed to the lines that
+  matter. Wrap long output in `<details>`.
+
+Never link to a Cursor cloud agent run or its artifacts
+(`cursor.com/agents/...`, including `cursor.com/agents/.../artifacts`) as proof.
+That includes `.txt` and log files saved as artifacts: paste their contents.
+
 ### UI demos
 
 Any PR with a change people will see gets a `Demo` section: web pages, Slack
@@ -310,9 +324,9 @@ fake or redacted values instead.
 
 Include screenshots for static content and videos for interactions or multi-step
 workflows. Include both when the change needs both kinds of evidence. Capture
-the implemented result and embed or link the media in the PR body so reviewers
-can view it, with a short caption explaining what it shows. Local file paths and
-promises to add media later don't satisfy this requirement. Verify the media is
+the implemented result and embed the media in the PR body so reviewers can view
+it, with a short caption explaining what it shows. Local file paths and promises
+to add media later don't satisfy this requirement. Verify the media is
 accessible from the live PR. If capture or upload is blocked, report the blocker
 and the missing demo explicitly.
 
@@ -391,6 +405,10 @@ Before creating or updating the pull request, verify all of the following:
   a third `Demo` section after `Why?` and `How?`, with before and after (or, for
   new UI, after) screenshots and videos for interactions or multi-step
   workflows, showing realistic data and no secrets, absent from the Git commit.
+- Proof and validation evidence is inline: embedded screenshots or videos, or
+  terminal output in fenced code blocks (in `<details>` when long). Nothing
+  links to a Cursor cloud agent run or a `cursor.com/agents/.../artifacts` URL
+  as proof.
 - Every newly created pull request is ready for review unless explicitly asked
   for a draft.
 - Any PR we opened that must wait on a prior PR's deploy, production

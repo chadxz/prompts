@@ -147,6 +147,13 @@ yourself and add them to the PR before asking for review (see the "UI demos"
 section of the `creating-pull-requests` skill). You can't skip this because the
 agent couldn't do it.
 
+Read the live PR body and check that any `Proof` or `Demo` section shows its
+evidence inline: embedded screenshots or videos, or terminal output in fenced
+code blocks. Links to a cloud agent run or its artifacts
+(`cursor.com/agents/.../artifacts`) aren't proof. If the agent used them,
+replace each one with the inline evidence before reporting the PR to Chad (see
+the "Inline proof" section of the `creating-pull-requests` skill).
+
 If a PR we opened must wait on a prior PR's deploy, production verification, or
 another prerequisite before merging (including a higher PR in a stack), check
 GitHub live to confirm it already has an unresolved `HOLD` inline review thread

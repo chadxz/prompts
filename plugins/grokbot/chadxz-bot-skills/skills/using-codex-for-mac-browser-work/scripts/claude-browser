@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Run a Claude Code browser task in Chad's Chrome (Claude in Chrome), headless.
+Usage: claude-browser "prompt"  (or prompt on stdin). Prints the final result; exits when done.
+Works around `claude -p` ignoring --chrome by using stream-json input."""
+import json, subprocess, sys, os
+prompt = " ".join(sys.argv[1:]) or sys.stdin.read()
+prompt = ("Use Claude in Chrome. Work only in tabs you open yourself; other agents may be using Chrome "
+          "at the same time, so never touch or close tabs you didn't open, and close yours when done.\n\n" + prompt)
+p = subprocess.Popen(["claude", "--input-format", "stream-json", "--output-format", "stream-json",
+                      "--verbose", "--chrome", "--permission-mode", "bypassPermissions"],
+                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+p.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": prompt}}) + "\n")
+p.stdin.flush()
+code = 1
+for line in p.stdout:
+    try: d = json.loads(line)
+    except ValueError: continue
+    if d.get("type") == "system" and d.get("subtype") == "init":
+        if not any("claude-in-chrome" in t for t in d.get("tools", [])):
+            print("BROWSER_UNAVAILABLE: Claude in Chrome tools not loaded (check `claude auth status` is claude.ai and the extension is signed in)", file=sys.stderr)
+    if d.get("type") == "result":
+        print(d.get("result", ""))
+        code = 0 if not d.get("is_error") else 1
+        break
+p.stdin.close()
+try: p.wait(timeout=20)
+except subprocess.TimeoutExpired: p.kill()
+sys.exit(code)

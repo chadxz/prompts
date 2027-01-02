@@ -42,6 +42,13 @@ Other work gets a ticket when you're about to:
 Quick answers and lookups you finish in the same turn don't need one. Neither
 does work that's already tracked on an open ticket; comment there instead.
 
+Before you file a ticket, open a PR, or launch a cloud agent, check if Chad is
+asking a question or asking for work. If it's a question (such as whether an
+idea "would even make sense"), answer it and don't file or launch anything. If
+an open PR, ticket, or PR Notifier lock already covers the work, continue that
+one instead of creating a duplicate. Read the target repo's `CONTRIBUTING.md`
+rules (for example on applies) before acting.
+
 **Ticket first.** Open or find the ticket before you brief a cloud agent or open
 a PR, never after. Create it yourself; never hand ticket creation to the agent.
 Put the ticket ID in the brief and tell the agent to reference it in the PR

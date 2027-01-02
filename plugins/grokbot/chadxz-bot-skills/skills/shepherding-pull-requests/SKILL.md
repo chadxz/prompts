@@ -423,7 +423,11 @@ rules in section 4 are standing asks. Don't merge any other PR you didn't open.
    [references/merging-native-stacks.md](references/merging-native-stacks.md):
    `gh pr merge`, the GitHub connector, and cloud agents can't merge one, so you
    merge it with the owner's `gh` through `merge-async`, from the highest ready
-   PR down.
+   PR down. A PR in a native GitHub stack can't be merged with a plain
+   `gh pr merge`, which fails with "This pull request is part of a stack and
+   must be merged using the asynchronous merge REST API". Merge it with
+   `GH_REPO=<owner/repo> gh stack merge <pr> --squash --yes` (or the repo's
+   allowed merge method), then re-read the PR to confirm it's MERGED.
 7. When in doubt, don't merge. Report what gave you pause.
 
 ## 6. After every merge
